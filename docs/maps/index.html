@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps | Wolfsburg bike zones</title>
+<meta name="description" content="Five maps, one question each, in the order of the study: what exists today, where demand is, why pairs and not points, where the zones go, and how the stock of bikes moves over the day. If the basemap cannot load, the data are drawn on a plain background.">
+<style>
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("vendor/jost-5.2.8/jost-latin-wght-normal.woff2") format("woff2"); }
+:root { --bg: #ffffff; --ink: #0b0b0b; --muted: #52514e; --accent: #2a78d6; --line: rgba(0,0,0,.14);
+  --font: "Jost", "Futura", "Helvetica Neue", Helvetica, Arial, sans-serif; --air: clamp(14px, 3.2vh, 36px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px;
+  font-weight: 400; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.brandrow { display: flex; align-items: baseline; gap: 20px; font-size: 13px; letter-spacing: .02em; }
+.brandrow .brand { font-weight: 600; text-decoration: none; margin-right: auto; text-transform: uppercase;
+  letter-spacing: .14em; font-size: 12px; }
+.brandrow nav a { text-decoration: none; color: var(--muted); margin-left: 18px; }
+.brandrow nav a:hover, .brandrow nav a[aria-current] { color: var(--ink); }
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.eyebrow.optimisation { color: var(--accent); }
+.credit { font-size: 10.5px; color: var(--muted); line-height: 1.5; letter-spacing: .01em; }
+.credit a { color: var(--muted); }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 36px 32px 56px; }
+.hero { padding: clamp(56px, 12vh, 120px) 0 clamp(40px, 8vh, 80px); display: grid;
+  grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; border-bottom: 2px solid var(--ink); }
+.hero h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 500; line-height: .95; letter-spacing: -.035em; margin: 14px 0 0; }
+.hero p { font-size: 15px; color: var(--muted); margin: 0; max-width: 46ch; }
+ol.maps { list-style: none; margin: 0; padding: 0; }
+ol.maps li a { display: grid; grid-template-columns: 96px 1fr 240px; gap: 24px; align-items: baseline;
+  padding: 30px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+ol.maps .n { font-size: 32px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+ol.maps h2 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 6px; }
+ol.maps p { margin: 0; color: var(--muted); }
+ol.maps .eyebrow { text-align: right; }
+ol.maps li a:hover h2 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.page > .credit { margin-top: 36px; }
+@media (max-width: 680px) {
+  .page { padding: 20px 16px 32px; }
+  .hero { grid-template-columns: 1fr; padding: 48px 0 32px; }
+  ol.maps li a { grid-template-columns: 48px 1fr; padding: 22px 0; }
+  ol.maps .n { font-size: 22px; }
+  ol.maps .eyebrow { grid-column: 2; text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="brandrow"><a class="brand" href="../index.html">Wolfsburg bike zones</a>
+<nav><a href="../slides/">Slides</a><a href="index.html" aria-current="page">Maps</a></nav></div>
+<header class="hero">
+<div><div class="eyebrow">5 maps</div><h1>Interactive maps</h1></div>
+<p>Five maps, one question each, in the order of the study: what exists today, where demand is, why pairs and not points, where the zones go, and how the stock of bikes moves over the day. If the basemap cannot load, the data are drawn on a plain background.</p>
+</header>
+<ol class="maps">
+<li><a href="supply.html"><span class="n">01</span><div><h2>Where bikes can park today, and where people go</h2><p>Bike parking and destinations, hot-spot classes per cell</p></div>
+<span class="eyebrow observed">Observed</span></a></li>
+<li><a href="demand.html"><span class="n">02</span><div><h2>Where short bike-share trips start</h2><p>Departures per day in three demand scenarios, and their uncertainty</p></div>
+<span class="eyebrow model">Model on observed inputs</span></a></li>
+<li><a href="pairs.html"><span class="n">03</span><div><h2>A trip needs a zone at both ends</h2><p>Largest origin-destination pairs; plans by pairs and by points</p></div>
+<span class="eyebrow model">Model on observed inputs</span></a></li>
+<li><a href="zones.html"><span class="n">04</span><div><h2>Where the parking zones go</h2><p>Plans for 5 to 146 zones, sizes, robust core</p></div>
+<span class="eyebrow optimisation">Optimisation</span></a></li>
+<li><a href="balance.html"><span class="n">05</span><div><h2>How the stock of bikes moves over the day</h2><p>Bikes gained or lost per cell since midnight, by hour</p></div>
+<span class="eyebrow model">Model on observed inputs</span></a></li>
+</ol>
+<div class="credit">Model output from open data. Code and method: docs/method.md</div>
+</div>
+</body>
+</html>

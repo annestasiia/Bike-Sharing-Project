@@ -1,0 +1,202 @@
+# Every unknown parameter: low / mode / high / source.
+# Monte Carlo draws from a triangular distribution (low, mode, high) unless `dist` says otherwise.
+
+seed: 20261020
+monte_carlo:
+  n_draws: 1000
+  sampling: latin_hypercube
+  scenario_quantiles: {P10: 0.1, P50: 0.5, P90: 0.9}   # scenario = mean of the draws nearest each quantile of total demand
+  # design choice: number of draws
+  # averaged per scenario, the K nearest to the quantile by total demand (100 of 1000 = about +-5 percentiles)
+  scenario_window_draws: 100
+  od_min_trips: 0.0001     # OD pairs below this many trips per day are not stored (storage only)
+
+demand_checks:
+  h1_top_fraction: 0.10    # H1: share of demand in the busiest 10% of cells (research/hypotheses.md)
+  h1_supported_share: 0.40   # H1 pre-registered: supported if the top cells hold at least this share (research/hypotheses.md)
+  h1_rejected_share: 0.25    # H1 pre-registered: rejected below this share (research/hypotheses.md)
+  # osm_extract stops if the demand area holds a count outside these ranges (wrong extent or extract).
+  # Expert guess around the 2026-10-22 read of the 2026-10-20 extract: 51,477 buildings, 1,987 POIs.
+  osm_buildings_range: [25000, 100000]
+  osm_pois_range: [1000, 8000]
+
+study_area:
+  # H3 res 9 cell is ~0.1 km2; 50 people/cell ~ 500 per km2, below suburban density
+  min_residents_plus_jobs_per_cell: {low: 20, mode: 50, high: 100, source: "expert guess"}
+
+audit:   # stage 1; the audit runs at the mode, low/high are for a robustness re-run
+  match_buffer_m:         {low: 10, mode: 15, high: 25, source: "design choice; range expert guess"}
+  parking_match_radius_m: {low: 15, mode: 25, high: 40, source: "design choice; range expert guess"}
+  mismatch_min_length_m: 100   # list city facility segments at least this long ...
+  mismatch_max_share: 0.2      # ... with at most this share matched by OSM, for manual review
+  permutations: 999       # Moran / Gi* permutation tests
+  p_value: 0.05           # significance level for hot / cold spots (convention)
+  ci_level: 0.95          # confidence level of the Wilson intervals for the manual check (convention)
+  parking_check_sample:   # manual check of OSM bike parking against the city geoviewer
+    osm_points: 16        # split evenly: centre_scenario districts / outer districts
+    expected_places: 16   # schools, supermarkets/malls, rail and main bus stops; split the same way
+
+bike_parking:
+  capacity_fill: median_by_type   # empty OSM `capacity`: median of the same `bicycle_parking` type
+
+network:   # stage 2
+  max_snap_m: 300          # a cell centre farther than this from the network gets no node (forest, fields, water)
+  od_batch: 32             # sources per Dijkstra batch (memory vs speed only, no effect on results)
+  route_check_pairs: 10    # bike pairs for the manual check against a public router
+  route_check_tolerance: 0.2
+  parking_walk_m: 300      # "residents with bike parking within 300 m walk" (stage 2)
+
+speeds_kmh:
+  walk:  {low: 4.0, mode: 4.8, high: 5.5, source: "expert guess"}
+  bike:  {low: 12.0, mode: 15.0, high: 18.0, source: "expert guess"}
+
+access:   # stage 4 zone choice: V_is = -lambda*t_is + mu*ln(cap_s/cap_ref), V_0 = -lambda*t50
+  max_walk_min:      {low: 6, mode: 8, high: 10, source: "computational cut-off: beyond 8 min access < 2% with the mode lambda/t50; Kabra, Belavina & Girotra 2020 (Management Science 66(9)): users 500 m (~6 min) away are highly unlikely to ride"}   # t_max
+  logit_lambda:      {low: 0.63, mode: 0.77, high: 0.88, source: "fit of the logistic access curve to the piecewise-linear walking disutility of Kabra, Belavina & Girotra 2020, Table 2 (-2.70/km to 300 m, -15.73/km beyond); low/high = same fit at walk speed 4.0 / 5.5 km/h"}   # per walking minute
+  half_access_walk_min: {low: 1.6, mode: 2.5, high: 3.5, source: "same fit as logit_lambda; low/high from the 95% intervals of the Kabra et al. 2020 coefficients"}   # t50: walk time at which access to a reference zone is 0.5; replaces V_0
+  logit_mu:          {low: 0.0, mode: 0.0, high: 0.5, source: "expert guess: free-floating users choose a visible bike, not a zone size; size acts through capacity (M/M/inf, stage 5); high tests a size effect (size-variable logic, Ben-Akiva & Lerman 1985: at most 1)"}   # weight of ln(zone capacity)
+  capacity_ref_spaces: 20   # cap_ref = size class M; only matters when mu > 0
+
+candidates:   # stage 4, rules in config/candidates.yaml
+  merge_radius_m: 50     # design choice: candidates closer than this are merged
+  max_walk_snap_m: 50    # design choice: a candidate farther than this from the walk graph is not on a pavement
+  # distance to the safe bike network: lts.max_distance_to_lts2_m (mode used for the candidate set)
+
+trip_generation:
+  # All trips of a resident on a weekday. Half start at home (outbound), the other half are their
+  # returns (T + T^T); there is no separate trip rate per job, so work trips are not counted twice.
+  trips_per_resident_day: {low: 3.2, mode: 3.4, high: 3.6, source: "MiD 2017 Ergebnisbericht, Tab. 3 p. 28: Regiopole und Großstadt 3.2 (all days), weekdays 3.3-3.5 (Germany)"}
+
+jobs:   # jobs proxy (stage 3): plant jobs on the plant site, the rest on non-residential floor area
+  non_sv_factor: {low: 1.0, mode: 1.15, high: 1.3, source: "expert guess: all jobs / jobs subject to social insurance (adds civil servants, self-employed, marginal jobs); applied to jobs outside the plant"}
+  plant_jobs: {low: 55000, mode: 60500, high: 62000, source: "public VW figures as reported in the press: ~60,500 at the Wolfsburg headquarters/plant (Statista infographic 32982 citing auto motor und sport), ~62,000 in older reports (Nordkurier, autohaus.de); low expert guess"}
+  plant_district: Volkswagenwerk      # city district (Sonderbezirk) that holds the plant site
+  # plant_shift_share, shift_start_h, shift_end_h: not used from stage 5 on (the shift part is about 1% of modelled
+  # trips; all trips follow the hourly profiles). Kept because they are part of the stage 3 Monte Carlo draws.
+  plant_shift_share: {low: 0.4, mode: 0.5, high: 0.6, source: "expert guess: share of plant jobs working the production shift (rest office hours)"}
+  shift_start_h: {low: 6.0, mode: 6.0, high: 7.0, source: "expert guess (one day shift, no night shift)"}
+  shift_end_h: {low: 14.0, mode: 15.0, high: 15.5, source: "expert guess (one day shift, no night shift)"}
+
+rail_commuters:   # in-commuters who arrive by train and ride bike share from the station to work
+  stations: ["Wolfsburg Hauptbahnhof", Fallersleben]   # OSM railway=station names in the city; the first is the main station
+  rail_share:         {low: 0.05, mode: 0.10, high: 0.20, source: "expert guess: share of in-commuters (BA, jobs_total.json) arriving by train"}
+  bikeshare_share:    {low: 0.005, mode: 0.02, high: 0.05, source: "expert guess: share of rail in-commuters working outside the plant who ride bike share from the station"}
+  main_station_share: {low: 0.80, mode: 0.90, high: 0.97, source: "expert guess: share of rail in-commuters arriving at the main station; the rest is split evenly over the other stations"}
+
+attraction_weights:   # share of destination attraction by trip purpose; each category's POI / job counts are normalised to sum 1
+  work:       {low: 0.145, mode: 0.29, high: 0.435, source: "MiD 2017 Ergebnisbericht, Abb. 33: Arbeit 16% + dienstlich 11% of trips, rescaled without Begleitung (8%); range ±50% expert guess"}
+  education:  {low: 0.04, mode: 0.08, high: 0.12, source: "MiD 2017 Ergebnisbericht, Abb. 33: Ausbildung 7%, rescaled without Begleitung; range ±50% expert guess"}
+  retail:     {low: 0.085, mode: 0.17, high: 0.255, source: "MiD 2017 Ergebnisbericht, Abb. 33: Einkauf 16%, rescaled without Begleitung; range ±50% expert guess"}
+  services:   {low: 0.075, mode: 0.15, high: 0.225, source: "MiD 2017 Ergebnisbericht, Abb. 33: Erledigung 14%, rescaled without Begleitung; range ±50% expert guess"}
+  leisure:    {low: 0.15, mode: 0.30, high: 0.45, source: "MiD 2017 Ergebnisbericht, Abb. 33: Freizeit 28% (incl. food and drink), rescaled without Begleitung; range ±50% expert guess"}
+  transit:    {low: 0.0, mode: 0.05, high: 0.10, source: "expert guess: trips to a stop to continue by bus or train (not a MiD trip purpose)"}
+
+distribution:
+  gamma_per_min: {low: 0.040, mode: 0.071, high: 0.107, source: "Iacono, Krizek & El-Geneidy 2008, MnDOT report 2008-11, Tab. 11 (bicycle, time impedance, curve fitting): work 0.040, recreation 0.071, shopping 0.107"}
+  max_bike_min:  {low: 15, mode: 20, high: 30, source: "expert guess"}
+
+bikeshare_share:      # s(d) = s_max * (1 - exp(-d/d1)) * exp(-d/d2); s_max and d2 are calibrated per draw to the two targets
+  # observed level: trips per 1000 inhabitants per day / (trips_per_resident_day mode 3.4 × 1000)
+  target_share_of_trips: {low: 0.0003, mode: 0.003, high: 0.011, source: "Cycling Industries Europe, Shared Ambition 2024 (148 EU cities, all operators, full year 2023, data Fluctuo): Paris 36.9 trips/1000 inhabitants/day (high, 1.1%), top-10 threshold 11.5, best German city Dresden rank 14 below 11.5 (mode ~10, 0.3%, expert guess within that bound); low ~1 (weak German systems, expert guess)"}
+  # not drawn: 2030/2050 scenario level, used only in the stage 7 sensitivity run
+  target_share_scenario_2030_2050: {low: 0.005, mode: 0.015, high: 0.03, source: "Krauss & Scherf 2020 (Fraunhofer ISI, Internationales Verkehrswesen 72(1) p. 75): bike sharing ~0.6% of person-km in kreisfreie Großstädte in 2030, ~1.5% in 2050; converted to a trip share with MiD 2017 (36 km/day, 3.2 trips) and ~2.4 km per bike-share trip; scenario, not observed"}
+  target_median_trip_km: {low: 1.6, mode: 2.0, high: 2.5, source: "Rotterdam bike share median 1.6 km (Univ. Twente thesis, essay 93622; full text not verified); Lyon Vélo'v mean 2.49 km (Jensen et al. 2010, via BikeRadar); mode expert guess"}
+  d1_km: {low: 0.5, mode: 0.8, high: 1.2, source: "expert guess: distance below which walking takes most short trips"}
+
+daily_profile:   # share of daily trips by start hour 0..23 (normalised in code); weekday
+  base: [0.5, 0.3, 0.2, 0.2, 0.3, 1.0, 3.0, 7.0, 7.5, 5.5, 5.0, 5.5, 6.5, 6.0, 6.0, 7.0, 8.0, 8.0, 6.5, 4.5, 3.0, 2.0, 1.5, 0.8]
+  base_source: "expert guess; peaks at 7-9 and 16-18 h follow weekday bike-share patterns in arXiv 2412.19294 (six cities)"
+  flat_mix: {low: 0.0, mode: 0.1, high: 0.3, source: "expert guess: weight of a flat profile mixed into base, to vary peak sharpness"}
+  # base and flat_mix are the stage 3 profile; stage 5 uses direction_profile instead (flat_mix is not applied to it).
+
+direction_profile:   # stage 5: hourly profiles by trip purpose and direction
+  source: "Cambridge Systematics et al. (2012) NCHRP Report 716 'Travel Demand Forecasting: Parameters and Techniques', TRB, Appendix C, Table C.11 'Time-of-day distributions by trip purpose and direction' (2009 NHTS, weekdays), pp. C-22 (All Modes) and C-25 (Nonmotorized Modes)"
+  # Values in percent of all trips of the purpose (from home + to home = 100), 24 rows from 'hour ending 1:00 AM'
+  # to 'hour ending Midnight'. Row 'hour ending k' covers the hour that starts at k-1, so list index = start hour:
+  # start_hour = (k - hour_ending_offset) mod 24 with k = 1..24 (hour ending 8:00 AM -> start hour 7).
+  # Each column is normalised to sum 1 in code (rounding: column sums differ from the table totals by <= 0.2).
+  hour_ending_offset: 1
+  variant: all_modes        # used in stage 5; nonmotorized = stage 7 sensitivity variant
+  all_modes:
+    hbw_from_home:  [0.1, 0.0, 0.0, 0.1, 1.4, 5.2, 11.5, 14.3, 7.7, 2.8, 1.3, 1.1, 1.6, 1.7, 1.7, 1.1, 1.0, 0.5, 0.3, 0.1, 0.1, 0.2, 0.3, 0.1]
+    hbw_to_home:    [0.5, 0.2, 0.1, 0.1, 0.0, 0.0, 0.1, 0.1, 0.1, 0.3, 0.3, 1.0, 1.8, 1.4, 2.7, 6.2, 9.0, 10.5, 4.5, 1.9, 1.2, 1.2, 1.3, 1.4]
+    hbnw_from_home: [0.0, 0.0, 0.0, 0.0, 0.2, 0.6, 2.3, 7.0, 4.8, 3.4, 3.1, 2.5, 2.3, 2.5, 2.7, 2.6, 3.2, 3.7, 4.1, 2.5, 1.1, 0.6, 0.3, 0.2]
+    hbnw_to_home:   [0.3, 0.2, 0.1, 0.0, 0.0, 0.1, 0.3, 1.0, 1.3, 1.4, 1.9, 2.4, 2.9, 2.7, 4.7, 5.9, 4.6, 4.9, 4.0, 3.8, 3.7, 2.5, 1.3, 0.7]
+  nonmotorized:
+    hbw_from_home:  [0.0, 0.0, 0.0, 0.0, 0.7, 3.0, 6.4, 12.2, 8.7, 5.2, 2.0, 3.0, 1.7, 2.6, 1.6, 2.1, 1.4, 0.3, 0.4, 0.1, 0.0, 0.4, 0.1, 0.0]
+    hbw_to_home:    [0.3, 0.0, 0.1, 0.0, 0.0, 0.0, 0.5, 0.1, 0.1, 0.3, 0.1, 1.4, 3.1, 1.7, 3.6, 6.2, 8.9, 10.0, 5.4, 1.1, 1.3, 0.9, 0.9, 2.2]
+    hbnw_from_home: [0.1, 0.0, 0.0, 0.0, 0.1, 0.7, 1.8, 5.4, 4.3, 2.7, 2.5, 2.0, 2.1, 2.2, 3.1, 3.2, 4.1, 4.7, 4.8, 4.0, 2.0, 1.3, 0.5, 0.3]
+    hbnw_to_home:   [0.2, 0.2, 0.0, 0.0, 0.1, 0.4, 0.9, 1.8, 2.1, 1.7, 1.8, 2.1, 2.4, 1.9, 4.8, 4.8, 3.7, 4.7, 4.4, 4.1, 3.0, 1.9, 0.9, 0.5]
+  published_checks:   # summary rows printed in the same table, used only to test the transcription above
+    all_modes:
+      total:   {hbw_from_home: 54.3, hbw_to_home: 45.7, hbnw_from_home: 49.5, hbnw_to_home: 50.6}
+      7_9_am:  {hbw_from_home: 22.0, hbw_to_home: 0.2,  hbnw_from_home: 11.8, hbnw_to_home: 2.3}
+      3_6_pm:  {hbw_from_home: 2.6,  hbw_to_home: 25.7, hbnw_from_home: 9.5,  hbnw_to_home: 15.3}
+    nonmotorized:
+      total:   {hbw_from_home: 52.0, hbw_to_home: 48.0, hbnw_from_home: 51.7, hbnw_to_home: 48.3}
+      7_9_am:  {hbw_from_home: 20.9, hbw_to_home: 0.2,  hbnw_from_home: 9.7,  hbnw_to_home: 3.8}
+      3_6_pm:  {hbw_from_home: 3.9,  hbw_to_home: 25.0, hbnw_from_home: 12.1, hbnw_to_home: 13.1}
+  # H7 peak windows = the two summary rows above, as start hours [from, to): "7-9 AM" = hours ending 8, 9 AM;
+  # "3-6 PM" = hours ending 4, 5, 6 PM (research/hypotheses.md H7; tested against published_checks)
+  peak_windows: {7_9_am: [7, 9], 3_6_pm: [15, 18]}
+
+lts:
+  penalty: # multiplier on bike travel time by Level of Traffic Stress
+    lts1: {low: 1.0, mode: 1.0, high: 1.0, source: "reference level"}
+    lts2: {low: 1.0, mode: 1.15, high: 1.3, source: "expert guess"}
+    lts3: {low: 1.2, mode: 1.5, high: 2.0, source: "expert guess"}
+    lts4: {low: 1.5, mode: 2.5, high: 4.0, source: "expert guess"}
+    rough: {low: 1.3, mode: 1.6, high: 2.2, source: "expert guess: unpaved off-road edges (config/lts_rules.yaml surface)"}
+  max_distance_to_lts2_m: {low: 50, mode: 100, high: 200, source: "expert guess"}
+
+capacity:
+  overflow_probability_eps: {low: 0.02, mode: 0.05, high: 0.15, source: "low: NYC bike-share operating agreement, peak hours 8-20 h Mon-Fri station usable >= 98% (NYC Comptroller 'Riding Forward', Nov 2023, Figure 8); mode: observed peak-hour unavailability of typical stations in Manhattan below 59th St, June-July 2023, 5% (same report); high: type-2 service level 85% (share of returns served at once), Schuijbroek, Hampshire & van Hoeve 2017, EJOR 257(3), Sect. 3; with Poisson arrivals the share of arrivals finding a full zone equals the share of time it is full (PASTA). All docked systems, 'full or empty' combined; our eps is checked at the busiest hour, so it is stricter than a peak-window average"}   # P(parked bikes > capacity)
+  # Dwell W (hours a bike stands in a zone until its next rental) is not set directly; it is derived:
+  #   W = 24 / trips_per_bike_day - mean ride time (ride time from the stage 3-4 trip model, ~8 min)
+  # mode 2.0 -> W ~ 11.9 h; low 1.0 -> ~23.9 h; high 3.5 -> ~6.7 h. The same parameter fixes the fleet:
+  #   fleet ~ trips per day / trips_per_bike_day (+ reserve).
+  # Occupancy uses the time-varying M_t/M/inf model hour by hour over daily_profile (Eick, Massey & Whitt 1993),
+  # capacity taken at the busiest hour; not "peak hour x W".
+  trips_per_bike_day: {low: 1.0, mode: 2.0, high: 3.5, source: "CIE 'Shared Ambition 2024: Benchmarking Bike Sharing in 148 cities' (full-year 2023 averages incl. winter, the same source and season as bikeshare_share.target_share_of_trips): low 1.0 = median (half of cities below 1); mode 2.0 = two thirds of cities below 2, our demand level is above the median (near the best German city), expert guess at that bound; high 3.5 = inside the top ten (3-7). For reference only, not used: Fluctuo / POLIS 'European Shared Mobility Index' Q3 2023 (summer, 33 large cities): dockless 2.1, station-based 3.6. City-wide fleet averages: dwell in central zones is likely shorter, so zone sizes are conservative"}
+  size_classes_spaces: {S: 10, M: 20, L: 40}          # design choice
+  area_m2_per_space:  {low: 1.2, mode: 1.6, high: 2.6, source: "low: Austrian RVS guideline values for bike racks, as summarised by Land Tirol 'Abstellanlagen fuer Fahrraeder'; mode: FGSV 'Hinweise zum Fahrradparken' (2012), as cited by Stadt Salzburg 'Fahrradparken' guideline (FGSV original not openly available, TRID record only; values taken from the citing guides); high: same FGSV value plus ~1 m2 per space for the access aisle"}
+
+optimisation:
+  # design choice: largest servable pairs holding this share of servable
+  # trips enter the MILP; every plan is re-scored on full demand. 0.8 and 0.7 gave the same N = 20 plan quality.
+  od_pairs_demand_share_kept: 0.8
+  # The MILP limits the number of zones N (no money budget: there are no open unit costs for marking zones); the
+  # size of each zone is shrunk after solving to the smallest class that holds its load, and the plan's area
+  # (spaces x capacity.area_m2_per_space) is reported as the space used. 146 = number of today's bike parking sites
+  # among the merged candidates.
+  zone_counts: [5, 10, 15, 20, 30, 40, 60, 80, 100, 146]
+  # descriptive only (research/hypotheses.md H4): N* is where the gain per extra zone falls below this share of the
+  # largest gain per zone on the curve
+  h4_relative_gain_threshold: 0.5
+  mip_rel_gap: 0.0      # design choice: a plan is called optimal only at gap 0
+  time_limit_s: 900     # design choice: per solve; a plan at the limit is kept as "best found" with its gap
+  # design choice: loss = any load allowed, size =
+  # smallest class holding the peak load (L if none), riders lost by Erlang B, objective D_net; hard = the old rule
+  # (no zone above m*_L), used in the stage 7 comparison
+  capacity_rule: loss
+  # design choice: per open zone, the swaps with the largest exact gain in D that are scored by exact D_net
+  search_loss_checked_moves: 5
+
+sensitivity:   # stage 7
+  # design choice: plans compared at a small, a middle and the largest N; the
+  # tornado plot uses tornado_n
+  n_zones: [20, 60, 146]
+  tornado_n: 60
+  # design choice: extra size class XL; its m* follows the eps rule like S/M/L
+  xl_spaces: 80
+  # design choice: merge radius variants
+  merge_radius_m_variants: [30, 75]
+  # design choice: passes of the size <-> attraction fixed point when logit_mu > 0
+  mu_max_passes: 3
+
+viz:   # figures, maps and slides
+  # design choice: plan size for single-N figures (hero map, pairs vs points, regret matrix); the middle of the
+  # zones curve and the N of the stage 7 tornado
+  hero_n: 60
+  # design choice: largest directed cell pairs per scenario drawn as lines on the interactive map
+  map_top_pairs: 100

@@ -1,0 +1,32 @@
+# Open city data, downloaded by `python -m bikezones.data.city_open` (part of `make external`).
+
+name: city_kitas
+title: "Frühkindliche Bildungs- und Betreuungsorte der Stadt Wolfsburg (childcare and early education sites)"
+publisher: "Stadt Wolfsburg, Geoportal"
+source_url: "https://geoportal.stadt.wolfsburg.de/geonetwork3/srv/ger/catalog.search#/metadata/87b0ed9b-ebc4-4720-b537-d3b923e79d57"
+download: "python -m bikezones.data.city_open"
+accessed: "2026-10-21"
+
+licence: "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)"
+licence_url: "https://www.govdata.de/dl-de/by-2-0"
+licence_verified: true
+licence_evidence: "Geoportal metadata record 87b0ed9b-ebc4-4720-b537-d3b923e79d57 (otherConstraints), read 2026-10-21"
+attribution: "Stadt Wolfsburg (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)"
+
+status: observed
+snapshot: false
+commit_to_git: false
+
+city:
+  wfs_url: "https://gdiservices.stadt.wolfsburg.de/geoserver/inspire_kitas/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&typeNames=inspire_kitas:kitas&outputFormat=json"
+  file: data/raw/city/city_kitas.geojson
+  features_sha256: 9486317887eb4a212162d6b1a93ab595c1035704fb41dece1964c041a8155d28   # 2026-10-21
+
+coverage: "City of Wolfsburg"
+crs: "EPSG:25832"
+features: 70
+fields: []
+
+completeness_note: "Official list; used instead of OSM kindergartens (education destinations)."
+used_in_stages: [3]
+notes: ""

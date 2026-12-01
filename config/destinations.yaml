@@ -1,0 +1,48 @@
+# Destinations by trip purpose (MiD 2017 categories, see params attraction_weights) and building rules
+# for the jobs proxy. Used by bikezones.data.osm_features (what to download) and
+# bikezones.features.destinations (how to count).
+
+# OSM tag values that count as one destination of each purpose. A POI matching several purposes counts
+# once, in the first purpose listed here.
+purposes:
+  education:
+    amenity: [school, university, college, music_school, language_school, prep_school]
+    # kindergartens come from the city layer city_kitas (official, complete); OSM kindergartens are not counted
+  services:
+    amenity: [bank, pharmacy, doctors, dentist, clinic, hospital, post_office, townhall, police, library,
+              courthouse, social_facility, veterinary, community_centre, social_centre, driving_school]
+    healthcare: [doctor, dentist, pharmacy, clinic, hospital, centre, physiotherapist, alternative]
+    # plus the city layer city_social_facilities
+  retail:
+    shop: any            # every shop value except "no" / "vacant"
+    amenity: [marketplace]
+  leisure:
+    amenity: [restaurant, cafe, bar, pub, fast_food, biergarten, ice_cream, cinema, theatre, arts_centre,
+              nightclub, events_venue]
+    leisure: [sports_centre, fitness_centre, stadium, swimming_area, water_park, park, golf_course, ice_rink,
+              bowling_alley, escape_game, dance]
+    tourism: [museum, attraction, zoo, theme_park, gallery]
+  transit:
+    railway: [station, halt]
+    # plus bus stops from legacy_bus_stops
+shop_exclude: ["no", vacant, disused]
+private_access: [private, "no", customers]   # leisure POIs with this access are not counted (e.g. home pools)
+
+# Buildings for the jobs proxy: jobs outside the plant are spread over non-residential floor area.
+buildings:
+  residential: [house, residential, apartments, detached, semidetached_house, terrace, bungalow, dormitory,
+                farm, static_caravan, cabin]
+  no_jobs: [garage, garages, carport, shed, hut, roof, greenhouse, barn, farm_auxiliary, stable, cowshed,
+            ruins, construction, bridge, bunker, container, kiosk, toilets, transformer_tower, service, tank,
+            silo, parking]
+  # building=yes (type unknown) counts as non-residential only outside residential land use
+  ambiguous: ["yes"]
+  default_levels:
+    office: 4
+    commercial: 3
+    retail: 1
+    industrial: 1
+    warehouse: 1
+    school: 2
+    other: 2
+  max_levels: 30

@@ -1,0 +1,27 @@
+# Candidate zone locations (stage 4). Numbers (radii, distances) are in config/params.yaml `candidates`.
+# Order of `sources` = merge priority: when two points lie within the merge radius, the earlier source wins.
+
+sources:
+  bike_parking:            # existing bike parking (OSM via legacy)
+    layer: legacy_bike_parking
+  bus_stop:                # bus stop platforms on the pavement (OSM via legacy)
+    layer: legacy_bus_stops
+    exclude: {public_transport: [stop_position]}     # the point where the bus stops on the carriageway
+  pedestrian:              # midpoints of pedestrian streets and squares (OSM graph of stage 2)
+    graph_highway: [pedestrian]
+  car_parking_street:      # on-street car parking: a car space can become a bike zone
+    layer: legacy_car_parking
+    keep: {parking: [street_side, lane, layby]}
+  car_parking:             # other public car parks, at ground level
+    layer: legacy_car_parking
+    exclude: {parking: [street_side, lane, layby, underground, multi-storey, rooftop]}
+  cell_centre:             # centre of every cell of the optimisation area
+
+# OSM `access` of a point (layers with an access tag). Missing access = public.
+access:
+  public: ["yes", permissive, destination, public]
+  owner_consent: [customers]   # kept with needs_owner_consent = true; not in the main run (stage 7 sensitivity)
+  # any other value (private, no, permit, delivery, hgv, ...) excludes the point
+
+# Tie-break inside one source: larger existing capacity first (bike parking), then closer to the
+# nearest LTS <= 2 bike edge, then the smaller id (reproducible).

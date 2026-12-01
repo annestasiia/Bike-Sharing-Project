@@ -1,0 +1,33 @@
+# External open data, downloaded by `python -m bikezones.data.call_a_bike` (part of `make external`).
+
+name: call_a_bike_hamburg
+title: "Rental bike data with geospatial features in Hamburg, Germany (Call a Bike / StadtRAD bookings per station and hour)"
+publisher: "Roussel, Cédric; Rolwes, Alexander; Böhm, Klaus (i3mainz), Zenodo; raw data: Deutsche Bahn Connect, Call a Bike open data"
+source_url: "https://zenodo.org/records/14711388"
+download: "python -m bikezones.data.call_a_bike"
+accessed: "2026-11-25"
+
+licence: "CC-BY-4.0"
+licence_url: "https://creativecommons.org/licenses/by/4.0/"
+licence_verified: true
+licence_evidence: "Zenodo record page 10.5281/zenodo.14711388, licence field 'Creative Commons Attribution 4.0 International', read 2026-11-25; the raw DB Call a Bike data were published by Deutsche Bahn under CC BY 4.0 (record description: retrieved from data.deutschebahn.com on 2021-04-30)"
+attribution: "Roussel, C., Rolwes, A., Böhm, K. (2025): Rental bike data with geospatial features in Hamburg, Germany. Zenodo, doi:10.5281/zenodo.14711388, CC BY 4.0; raw data: Deutsche Bahn Connect GmbH, Call a Bike open data"
+
+status: observed
+snapshot: false
+commit_to_git: false
+
+file:
+  url: "https://zenodo.org/records/14711388/files/Call_a_Bike.csv?download=1"
+  path: data/raw/external/call_a_bike_hamburg/Call_a_Bike.csv
+  md5: a2fb874bfa2fd57b54d1842368c9a4b7      # as listed on the Zenodo record, checked 2026-11-25
+  size_bytes: 270060200
+
+coverage: "Hamburg (StadtRAD, station-based), hourly bookings per station, 2014-01-01 01:00 to 2014-12-06 00:00 (the record says 2014 to mid 2017, but the CSV stops at 1,048,575 data rows, the Excel row limit)"
+crs: "EPSG:4326"
+features: 1048575        # rows (station x hour), 130 stations
+fields: [DATE, STATION_ID, STATION_NAME, STATION_LAT, STATION_LNG, BOOKINGS]
+
+completeness_note: "Cut at the Excel row limit (see coverage). STATION_LAT holds longitudes and STATION_LNG latitudes (swapped). Hour label not documented (start or end of the hour): both readings are shown. The 11 geospatial feature columns of the record are not used."
+used_in_stages: [7]
+notes: "Only the weekday hourly profile is used. Station-based system in a large city, 2014: a reference, not ground truth for Wolfsburg."

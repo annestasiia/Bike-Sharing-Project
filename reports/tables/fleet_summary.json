@@ -1,0 +1,346 @@
+{
+  "rule": "trips to zones by logit shares; fleet = D_net / TBD; night stock and Skellam bound on zones; every final plan under every demand scenario, plan sizes fixed; headline = recommended plan under P50 demand, TBD mode",
+  "trips_per_bike_day": {
+    "low": 1.0,
+    "mode": 2.0,
+    "high": 3.5
+  },
+  "stage5_all_trips": {
+    "P10": {
+      "fleet_mode": 612.8,
+      "night_stock_opt_area": 170.0,
+      "upper_skellam_opt_area": 356.3
+    },
+    "P50": {
+      "fleet_mode": 1291.6,
+      "night_stock_opt_area": 306.2,
+      "upper_skellam_opt_area": 548.0
+    },
+    "P90": {
+      "fleet_mode": 2209.6,
+      "night_stock_opt_area": 469.6,
+      "upper_skellam_opt_area": 730.6
+    }
+  },
+  "checks": {
+    "max_abs_little": 5.716854047932429e-07,
+    "all_plans_cover_night_stock_and_transit": {
+      "low": true,
+      "mode": true,
+      "high": false
+    },
+    "max_abs_net_day_per_zone": 3.4624502959212933e-07
+  },
+  "per_n_recommended": [
+    {
+      "n_zones": 5,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 29.7,
+        "fleet": {
+          "low": 29.7,
+          "mode": 14.9,
+          "high": 8.5
+        },
+        "night_stock": 7.5,
+        "transit_max": 0.5,
+        "moves_upper": 6.7,
+        "moves_upper_cells": 8.2,
+        "pooling_ratio": 0.818,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 6.6,
+        "mode_P50": 14.9,
+        "high": 33.6
+      },
+      "night_stock_range": [
+        6.4,
+        7.5
+      ],
+      "moves_upper_range": [
+        5.9,
+        7.2
+      ]
+    },
+    {
+      "n_zones": 10,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 57.4,
+        "fleet": {
+          "low": 57.4,
+          "mode": 28.7,
+          "high": 16.4
+        },
+        "night_stock": 13.5,
+        "transit_max": 1.0,
+        "moves_upper": 13.1,
+        "moves_upper_cells": 15.4,
+        "pooling_ratio": 0.846,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 12.2,
+        "mode_P50": 28.7,
+        "high": 69.3
+      },
+      "night_stock_range": [
+        11.7,
+        13.5
+      ],
+      "moves_upper_range": [
+        11.0,
+        14.5
+      ]
+    },
+    {
+      "n_zones": 15,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 81.9,
+        "fleet": {
+          "low": 81.9,
+          "mode": 40.9,
+          "high": 23.4
+        },
+        "night_stock": 16.9,
+        "transit_max": 1.3,
+        "moves_upper": 19.0,
+        "moves_upper_cells": 22.0,
+        "pooling_ratio": 0.863,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 16.2,
+        "mode_P50": 40.9,
+        "high": 106.1
+      },
+      "night_stock_range": [
+        14.2,
+        17.1
+      ],
+      "moves_upper_range": [
+        15.3,
+        22.0
+      ]
+    },
+    {
+      "n_zones": 20,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 105.0,
+        "fleet": {
+          "low": 105.0,
+          "mode": 52.5,
+          "high": 30.0
+        },
+        "night_stock": 20.3,
+        "transit_max": 1.6,
+        "moves_upper": 24.7,
+        "moves_upper_cells": 28.5,
+        "pooling_ratio": 0.866,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 19.9,
+        "mode_P50": 52.5,
+        "high": 140.8
+      },
+      "night_stock_range": [
+        16.8,
+        21.1
+      ],
+      "moves_upper_range": [
+        19.4,
+        29.2
+      ]
+    },
+    {
+      "n_zones": 30,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 149.1,
+        "fleet": {
+          "low": 149.1,
+          "mode": 74.5,
+          "high": 42.6
+        },
+        "night_stock": 26.6,
+        "transit_max": 2.3,
+        "moves_upper": 35.9,
+        "moves_upper_cells": 38.9,
+        "pooling_ratio": 0.922,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 26.8,
+        "mode_P50": 74.5,
+        "high": 210.0
+      },
+      "night_stock_range": [
+        21.1,
+        29.2
+      ],
+      "moves_upper_range": [
+        27.4,
+        43.4
+      ]
+    },
+    {
+      "n_zones": 40,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 186.1,
+        "fleet": {
+          "low": 186.1,
+          "mode": 93.0,
+          "high": 53.2
+        },
+        "night_stock": 31.7,
+        "transit_max": 2.8,
+        "moves_upper": 46.1,
+        "moves_upper_cells": 49.2,
+        "pooling_ratio": 0.937,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 32.9,
+        "mode_P50": 93.0,
+        "high": 265.3
+      },
+      "night_stock_range": [
+        25.0,
+        35.1
+      ],
+      "moves_upper_range": [
+        34.8,
+        56.1
+      ]
+    },
+    {
+      "n_zones": 60,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 253.1,
+        "fleet": {
+          "low": 253.1,
+          "mode": 126.5,
+          "high": 72.3
+        },
+        "night_stock": 39.0,
+        "transit_max": 3.6,
+        "moves_upper": 65.4,
+        "moves_upper_cells": 71.3,
+        "pooling_ratio": 0.918,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 42.1,
+        "mode_P50": 126.5,
+        "high": 377.6
+      },
+      "night_stock_range": [
+        29.2,
+        46.0
+      ],
+      "moves_upper_range": [
+        47.6,
+        81.7
+      ]
+    },
+    {
+      "n_zones": 80,
+      "recommended": "P50",
+      "P50_demand": {
+        "D_net": 316.5,
+        "fleet": {
+          "low": 316.5,
+          "mode": 158.3,
+          "high": 90.4
+        },
+        "night_stock": 44.9,
+        "transit_max": 4.5,
+        "moves_upper": 84.5,
+        "moves_upper_cells": 93.6,
+        "pooling_ratio": 0.902,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 50.5,
+        "mode_P50": 158.3,
+        "high": 487.5
+      },
+      "night_stock_range": [
+        32.3,
+        55.2
+      ],
+      "moves_upper_range": [
+        60.2,
+        106.9
+      ]
+    },
+    {
+      "n_zones": 100,
+      "recommended": "P90",
+      "P50_demand": {
+        "D_net": 377.6,
+        "fleet": {
+          "low": 377.6,
+          "mode": 188.8,
+          "high": 107.9
+        },
+        "night_stock": 50.7,
+        "transit_max": 5.2,
+        "moves_upper": 102.9,
+        "moves_upper_cells": 115.4,
+        "pooling_ratio": 0.891,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 57.7,
+        "mode_P50": 188.8,
+        "high": 601.1
+      },
+      "night_stock_range": [
+        34.4,
+        66.3
+      ],
+      "moves_upper_range": [
+        71.5,
+        132.4
+      ]
+    },
+    {
+      "n_zones": 146,
+      "recommended": "P90",
+      "P50_demand": {
+        "D_net": 509.0,
+        "fleet": {
+          "low": 509.0,
+          "mode": 254.5,
+          "high": 145.4
+        },
+        "night_stock": 66.0,
+        "transit_max": 7.0,
+        "moves_upper": 144.7,
+        "moves_upper_cells": 156.4,
+        "pooling_ratio": 0.925,
+        "zones_swing_over_spaces": 0
+      },
+      "fleet_interval": {
+        "low": 76.1,
+        "mode_P50": 254.5,
+        "high": 821.3
+      },
+      "night_stock_range": [
+        43.0,
+        89.8
+      ],
+      "moves_upper_range": [
+        99.4,
+        187.3
+      ]
+    }
+  ]
+}

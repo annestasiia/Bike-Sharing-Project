@@ -1,0 +1,116 @@
+# Slide texts.
+# No number is typed here: {{ key }} is replaced by reports/tables/key_numbers.json (scripts/key_numbers.py fmt),
+# {{ key|name }} by the readable name of a text value from `names` below. Thresholds of the pre-registered
+# hypotheses (research/hypotheses.md) are rules, not results, and are written out.
+# Each slide: title, lead (one sentence), bullets (at most four), figure (file in reports/figures, optional),
+# notes (speaker notes; PPTX notes and HTML <aside>).
+
+deck:
+  title: "Parking zones for shared bikes in central Wolfsburg"
+  subtitle: "Where, how large, and how robust: an open, reproducible siting study"
+  footer: "Model output from open data. Code and method: docs/method.md"
+
+names:
+  bikeshare_share.target_share_of_trips: "bike-share share of all trips"
+  rail_commuters.bikeshare_share: "bike-share share of rail in-commuters"
+  access.half_access_walk_min: "walk time at which half still use a zone (t50)"
+
+slides:
+  - title: "Where should shared bikes park in central Wolfsburg?"
+    lead: "Free-floating bikes need designated parking zones. Given N zones, where should they go and how large should each be, to serve the most short bike trips?"
+    bullets:
+      - "{{ demand.trips_P50 }} bike-share trips a day in the central scenario (P10 {{ demand.trips_P10 }}, P90 {{ demand.trips_P90 }})"
+      - "Recommended plan with {{ viz.hero_n }} zones; {{ scen.core_zones_hero }} of them are chosen in every demand scenario"
+    figure: fig00_hero.png
+    notes: "Left: modelled departures at P50. Middle: width of the P10-P90 interval. Right: the recommended plan; filled zones form the robust core."
+
+  - title: "A trip needs a zone at both ends"
+    lead: "So the model covers origin-destination pairs, not demand points, and sizes each zone from how many bikes stand in it hour by hour."
+    bullets:
+      - "Demand with intervals: P10 / P50 / P90 scenarios from Monte Carlo draws of every uncertain parameter"
+      - "Zone choice: walk access by a logit model; a trip is served only if both ends have a zone within reach"
+      - "Capacity: occupancy model M/M/inf by hour, losses when a zone is full"
+      - "Siting: MILP plus local search on the exact objective; the MIP gap is always recorded"
+    notes: "Seven hypotheses H1-H7 were fixed with their thresholds before the results (research/hypotheses.md)."
+
+  - title: "Open data only"
+    lead: "Every input is openly published with a licence; each unknown parameter has a low, mode and high value and a source."
+    bullets:
+      - "{{ data.datasets_used }} datasets with a verified open licence, {{ data.datasets_observed }} of them observed: census grid, OpenStreetMap, city open data, employment statistics"
+      - "{{ cand.n }} candidate zone sites in {{ cand.opt_cells }} H3 cells of the optimisation area"
+      - "No shared-bike trip data for Wolfsburg exist openly, so demand is modelled, not observed"
+    figure: fig01_infrastructure_gaps.png
+    notes: "The map compares today's bike parking with the density of people and destinations (stage 1 audit)."
+
+  - title: "Demand is concentrated (H1 supported)"
+    lead: "The busiest 10% of cells hold {{ demand.h1_P50 }}% of departures in the central scenario."
+    bullets:
+      - "P10 {{ demand.h1_P10 }}%, P90 {{ demand.h1_P90 }}%: the pre-registered rule (at least 40%) holds in all three"
+      - "The main station is the largest single source: rail in-commuters who continue by bike"
+    figure: fig02_lorenz.png
+    notes: "Lorenz curves of departures per cell. The share depends on the bike-share share of rail in-commuters, an expert guess tested in the sensitivity analysis."
+
+  - title: "The daily profile matches an observed system"
+    lead: "Against Call a Bike Hamburg weekdays, the largest gap of cumulative daily shares is {{ ext.ks }}."
+    bullets:
+      - "Peaks start at {{ ext.am_peak }} h and {{ ext.pm_peak }} h in both"
+      - "The model's morning peak is sharper; this affects night stock and rebalancing, not the places"
+    figure: fig03_daily_profile.png
+    notes: "The only external check possible with open data: an hourly profile, not trip counts."
+
+  - title: "Pairs choose other places than points (H2 supported)"
+    lead: "A model that covers demand points overstates served trips by {{ h2.overstatement_min }}-{{ h2.overstatement_max }}%."
+    bullets:
+      - "Point and pair plans share as few as {{ h2.overlap_min }}% of their zones"
+      - "A point zone counts a trip even when its other end has no zone"
+    figure: fig04_pairs_vs_points.png
+    notes: "Both plans scored with the pair model. The overstatement falls with the number of zones."
+
+  - title: "A night stock, not an overflow (H7 rejected)"
+    lead: "The largest net peak inflow reaches {{ h7.max_ratio_P50 }} of zone capacity, at the main station in the afternoon."
+    bullets:
+      - "No zone overflows within a peak even if it starts empty"
+      - "Fleet for {{ viz.hero_n }} zones: {{ fleet.hero_mode }} bikes (interval {{ fleet.hero_low }}-{{ fleet.hero_high }}), night stock {{ fleet.hero_night_stock }}"
+    figure: fig09_station_balance.png
+    notes: "Arrivals and departures by hour in the main station cell, P50. Zone sizes come from the served trips only."
+
+  - title: "More zones, diminishing returns (H4 in part)"
+    lead: "{{ viz.hero_n }} zones serve {{ siting.dnet_P50_N60 }} trips a day ({{ siting.share_P50_N60 }}% of all bike-share trips) in the central scenario."
+    bullets:
+      - "{{ siting.n_max }} zones serve {{ siting.dnet_P50_N146 }} ({{ siting.share_P50_N146 }}%)"
+      - "The gain per extra zone falls, but the curve has no clear knee"
+      - "A simple greedy plan is at most {{ compare.greedy_gap_max }}% worse than the final plan"
+    figure: fig05_zones_coverage.png
+    notes: "Band: P10-P90 scenarios. Compare scenarios in trips per day; shares only within a scenario."
+
+  - title: "A robust core (H5 supported)"
+    lead: "{{ scen.core_zones_hero }} of {{ viz.hero_n }} zones ({{ scen.core_share_hero }}%) are chosen whatever the demand scenario."
+    bullets:
+      - "The core is at least {{ scen.core_share_min }}% of the plan at every number of zones"
+      - "Whichever scenario comes true, the recommended plan serves at most {{ scen.max_regret_rel_max }}% fewer trips than the plan made for it"
+    figure: fig06_regret.png
+    notes: "Regret: served trips lost when a plan made for one scenario meets another scenario's demand."
+
+  - title: "What drives the answer"
+    lead: "Of {{ sens.params_total }} parameters varied one at a time, {{ sens.params_small }} cost at most 0.1% of served trips if wrong."
+    bullets:
+      - "Largest: the {{ sens.top_parameter|name }}, {{ sens.top_cost }}%"
+      - "Zone size and capacity parameters hardly move the places; they move the fleet"
+    figure: fig08_tornado.png
+    notes: "Cost of being wrong: served trips lost when the plan built at the mode meets demand at the low or high value."
+
+  - title: "What did not hold"
+    lead: "Two of the pre-registered hypotheses were rejected and one was dropped."
+    bullets:
+      - "H6 rejected: requiring a link to a low-stress cycle route leaves the plan almost unchanged (overlap at least {{ h6.overlap_min }}%)"
+      - "H7 rejected: direction of travel creates a night stock, not overflow"
+      - "H3 dropped: today's private bike racks serve one-ended trips and are not a benchmark for shared-bike zones"
+      - "H4 only in part: returns diminish, but there is no single best number of zones"
+
+  - title: "Conclusions and how the model can be wrong"
+    lead: "Start with the robust core, add scenario-dependent zones later, and measure in the first months."
+    bullets:
+      - "Phase 1: the {{ scen.core_zones_hero }} core zones of the {{ viz.hero_n }}-zone plan, the main station zone among them"
+      - "Measure first: trips at the station zones against the residential centre; they test the two expert-guess bike-share shares"
+      - "If the busiest zones turn out elsewhere, revisit the walk parameters from the Paris study"
+      - "All numbers are generated from the stored tables (reports/tables/key_numbers.json)"

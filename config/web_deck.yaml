@@ -1,0 +1,179 @@
+# Web slide deck docs/slides/index.html.
+# A short story of the project for the screen: task, approach, data, method and results, limits. It is not the
+# PDF/PPTX deck (config/slides.yaml), which stays the figure deck for print.
+# No number is typed here: {{ key }} is replaced by reports/tables/key_numbers.json; tables named in `table` are
+# built from the stored tables (viz/web_slides.py TABLES). Thresholds of pre-registered rules are written out.
+#
+# Slide: title (the claim), lead (one sentence, optional), layout, blocks.
+#   layout title  first slide: h1, sub, question, figure, metrics
+#   layout split  main visual on the left (map | figure | table), side cells on the right
+#   layout stack  rows top to bottom
+# Cells: metric {k, v, d} · note {text} · prose {h, text} · list {h, items}
+# Rows (stack): metrics [cells] · prose [cells] · callouts [{h, text}] · steps [{h, text}] · table {...}
+# Visuals: map {page, query, caption} · figure {file, caption} · table {name} or {head, rows}
+
+deck:
+  title: "Parking zones for shared bikes in central Wolfsburg"
+  brand: "Wolfsburg bike zones"
+
+slides:
+  - layout: title
+    title: "Parking zones for shared bikes in central Wolfsburg"
+    sub: "An independent, open study: where to put designated zones for free-floating bikes, how large to make them, and how robust the answer is when demand is uncertain."
+    question: "Given N zones, where should they go to serve the most short bike trips, and how stable is that answer?"
+    by: "Open data only · every number built by code"
+    figure: {file: fig00_hero.png, caption: "Modelled departures at P50, the width of their P10 to P90 interval, and the recommended plan with {{ viz.hero_n }} zones; blue zones form the robust core."}
+    metrics:
+      - {k: "Bike-share demand", v: "{{ demand.trips_P50 }}", d: "trips a day at P50 (P10 {{ demand.trips_P10 }} to P90 {{ demand.trips_P90 }})"}
+      - {k: "Recommended plan", v: "{{ viz.hero_n }} zones", d: "serve {{ siting.dnet_P50_N60 }} trips a day, {{ siting.share_P50_N60 }}% of all"}
+      - {k: "Robust core", v: "{{ scen.core_zones_hero }} / {{ viz.hero_n }}", d: "zones chosen whatever the demand"}
+      - {k: "Worst-case regret", v: "{{ scen.max_regret_rel_max }}%", d: "lost at most by planning for the wrong scenario"}
+
+  - layout: stack
+    title: "The task: designated zones for free-floating bikes"
+    lead: "Free-floating bikes can be left anywhere, and many cities now ask for designated parking zones instead. Then someone has to decide where, how many and how large."
+    rows:
+      - prose:
+          - {h: "The question", text: "Given N zones in the centre of Wolfsburg, where should they go and how large should each be, to serve the most short bike trips?"}
+          - {h: "Why it is hard", text: "No shared-bike trip data are published for Wolfsburg, so demand has to be modelled, with its uncertainty. And a trip needs a zone at both of its ends: covering busy places one by one is not enough."}
+      - metrics:
+          - {k: "Study area", v: "{{ cand.opt_cells }}", d: "H3 cells in the centre where zones may go"}
+          - {k: "Candidate sites", v: "{{ cand.n }}", d: "possible zone locations from open data"}
+          - {k: "Plans", v: "up to {{ siting.n_max }}", d: "zones per plan, for three demand scenarios"}
+
+  - layout: stack
+    title: "Approach: from open data to a robust plan"
+    lead: "Six steps, each checked before the next. Seven hypotheses were fixed with their thresholds before any result."
+    rows:
+      - callouts:
+          - {h: "Pairs, not points", text: "A trip is served only if both of its ends have a zone within walking reach."}
+          - {h: "Uncertainty kept", text: "Every unknown parameter has a low, mode and high value; Monte Carlo draws give P10, P50 and P90 demand."}
+          - {h: "Capacity from occupancy", text: "Each zone is sized from how many bikes stand in it, hour by hour."}
+          - {h: "Robust, not just optimal", text: "Plans for each scenario are scored under the others; zones chosen in all of them form the core."}
+      - steps:
+          - {h: "Open data", text: "{{ data.datasets_used }} licensed datasets"}
+          - {h: "Demand", text: "trips between cells, Monte Carlo"}
+          - {h: "Zone choice", text: "walk access, logit"}
+          - {h: "Capacity", text: "occupancy by hour, M/M/∞"}
+          - {h: "Siting", text: "MILP and local search"}
+          - {h: "Robustness", text: "regret, core, sensitivity"}
+
+  - layout: stack
+    title: "Data: {{ data.datasets_used }} open datasets, but no trip data"
+    lead: "Every input is openly licensed. Shared-bike trips in Wolfsburg are not published, so demand is modelled from where people live, work and go."
+    rows:
+      - table:
+          head: ["Input", "Used for", "Source"]
+          rows:
+            - ["Population on a 100 m grid", "where trips start and end", "Zensus 2022, Statistische Ämter"]
+            - ["Jobs by place of work and residence", "commuting, rail in-commuters", "Federal Employment Agency"]
+            - ["Facilities, streets, paths, bike parking", "destinations, walk and bike network, today's parking", "OpenStreetMap"]
+            - ["Districts, cycling network, childcare, social facilities", "study area, cycling, destinations", "Stadt Wolfsburg open data"]
+            - ["Hourly bike-share bookings, Hamburg", "the one outside check: the daily profile", "Zenodo, CC BY 4.0"]
+            - ["Trip rates, bike-share shares, walk behaviour", "model parameters as low, mode and high", "published studies; expert guesses where none exist"]
+      - metrics:
+          - {k: "Datasets", v: "{{ data.datasets_used }}", d: "with a verified open licence"}
+          - {k: "Observed", v: "{{ data.datasets_observed }}", d: "of them observed, not proxy or synthetic"}
+          - {k: "Trip data", v: "none", d: "demand is a model, checked against an observed profile"}
+
+  - layout: split
+    title: "Today: bike parking does not follow where people go"
+    map: {page: supply.html, query: {layer: gap}, caption: "Live map. Switch the layer, click a cell."}
+    side:
+      - {metric: {k: "Gaps", v: "{{ audit.gap_cells }}", d: "cells in a hot spot of destinations, not of parking"}}
+      - {metric: {k: "Matched", v: "{{ audit.matched_cells }}", d: "cells where both meet"}}
+      - {note: "Hot spots (Gi*) of destinations and of bike parking on H3 cells, from OpenStreetMap and city open data. This is the starting point, not the benchmark: today's racks serve one-ended trips to a facility."}
+
+  - layout: split
+    title: "Demand: where short trips start, and how sure we are"
+    map: {page: demand.html, query: {sc: P50}, caption: "Live map. Switch P10, P50, P90 or the uncertainty layer."}
+    side:
+      - {metric: {k: "Trips a day, P50", v: "{{ demand.trips_P50 }}", d: "P10 {{ demand.trips_P10 }}, P90 {{ demand.trips_P90 }}"}}
+      - {metric: {k: "Concentration", v: "{{ demand.h1_P50 }}%", d: "of departures in the busiest 10% of cells (H1 supported)"}}
+      - {note: "Trips are generated from homes, jobs and destinations and spread over the network; each scenario is the mean of the Monte Carlo draws nearest its quantile. The main station is the largest single source."}
+
+  - layout: split
+    title: "A trip needs a zone at both ends"
+    map: {page: pairs.html, query: {sc: P50, plan: both}, caption: "Live map. Filled dots: plan built on pairs; rings: plan built on single points."}
+    side:
+      - {metric: {k: "Overstated", v: "+{{ h2.overstatement_min }} to {{ h2.overstatement_max }}%", d: "served trips claimed by the point model"}}
+      - {metric: {k: "Shared zones", v: "{{ h2.overlap_min }}%", d: "smallest share the two plans have in common"}}
+      - {note: "Counting each end alone promises trips that cannot be made, and moves zones to places that serve only one end. The model therefore covers origin-destination pairs (H2 supported)."}
+
+  - layout: split
+    title: "Where the zones go"
+    map: {page: zones.html, query: {n: "{{ viz.hero_n }}", plan: rec}, caption: "Live map. Move the slider, switch plans, click a zone for its load."}
+    side:
+      - {metric: {k: "{{ viz.hero_n }} zones", v: "{{ siting.dnet_P50_N60 }}", d: "trips a day at P50, {{ siting.share_P50_N60 }}% of all bike-share trips"}}
+      - {metric: {k: "Robust core", v: "{{ scen.core_zones_hero }} / {{ viz.hero_n }}", d: "zones chosen in every demand scenario"}}
+      - {note: "Plans come from a MILP finished by local search on the exact objective. The recommended plan is the one with the smallest worst-case regret; its core is the safe first phase. Circle size on the map is the zone class, S, M or L."}
+
+  - layout: split
+    title: "How large: most zones are small"
+    lead: "A zone is sized from the bikes that stand in it hour by hour, not from the trips that pass through it."
+    table: {name: sizes}
+    side:
+      - {metric: {k: "Small, S", v: "{{ size.S_hero }} of {{ viz.hero_n }}", d: "zones of {{ size.spaces_S }} spaces in the recommended plan"}}
+      - {metric: {k: "Medium, M", v: "{{ size.M_hero }}", d: "zones of {{ size.spaces_M }} spaces, at the busiest places; large zones of {{ size.spaces_L }} spaces: {{ size.L_hero }}"}}
+      - {metric: {k: "Space needed", v: "{{ size.area_hero }} m²", d: "for {{ size.spaces_hero }} spaces ({{ size.area_hero_low }} to {{ size.area_hero_high }} m² by the area per space)"}}
+      - {note: "Parked bikes follow an hourly occupancy model (M/M/∞). Each zone gets the smallest class that is full at its busiest hour with a probability of at most {{ size.eps_mode }}%; trips that meet a full zone count as lost."}
+
+  - layout: split
+    title: "How many zones? Each one adds less"
+    table: {name: zones}
+    side:
+      - {metric: {k: "{{ siting.n_max }} zones", v: "{{ siting.dnet_P50_N146 }}", d: "trips a day at P50, {{ siting.share_P50_N146 }}% of all"}}
+      - {metric: {k: "Simple greedy", v: "−{{ compare.greedy_gap_max }}%", d: "at most, against the final plan"}}
+      - {note: "The gain per extra zone falls, but the curve has no clear knee: the number of zones is a budget decision, not a threshold (H4 in part)."}
+
+  - layout: split
+    title: "Over the day: a night stock, not an overflow"
+    figure: {file: fig09_station_balance.png, caption: "Busiest cell at the main station, P50: trips by hour and bikes in the zone."}
+    side:
+      - {metric: {k: "Peak inflow", v: "{{ h7.max_ratio_P50 }}", d: "of zone capacity at most, so no zone overflows (H7 rejected)"}}
+      - {metric: {k: "Night stock", v: "{{ fleet.hero_night_stock }}", d: "bikes to place before the morning, {{ viz.hero_n }} zones"}}
+      - {metric: {k: "Fleet", v: "{{ fleet.hero_mode }}", d: "bikes for {{ viz.hero_n }} zones ({{ fleet.hero_low }} to {{ fleet.hero_high }})"}}
+      - {note: "Rail commuters take bikes from the station in the morning and return them in the afternoon. Explore it hour by hour on the balance map."}
+
+  - layout: split
+    title: "How sure are we?"
+    table: {name: sensitivity}
+    side:
+      - {metric: {k: "Most sensitive", v: "{{ sens.top_cost }}%", d: "lost if the {{ sens.top_parameter|name }} is wrong"}}
+      - {metric: {k: "Robust inputs", v: "{{ sens.params_small }} / {{ sens.params_total }}", d: "parameters that cost at most 0.1% if wrong"}}
+      - {metric: {k: "Daily profile", v: "{{ ext.ks }}", d: "largest gap against observed Hamburg bookings; peaks at {{ ext.am_peak }} h and {{ ext.pm_peak }} h in both"}}
+
+  - layout: stack
+    title: "Seven hypotheses, fixed before the results"
+    lead: "Each had a test and a rule for rejection written down at the start; two were changed after the results, and the log says why."
+    rows:
+      - table:
+          head: ["", "Hypothesis", "Result"]
+          rows:
+            - ["H1", "Demand is concentrated in few cells", "Supported: {{ demand.h1_P50 }}% of departures in the busiest 10% of cells"]
+            - ["H2", "Pairs choose other places than points", "Supported: the point model overstates by {{ h2.overstatement_min }} to {{ h2.overstatement_max }}%"]
+            - ["H3", "The plan beats today's bike-parking sites", "Dropped: private racks serve one-ended trips and are no benchmark"]
+            - ["H4", "Each extra zone adds less", "In part: returns fall, but there is no clear knee"]
+            - ["H5", "A robust core exists", "Supported: at least {{ scen.core_share_min }}% of the plan in every scenario"]
+            - ["H6", "A safe-route requirement changes the plan", "Rejected: at least {{ h6.overlap_min }}% of the zones stay"]
+            - ["H7", "Peaks overflow zones and force rebalancing", "Rejected: inflow reaches at most {{ h7.max_ratio_P50 }} of capacity"]
+
+  - layout: stack
+    title: "Limits, and what to do next"
+    rows:
+      - lists:
+          - h: "Known limitations"
+            items:
+              - "Two expert guesses, the bike-share share of all trips and of rail in-commuters, move the zones more than any other input."
+              - "How far people walk to a zone comes from a Paris study, not from Wolfsburg."
+              - "The daily profile is borrowed; it shifts the night stock, not the places."
+          - h: "Next"
+            items:
+              - "Start with the robust core of the recommended plan."
+              - "Measure first: trips at the station zones against the residential centre."
+              - "If the busiest zones turn out elsewhere, revisit the bike-share shares and the walk parameters."
+      - links:
+          - {text: "Project page", href: "../index.html"}
+          - {text: "Interactive maps", href: "../maps/"}
+          - {text: "Figure deck (PDF)", href: "slides.pdf"}
+          - {text: "Figure deck (PPTX)", href: "slides.pptx"}

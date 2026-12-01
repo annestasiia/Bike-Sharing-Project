@@ -1,0 +1,34 @@
+# External open data, downloaded by `python -m bikezones.data.jobs` (part of `make external`).
+
+name: ba_employment
+title: "Gemeindedaten der sozialversicherungspflichtig Beschäftigten nach Wohn- und Arbeitsort, Stichtag 30.06.2025"
+publisher: "Statistik der Bundesagentur für Arbeit"
+source_url: "https://statistik.arbeitsagentur.de/DE/Navigation/Footer/Top-Produkte/Gemeindedaten-sozialversicherungspflichtig-Beschaeftigter-Nav.html"
+download: "python -m bikezones.data.jobs"
+accessed: "2026-10-21"
+
+licence: "Nutzungsbedingungen der Statistik der Bundesagentur für Arbeit: free use, storage and redistribution with source; own calculations must be marked as such"
+licence_url: "https://statistik.arbeitsagentur.de"
+licence_verified: true
+licence_evidence: "Sheet 'Impressum' of the downloaded xlsx, read 2026-10-21"
+attribution: "Statistik der Bundesagentur für Arbeit, Tabellen, Gemeindedaten der sozialversicherungspflichtig Beschäftigten nach Wohn- und Arbeitsort, Nürnberg, Stichtag 30.6.2025 (own calculations)"
+
+status: observed
+snapshot: false
+commit_to_git: false
+
+file_download:
+  url: "https://statistik.arbeitsagentur.de/Statistikdaten/Detail/202506/iiia6/beschaeftigung-sozbe-gemband/gemband-dlk-0-202506-xlsx.xlsx?__blob=publicationFile&v=1"
+  file: data/raw/jobs/gemband-dlk-0-202506.xlsx
+  sha256: a89513bdd5bfa967f9b81b86910e2e5d04376f82ef56b4e86f2212922a5953ff   # 2026-10-21
+  sheet: Gemeindedaten
+  municipality_key: "03103000"   # Wolfsburg, Stadt
+
+coverage: "All German municipalities, 30.06.2025; used: Wolfsburg"
+crs: ""
+features: null
+fields: [Wohnort, Arbeitsort, Wohnort gleich Arbeitsort, Einpendler, Auspendler, Betriebe]
+
+completeness_note: "Covers employees subject to social insurance only (no civil servants, self-employed, marginal jobs): params jobs.non_sv_factor scales it."
+used_in_stages: [3]
+notes: "Wolfsburg 30.06.2025: Wohnort 53015, Arbeitsort 114571, Einpendler 73768 (read by the loader)."

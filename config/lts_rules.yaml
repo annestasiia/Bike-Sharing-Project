@@ -1,0 +1,87 @@
+# Level of Traffic Stress (LTS) for bike edges, simplified after Mekuria, Furth & Nixon (2012),
+# "Low-Stress Bicycling and Network Connectivity", Mineta Transportation Institute report 11-19.
+# LTS 1 = no motor traffic or calm street ... LTS 4 = fast / multi-lane traffic without protection.
+# Rules are applied in this order; the first that fits decides (bikezones.features.lts).
+
+# 1. City cycling layer (radwege) wins where an edge matches one of its segments
+#    (edge midpoint within city_match_m and direction within city_match_angle_deg).
+city_match_m: 15
+city_match_angle_deg: 30
+city_class_lts:          # classes from config/cycling_types.yaml
+  separated: 1
+  shared_path: 1
+  rural: 1
+  painted: lane_rule     # use the painted-lane rule below with the road's speed and lanes
+  mixed_traffic: road_rule
+  other: road_rule
+
+# 2. OSM ways without motor traffic
+off_road_highways: [cycleway, path, track, footway, pedestrian, bridleway, steps, corridor]
+cycle_street_tags: {bicycle_road: "yes", cyclestreet: "yes"}   # Fahrradstraße -> LTS 1
+separated_cycleway_values: [track, separate]                    # cycleway[:side] = track -> LTS 1
+painted_cycleway_values: [lane, shared_lane, opposite_lane]     # -> lane rule
+
+# 3. Painted lane: LTS by speed limit (km/h) and lanes in both directions
+lane_rule:
+  - {max_speed: 50, max_lanes: 2, lts: 2}
+  - {max_speed: 50, max_lanes: 99, lts: 3}
+  - {max_speed: 60, max_lanes: 99, lts: 3}
+  - {max_speed: 999, max_lanes: 99, lts: 4}
+
+# 4. Mixed traffic: LTS by speed limit, lanes and street class
+road_rule:
+  - {max_speed: 30, max_lanes: 2, highways: [living_street, residential, service, unclassified], lts: 1}
+  - {max_speed: 30, max_lanes: 2, highways: any, lts: 2}
+  - {max_speed: 50, max_lanes: 2, highways: [residential, service, unclassified, living_street], lts: 2}
+  - {max_speed: 50, max_lanes: 2, highways: any, lts: 3}
+  - {max_speed: 50, max_lanes: 99, highways: any, lts: 4}
+  - {max_speed: 999, max_lanes: 99, highways: any, lts: 4}
+
+# Defaults when OSM has no maxspeed / lanes (German defaults: 50 km/h in built-up areas; most
+# residential streets are 30 zones). These are assumptions; the share of edges that used a default
+# is reported in the stage 2 notebook.
+default_maxspeed_kmh:
+  living_street: 7
+  residential: 30
+  service: 20
+  unclassified: 50
+  tertiary: 50
+  tertiary_link: 50
+  secondary: 50
+  secondary_link: 50
+  primary: 50
+  primary_link: 50
+  trunk: 80
+  trunk_link: 60
+  other: 50
+maxspeed_words: {walk: 7, "DE:living_street": 7, "DE:urban": 50, "DE:zone30": 30, "DE:zone:30": 30, "DE:rural": 100, none: 130}
+default_lanes:
+  primary: 2
+  secondary: 2
+  other: 2
+
+# Surface: off-road bike edges on rough surface get their own cost class "rough" (penalty in
+# params lts.penalty.rough) instead of LTS 1. Added after the stage 2 router check: unpaved forest and
+# field tracks made model routes much shorter than a public bike router's.
+surface:
+  smooth: [asphalt, paved, concrete, "concrete:plates", "concrete:lanes", paving_stones, compacted, fine_gravel,
+           metal, wood]
+  # surface not tagged: these highways count as rough unless bicycle is designated
+  rough_if_untagged: [track, path, bridleway]
+
+# Walk and bike access (which OSM edges each network may use)
+walk:
+  exclude_highways: [motorway, motorway_link, trunk, trunk_link, construction, proposed, raceway, bus_guideway, busway]
+  exclude_foot: ["no", private]
+  exclude_access: [private, "no"]       # unless foot is yes / designated / permissive
+  cycleway_needs_foot: true             # a cycleway is walkable only with foot = yes / designated / permissive
+bike:
+  exclude_highways: [motorway, motorway_link, construction, proposed, raceway, bus_guideway, busway, bus_stop,
+                     platform, elevator, steps, corridor]
+  trunk_needs_bicycle: true             # trunk only with bicycle = yes / designated
+  exclude_bicycle: ["no", dismount, private, use_sidepath]
+  exclude_access: [private, "no"]       # unless bicycle is yes / designated / permissive
+  footway_needs_bicycle: true           # footway / pedestrian only with bicycle = yes / designated / permissive
+  contraflow_oneway_bicycle: ["no"]     # oneway:bicycle = no -> both directions
+  contraflow_cycleway: [opposite, opposite_lane, opposite_track]
+permit_values: ["yes", designated, permissive]   # quoted: bare yes is a boolean in YAML

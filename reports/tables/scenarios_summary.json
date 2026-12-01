@@ -1,0 +1,324 @@
+{
+  "rule": "regret on D_net (Erlang B losses, plan sizes fixed); OPT = best plan found per N",
+  "per_n": [
+    {
+      "n_zones": 5,
+      "recommended": "P50",
+      "max_regret": 0.014,
+      "max_regret_rel": 0.00041,
+      "core_zones": 5,
+      "core_share": 1.0,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00346,
+        "P50": 0.00163,
+        "P90": 0.00053
+      }
+    },
+    {
+      "n_zones": 10,
+      "recommended": "P50",
+      "max_regret": 3.359,
+      "max_regret_rel": 0.05111,
+      "core_zones": 7,
+      "core_share": 0.7,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00173,
+        "P50": 0.00202,
+        "P90": 0.00471
+      }
+    },
+    {
+      "n_zones": 15,
+      "recommended": "P50",
+      "max_regret": 3.949,
+      "max_regret_rel": 0.05548,
+      "core_zones": 10,
+      "core_share": 0.6667,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00201,
+        "P50": 0.00095,
+        "P90": 0.00178
+      }
+    },
+    {
+      "n_zones": 20,
+      "recommended": "P50",
+      "max_regret": 6.922,
+      "max_regret_rel": 0.05142,
+      "core_zones": 17,
+      "core_share": 0.85,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00155,
+        "P50": 0.00172,
+        "P90": 0.00313
+      }
+    },
+    {
+      "n_zones": 30,
+      "recommended": "P50",
+      "max_regret": 4.395,
+      "max_regret_rel": 0.03514,
+      "core_zones": 26,
+      "core_share": 0.8667,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00129,
+        "P50": 0.00107,
+        "P90": 0.00236
+      }
+    },
+    {
+      "n_zones": 40,
+      "recommended": "P50",
+      "max_regret": 6.425,
+      "max_regret_rel": 0.02364,
+      "core_zones": 34,
+      "core_share": 0.85,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00143,
+        "P50": 0.00185,
+        "P90": 0.00269
+      }
+    },
+    {
+      "n_zones": 60,
+      "recommended": "P50",
+      "max_regret": 8.44,
+      "max_regret_rel": 0.02557,
+      "core_zones": 44,
+      "core_share": 0.7333,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.0012,
+        "P50": 0.00161,
+        "P90": 0.00252
+      }
+    },
+    {
+      "n_zones": 80,
+      "recommended": "P50",
+      "max_regret": 9.419,
+      "max_regret_rel": 0.03107,
+      "core_zones": 57,
+      "core_share": 0.7125,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.001,
+        "P50": 0.00039,
+        "P90": 0.00211
+      }
+    },
+    {
+      "n_zones": 100,
+      "recommended": "P90",
+      "max_regret": 9.824,
+      "max_regret_rel": 0.04637,
+      "core_zones": 80,
+      "core_share": 0.8,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00102,
+        "P50": 0.00064,
+        "P90": 0.00165
+      }
+    },
+    {
+      "n_zones": 146,
+      "recommended": "P90",
+      "max_regret": 6.3,
+      "max_regret_rel": 0.0231,
+      "core_zones": 131,
+      "core_share": 0.8973,
+      "h5": "supported",
+      "own_scenario_lost_share": {
+        "P10": 0.00077,
+        "P50": 0.00087,
+        "P90": 0.0018
+      }
+    }
+  ],
+  "h4": {
+    "P50": {
+      "coverage": "D_net",
+      "steps": [
+        {
+          "from": 0,
+          "to": 5,
+          "pp_per_zone": 0.2303
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "pp_per_zone": 0.2141
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "pp_per_zone": 0.1895
+        },
+        {
+          "from": 15,
+          "to": 20,
+          "pp_per_zone": 0.1794
+        },
+        {
+          "from": 20,
+          "to": 30,
+          "pp_per_zone": 0.1705
+        },
+        {
+          "from": 30,
+          "to": 40,
+          "pp_per_zone": 0.1432
+        },
+        {
+          "from": 40,
+          "to": 60,
+          "pp_per_zone": 0.1297
+        },
+        {
+          "from": 60,
+          "to": 80,
+          "pp_per_zone": 0.1228
+        },
+        {
+          "from": 80,
+          "to": 100,
+          "pp_per_zone": 0.1249
+        },
+        {
+          "from": 100,
+          "to": 146,
+          "pp_per_zone": 0.1081
+        }
+      ],
+      "max_pp_per_zone": 0.2303,
+      "relative_threshold": 0.5,
+      "N_star": 100,
+      "N_star_registered": 0
+    },
+    "P10": {
+      "coverage": "D_net",
+      "steps": [
+        {
+          "from": 0,
+          "to": 5,
+          "pp_per_zone": 0.3794
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "pp_per_zone": 0.3527
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "pp_per_zone": 0.2453
+        },
+        {
+          "from": 15,
+          "to": 20,
+          "pp_per_zone": 0.2232
+        },
+        {
+          "from": 20,
+          "to": 30,
+          "pp_per_zone": 0.1933
+        },
+        {
+          "from": 30,
+          "to": 40,
+          "pp_per_zone": 0.1612
+        },
+        {
+          "from": 40,
+          "to": 60,
+          "pp_per_zone": 0.1391
+        },
+        {
+          "from": 60,
+          "to": 80,
+          "pp_per_zone": 0.1275
+        },
+        {
+          "from": 80,
+          "to": 100,
+          "pp_per_zone": 0.1201
+        },
+        {
+          "from": 100,
+          "to": 146,
+          "pp_per_zone": 0.108
+        }
+      ],
+      "max_pp_per_zone": 0.3794,
+      "relative_threshold": 0.5,
+      "N_star": 30,
+      "N_star_registered": 0
+    },
+    "P90": {
+      "coverage": "D_net",
+      "steps": [
+        {
+          "from": 0,
+          "to": 5,
+          "pp_per_zone": 0.1522
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "pp_per_zone": 0.1765
+        },
+        {
+          "from": 10,
+          "to": 15,
+          "pp_per_zone": 0.1695
+        },
+        {
+          "from": 15,
+          "to": 20,
+          "pp_per_zone": 0.1702
+        },
+        {
+          "from": 20,
+          "to": 30,
+          "pp_per_zone": 0.1509
+        },
+        {
+          "from": 30,
+          "to": 40,
+          "pp_per_zone": 0.1298
+        },
+        {
+          "from": 40,
+          "to": 60,
+          "pp_per_zone": 0.1293
+        },
+        {
+          "from": 60,
+          "to": 80,
+          "pp_per_zone": 0.1254
+        },
+        {
+          "from": 80,
+          "to": 100,
+          "pp_per_zone": 0.1179
+        },
+        {
+          "from": 100,
+          "to": 146,
+          "pp_per_zone": 0.1083
+        }
+      ],
+      "max_pp_per_zone": 0.1765,
+      "relative_threshold": 0.5,
+      "N_star": null,
+      "N_star_registered": 0
+    }
+  }
+}

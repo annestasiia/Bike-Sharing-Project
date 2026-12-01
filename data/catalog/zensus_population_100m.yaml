@@ -1,0 +1,35 @@
+# External open data, downloaded by `python -m bikezones.data.zensus` (part of `make external`).
+
+name: zensus_population_100m
+title: "Zensus 2022: Bevölkerungszahlen in Gitterzellen (100 m grid)"
+publisher: "Statistische Ämter des Bundes und der Länder"
+source_url: "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html"
+download: "python -m bikezones.data.zensus"
+accessed: "2026-10-21"
+
+licence: "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)"
+licence_url: "https://www.govdata.de/dl-de/by-2-0"
+licence_verified: true
+licence_evidence: "Datensatzbeschreibung_Bevoelkerungszahl_Gitterzellen.xlsx inside the zip, and the Destatis download page (Gitterdaten, 'OpenData'), read 2026-10-21"
+attribution: "© Statistische Ämter des Bundes und der Länder, 2024. Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)"
+
+status: observed
+snapshot: false
+commit_to_git: false
+
+zip:
+  url: "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip"
+  file: data/raw/zensus/Zensus2022_Bevoelkerungszahl.zip
+  sha256: 1a8428d31eab264c8717bfdcbf40fbd66c217edb2e2a98d0e67741bd8a1a941a   # 2026-10-21
+  member: Zensus2022_Bevoelkerungszahl_100m-Gitter.csv
+  crs: "EPSG:3035"          # x_mp_100m / y_mp_100m are cell centres in ETRS89-LAEA
+  cell_size_m: 100
+
+coverage: "Germany, census day 15 May 2022; cells without residents are not in the file"
+crs: "EPSG:3035"
+features: 5633           # 100 m cells in the bounding box of the demand area (2026-10-21)
+fields: [GITTER_ID_100m, x_mp_100m, y_mp_100m, Einwohner]
+
+completeness_note: "Counts are perturbed by the Cell-Key method (secrecy); sums can deviate slightly. 277 addresses in 163 municipalities nationwide are not on the grid (dataset description)."
+used_in_stages: [2, 3]
+notes: "'–' means exactly zero or set to zero. Interpolated to H3 by area share (bikezones.features.interpolation)."

@@ -1,0 +1,34 @@
+# Snapshot from the legacy repository. Generated in stage 0 from the GitHub tree listing at the pinned
+# commit; git_blob_sha and size_bytes are what GitHub reports and what `python -m bikezones.data.legacy` verifies.
+
+name: legacy_transit
+title: "Transit (stations, rail, other)"
+publisher: "OpenStreetMap contributors"
+source_url: "https://github.com/annestasiia/wolfsburg-activity-map/blob/8f2687caa9ee642d0aafe714df17ade01fcdb827/public/wolfsburg_transit.geojson"
+download: "snapshot from legacy repo: python -m bikezones.data.legacy"
+accessed: "2026-10-21"
+
+licence: "ODbL-1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: true
+attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+legacy:
+  repo: annestasiia/wolfsburg-activity-map
+  commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827
+  path: public/wolfsburg_transit.geojson
+  git_blob_sha: 834e616f6b69a6b6cf2a88fc6914111e105b4ae6
+  size_bytes: 2182722
+
+coverage: "bbox (S,W,N,E) 52.222,10.525,52.858,11.187; 90% of objects inside the city; query extent covers 89.6% of the city area"
+crs: "EPSG:4326"
+features: 1372
+fields: ["id", "transitMode", "name", "public_transport", "bus", "network", "operator", "highway", "shelter", "tactile_paving", "bench", "lit"]
+
+completeness_note: ""
+used_in_stages: [3, 4]
+notes: "Stage 1 inventory (data/catalog/legacy_inventory.md): OSM ids (node/..., way/...); Overpass bbox 52.35-52.50 N in legacy scripts/fetch-transit.cjs, so stops cover ~90% of the city; bus stops come from legacy_bus_stops."

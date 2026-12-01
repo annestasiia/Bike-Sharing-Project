@@ -1,0 +1,70 @@
+{
+  "graph": {
+    "nodes": 32554,
+    "edges": 85714,
+    "walk_arcs": 81993,
+    "bike_arcs": 60551,
+    "walk_nodes_in_largest_component": 0.9752,
+    "bike_nodes_in_largest_component": 0.9601
+  },
+  "lts": {
+    "share_of_city_bike_length": {
+      "lts1": 0.9367,
+      "lts2": 0.0252,
+      "lts3": 0.014,
+      "lts4": 0.0241
+    },
+    "share_of_city_street_length": {
+      "lts1": 0.8608,
+      "lts2": 0.0544,
+      "lts3": 0.0312,
+      "lts4": 0.0537
+    },
+    "share_city_bike_length_rough": 0.2289,
+    "share_bike_edges_city_matched": 0.1027,
+    "share_street_length_default_speed": 0.4998
+  },
+  "grid": {
+    "cells_demand_area": 3970,
+    "cells_in_city": 2204,
+    "population_demand_area": 154104,
+    "population_city": 127078,
+    "zensus_population_in_bbox": 170828,
+    "cells_city_with_population": 776,
+    "cells_without_bike_node": 330,
+    "population_without_bike_node": 6,
+    "median_bike_snap_m_populated": 53.7
+  },
+  "od": {
+    "bike_pairs": 3705413,
+    "bike_max_plain_m": 9000.0,
+    "walk_pairs": 28816,
+    "walk_max_m": 733.3
+  },
+  "route_check": {
+    "router_km": {
+      "pairs_checked": 10,
+      "median_ratio": 0.807,
+      "within_tolerance": 6,
+      "tolerance": 0.2
+    },
+    "api_bike_km": {
+      "pairs_checked": 10,
+      "median_ratio": 0.924,
+      "within_tolerance": 8,
+      "tolerance": 0.2
+    },
+    "api_car_km": {
+      "pairs_checked": 10,
+      "median_ratio": 0.805,
+      "within_tolerance": 6,
+      "tolerance": 0.2
+    }
+  },
+  "residents_with_osm_bike_parking_within_walk": {
+    "max_m": 300,
+    "city": 0.1633,
+    "centre": 0.4356,
+    "outer": 0.1129
+  }
+}

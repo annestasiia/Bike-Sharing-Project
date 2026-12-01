@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolfsburg bike zones</title>
+<meta name="description" content="Given N parking zones, where should they go and how large should each be, to serve the most short bike trips, and how stable is the answer?">
+<style>
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("maps/vendor/jost-5.2.8/jost-latin-wght-normal.woff2") format("woff2"); }
+:root { --bg: #ffffff; --ink: #0b0b0b; --muted: #52514e; --accent: #2a78d6; --line: rgba(0,0,0,.14);
+  --font: "Jost", "Futura", "Helvetica Neue", Helvetica, Arial, sans-serif; --air: clamp(14px, 3.2vh, 36px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px;
+  font-weight: 400; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.brandrow { display: flex; align-items: baseline; gap: 20px; font-size: 13px; letter-spacing: .02em; }
+.brandrow .brand { font-weight: 600; text-decoration: none; margin-right: auto; text-transform: uppercase;
+  letter-spacing: .14em; font-size: 12px; }
+.brandrow nav a { text-decoration: none; color: var(--muted); margin-left: 18px; }
+.brandrow nav a:hover, .brandrow nav a[aria-current] { color: var(--ink); }
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.eyebrow.optimisation { color: var(--accent); }
+.credit { font-size: 10.5px; color: var(--muted); line-height: 1.5; letter-spacing: .01em; }
+.credit a { color: var(--muted); }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 36px 32px 56px; }
+section { padding: clamp(48px, 9vh, 96px) 0 0; }
+section > .eyebrow { display: block; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 28px; }
+.hero { padding: clamp(64px, 14vh, 140px) 0 clamp(40px, 7vh, 72px); }
+.hero h1 { font-size: clamp(40px, 6.4vw, 80px); font-weight: 500; line-height: .98; letter-spacing: -.035em;
+  margin: 14px 0 28px; max-width: 15ch; }
+.hero .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.hero p { margin: 0; font-size: 17px; line-height: 1.5; max-width: 46ch; }
+.hero p.idea { color: var(--muted); }
+.cta { display: flex; gap: 10px; margin-top: 32px; }
+.cta a { text-decoration: none; border: 1px solid var(--ink); padding: 9px 18px; font-size: 14px; letter-spacing: .02em; }
+.cta a.quiet { border-color: var(--line); color: var(--muted); }
+.cta a:hover { border-color: var(--ink); color: var(--ink); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.kpi { padding: 22px 24px 4px 0; }
+.kpi + .kpi { border-left: 1px solid var(--line); padding-left: 24px; }
+.kpi .v { font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; letter-spacing: -.02em; line-height: 1.05;
+  font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 14px; margin-top: 10px; line-height: 1.4; }
+.kpi .s { font-size: 12px; color: var(--muted); margin-top: 6px; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 12.5px; color: var(--muted); margin-top: 10px; max-width: 80ch; }
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 32px 32px; }
+ol.steps li { border-top: 1px solid var(--line); padding-top: 14px; }
+ol.steps .n { font-size: 32px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+ol.steps h3 { font-size: 18px; font-weight: 500; margin: 14px 0 6px; }
+ol.steps p { margin: 0; color: var(--muted); font-size: 14px; }
+ol.maps { list-style: none; margin: 0; padding: 0; }
+ol.maps li a { display: grid; grid-template-columns: 96px 1fr 240px; gap: 24px; align-items: baseline;
+  padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+ol.maps li:first-child a { border-top: 1px solid var(--line); }
+ol.maps .n { font-size: 28px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+ol.maps h3 { font-size: 20px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 4px; }
+ol.maps p { margin: 0; color: var(--muted); }
+ol.maps .eyebrow { text-align: right; }
+ol.maps li a:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line);
+  font-size: 14px; }
+ul.plain li:first-child { border-top: 1px solid var(--line); }
+ul.plain li span:last-child { color: var(--muted); text-align: right; }
+ul.plain a { text-decoration: none; }
+ul.plain a:hover { text-decoration: underline; }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted); padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
+table.data td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data td.layers { color: var(--muted); }
+footer.page-end { margin-top: clamp(48px, 9vh, 96px); border-top: 1px solid var(--ink); padding-top: 14px; }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi:nth-child(3) { border-left: 0; padding-left: 0; }
+  ol.steps { grid-template-columns: 1fr 1fr; }
+  .two, .hero .cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .page { padding: 20px 16px 32px; }
+  .kpis, ol.steps { grid-template-columns: 1fr; }
+  .kpi + .kpi { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  ol.maps li a { grid-template-columns: 44px 1fr; }
+  ol.maps .n { font-size: 20px; }
+  ol.maps .eyebrow { grid-column: 2; text-align: left; }
+  table.data td.layers { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="brandrow"><a class="brand" href="index.html">Wolfsburg bike zones</a></div>
+
+<header class="hero">
+<div class="eyebrow">An open, reproducible siting study</div>
+<h1>Parking zones for shared bikes in central Wolfsburg</h1>
+<div class="cols"><p>Given N parking zones, where should they go and how large should each be, to serve the most short bike trips, and how stable is the answer?</p><p class="idea">A bike trip needs a zone at both of its ends, so the model covers origin-destination pairs, not demand points, and sizes every zone from the bikes that stand in it hour by hour.</p></div>
+<div class="cta"><a href="maps/">Interactive maps</a><a href="slides/">Slides</a><a class="quiet" href="#data">Data and licences</a></div>
+</header>
+
+<div class="kpis">
+<div class="kpi"><div class="v">2,587</div><div class="l">bike-share trips a day in the central scenario</div><div class="s">P10 1,230 to P90 4,423</div></div>
+<div class="kpi"><div class="v">44 / 60</div><div class="l">zones of the recommended plan picked in every demand scenario</div><div class="s">robust core (H5)</div></div>
+<div class="kpi"><div class="v">+108 to 927%</div><div class="l">trips overstated when demand is counted by points, not pairs</div><div class="s">point model vs pair model (H2)</div></div>
+<div class="kpi"><div class="v">5.5%</div><div class="l">lost at most by planning for the wrong demand scenario</div><div class="s">worst-case regret of the recommended plan, any N</div></div>
+</div>
+
+<section>
+<figure><img src="img/fig00_hero.png" alt="Parking zones for shared bikes in central Wolfsburg"><figcaption>Left: modelled departures at P50. Middle: width of the P10 to P90 interval. Right: the recommended plan with 60 zones; filled zones form the robust core.</figcaption></figure>
+</section>
+
+<section>
+<span class="eyebrow">How it works</span>
+<ol class="steps">
+<li><span class="n">01</span><h3>Open data</h3><p>24 datasets with a verified open licence: census grid, OpenStreetMap, city open data, employment statistics.</p></li>
+<li><span class="n">02</span><h3>Demand</h3><p>Monte Carlo draws of every uncertain parameter give trips between cells in three scenarios, P10, P50 and P90.</p></li>
+<li><span class="n">03</span><h3>Zone choice</h3><p>A walk-access logit model; a trip is served only if both of its ends have a zone within reach.</p></li>
+<li><span class="n">04</span><h3>Capacity</h3><p>An hourly occupancy model (M/M/∞) sizes each zone; trips are lost when a zone is full.</p></li>
+<li><span class="n">05</span><h3>Siting</h3><p>A MILP plus local search on the exact objective picks N zones from 1,422 candidate sites; the MIP gap is always recorded.</p></li>
+<li><span class="n">06</span><h3>Robustness</h3><p>Every plan is scored under every scenario (regret, robust core), and 29 parameters are varied one at a time.</p></li>
+</ol>
+</section>
+
+<section>
+<span class="eyebrow">Maps</span>
+<ol class="maps">
+<li><a href="maps/supply.html"><span class="n">01</span><div><h3>Where bikes can park today, and where people go</h3><p>Bike parking and destinations, hot-spot classes per cell</p></div><span class="eyebrow observed">Observed</span></a></li>
+<li><a href="maps/demand.html"><span class="n">02</span><div><h3>Where short bike-share trips start</h3><p>Departures per day in three demand scenarios, and their uncertainty</p></div><span class="eyebrow model">Model on observed inputs</span></a></li>
+<li><a href="maps/pairs.html"><span class="n">03</span><div><h3>A trip needs a zone at both ends</h3><p>Largest origin-destination pairs; plans by pairs and by points</p></div><span class="eyebrow model">Model on observed inputs</span></a></li>
+<li><a href="maps/zones.html"><span class="n">04</span><div><h3>Where the parking zones go</h3><p>Plans for 5 to 146 zones, sizes, robust core</p></div><span class="eyebrow optimisation">Optimisation</span></a></li>
+<li><a href="maps/balance.html"><span class="n">05</span><div><h3>How the stock of bikes moves over the day</h3><p>Bikes gained or lost per cell since midnight, by hour</p></div><span class="eyebrow model">Model on observed inputs</span></a></li>
+</ol>
+</section>
+
+<section class="two">
+<div><span class="eyebrow" style="display:block;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px">Slides</span>
+<ul class="plain">
+<li><a href="slides/">Web slides</a><span>arrow keys, n for notes</span></li>
+<li><a href="slides/slides.pdf">PDF</a><span>for print and sharing</span></li>
+<li><a href="slides/slides.pptx">PowerPoint</a><span>editable, with speaker notes</span></li>
+</ul></div>
+<div><span class="eyebrow" style="display:block;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px">Notebooks and documents</span>
+<ul class="plain">
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/00_setup.ipynb">00 Setup</a><span>notebooks/00_setup.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/01_audit.ipynb">01 Audit</a><span>notebooks/01_audit.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/02_grid_network.ipynb">02 Grid network</a><span>notebooks/02_grid_network.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/03_demand.ipynb">03 Demand</a><span>notebooks/03_demand.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/04_choice_coverage.ipynb">04 Choice coverage</a><span>notebooks/04_choice_coverage.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/05_capacity_fleet.ipynb">05 Capacity fleet</a><span>notebooks/05_capacity_fleet.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/06_siting.ipynb">06 Siting</a><span>notebooks/06_siting.ipynb</span></li>
+<li><a href="https://nbviewer.org/github/annestasiia/Bike-Sharing-Project/blob/main/notebooks/07_validation.ipynb">07 Validation</a><span>notebooks/07_validation.ipynb</span></li>
+<li><a href="https://github.com/annestasiia/Bike-Sharing-Project/blob/main/docs/method.md">Method: stages, formulas, assumptions</a><span>docs/method.md</span></li>
+<li><a href="https://github.com/annestasiia/Bike-Sharing-Project/blob/main/docs/data.md">Data: sources, licences, status</a><span>docs/data.md</span></li>
+<li><a href="https://github.com/annestasiia/Bike-Sharing-Project/blob/main/research/hypotheses.md">Pre-registered hypotheses H1 to H7 and their status</a><span>research/hypotheses.md</span></li>
+</ul>
+</div>
+</section>
+
+<section id="data">
+<span class="eyebrow">Data and licences</span>
+<table class="data">
+<thead><tr><th>Source and attribution</th><th>Licence</th><th>Layers</th></tr></thead>
+<tbody>
+<tr><td>© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)</td><td><a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL-1.0</a></td><td class="layers">bike parking, buildings, bus routes, bus stops, car parking, cycling osm, district boundaries, facilities, footways, historic, landuse, parks forests, roads, transit, osm extract, osm network</td></tr>
+<tr><td>Stadt Wolfsburg (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)</td><td><a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)</a></td><td class="layers">districts, kitas, social facilities, all districts, cycling official</td></tr>
+<tr><td>Roussel, C., Rolwes, A., Böhm, K. (2025): Rental bike data with geospatial features in Hamburg, Germany. Zenodo, doi:10.5281/zenodo.14711388, CC BY 4.0; raw data: Deutsche Bahn Connect GmbH, Call a Bike open data</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></td><td class="layers">call a bike hamburg</td></tr>
+<tr><td>Statistik der Bundesagentur für Arbeit, Tabellen, Gemeindedaten der sozialversicherungspflichtig Beschäftigten nach Wohn- und Arbeitsort, Nürnberg, Stichtag 30.6.2025 (own calculations)</td><td><a href="https://statistik.arbeitsagentur.de">Nutzungsbedingungen der Statistik der Bundesagentur für Arbeit: free use, storage and redistribution with source; own calculations must be marked as such</a></td><td class="layers">ba employment</td></tr>
+<tr><td>© Statistische Ämter des Bundes und der Länder, 2024. Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)</td><td><a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)</a></td><td class="layers">zensus population 100m</td></tr>
+</tbody>
+</table>
+<p class="note">24 catalog entries with a verified open licence, one row per attribution. Full entries with source URL and access date: data/catalog/. Basemap: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Typeface Jost, SIL Open Font License; MapLibre GL JS, BSD-3-Clause (NOTICE).</p>
+</section>
+
+<footer class="page-end credit">Model output from open data. Code and method: docs/method.md </footer>
+</div>
+</body>
+</html>

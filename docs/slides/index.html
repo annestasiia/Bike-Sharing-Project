@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides | Parking zones for shared bikes in central Wolfsburg</title>
+<meta name="description" content="Parking zones for shared bikes in central Wolfsburg: the project in short, as slides with live maps.">
+<style>
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../maps/vendor/jost-5.2.8/jost-latin-wght-normal.woff2") format("woff2"); }
+:root { --bg: #ffffff; --ink: #0b0b0b; --muted: #52514e; --accent: #2a78d6; --line: rgba(0,0,0,.14);
+  --font: "Jost", "Futura", "Helvetica Neue", Helvetica, Arial, sans-serif; --u: min(1vw, 1.7778vh); }
+@supports (height: 1dvh) { :root { --u: min(1dvw, 1.7778dvh); } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font);
+  -webkit-font-smoothing: antialiased; }
+body { overflow: hidden; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .2em; }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; }
+.stage { width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); display: grid;
+  grid-template-rows: calc(var(--u) * 3.4) minmax(0, 1fr); border: 1px solid var(--ink);
+  font-size: calc(var(--u) * 1.12); line-height: 1.5; }
+.topbar { display: flex; border-bottom: 1px solid var(--ink); font-size: calc(var(--u) * .9); }
+.topbar .brand { display: flex; align-items: center; padding: 0 calc(var(--u) * 3); margin-right: auto; text-decoration: none;
+  font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: calc(var(--u) * .8); }
+.tools { display: flex; }
+.tools > * { border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.tools a { padding: 0 calc(var(--u) * 1.4); text-decoration: none; color: var(--muted); }
+.tools a:hover { color: var(--ink); }
+.counter { padding: 0 calc(var(--u) * 1.4); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tools button { appearance: none; border-top: 0; border-right: 0; border-bottom: 0; background: var(--bg); color: var(--ink);
+  font: inherit; line-height: 1; min-width: calc(var(--u) * 3.4); padding: 0 calc(var(--u) * 1.2); cursor: pointer; }
+.tools button:disabled { color: rgba(0,0,0,.2); cursor: default; }
+.tools button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+main { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; min-width: 0; }
+.slide { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.slide[hidden] { display: none; }
+.head { padding: calc(var(--u) * 2.2) calc(var(--u) * 3) calc(var(--u) * 1.8); border-bottom: 1px solid var(--ink); }
+h2 { font-size: calc(var(--u) * 2.6); line-height: 1.08; letter-spacing: -.025em; font-weight: 500; max-width: 46ch; }
+.lead { margin-top: calc(var(--u) * .9); color: var(--muted); font-size: calc(var(--u) * 1.15); max-width: 90ch; }
+.body, .side, .strip, .pair, .row4, .row6 { display: grid; gap: 1px; background: var(--line); min-height: 0; min-width: 0; }
+.body.split { grid-template-columns: 62fr 38fr; }
+.body.stack { grid-auto-rows: auto; align-content: stretch; }
+.body.stack > :last-child { align-self: stretch; }
+.side { grid-auto-rows: auto; align-content: stretch; }
+.side > :last-child { height: 100%; }
+.cell { background: var(--bg); padding: calc(var(--u) * 1.6) calc(var(--u) * 2.4); min-width: 0; min-height: 0; }
+.cell.flush { padding: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.strip { grid-auto-flow: column; grid-auto-columns: 1fr; }
+.pair { grid-template-columns: 1fr 1fr; }
+.row4 { grid-template-columns: repeat(4, 1fr); }
+.row6 { grid-template-columns: repeat(6, 1fr); }
+.k { font-size: calc(var(--u) * .78); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.v { font-size: calc(var(--u) * 2.5); line-height: 1.05; letter-spacing: -.02em; margin-top: calc(var(--u) * .6);
+  font-variant-numeric: tabular-nums; }
+.d { font-size: calc(var(--u) * .95); color: var(--muted); margin-top: calc(var(--u) * .5); line-height: 1.4; }
+.note p { font-size: calc(var(--u) * 1.02); line-height: 1.5; }
+h3 { font-size: calc(var(--u) * 1.2); font-weight: 500; letter-spacing: -.01em; margin-bottom: calc(var(--u) * .5); }
+.prose p, .callout p { font-size: calc(var(--u) * 1.08); color: var(--ink); line-height: 1.5; }
+.callout p, .step p { color: var(--muted); }
+.step .n { font-size: calc(var(--u) * 2); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.step h3 { margin: calc(var(--u) * .9) 0 calc(var(--u) * .3); font-size: calc(var(--u) * 1.1); }
+.step p { font-size: calc(var(--u) * .95); }
+.list li { font-size: calc(var(--u) * 1.05); padding: calc(var(--u) * .6) 0 calc(var(--u) * .6) calc(var(--u) * 1.6);
+  border-top: 1px solid var(--line); position: relative; }
+.list li::before { content: "—"; position: absolute; left: 0; }
+.links { display: flex; gap: calc(var(--u) * 3); align-items: center; font-size: calc(var(--u) * 1.05); }
+figure.map { position: relative; }
+figure.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+figcaption { padding: calc(var(--u) * .7) calc(var(--u) * 2.4); border-top: 1px solid var(--line); font-size: calc(var(--u) * .85);
+  color: var(--muted); display: flex; justify-content: space-between; gap: calc(var(--u) * 2); }
+figure.fig img { width: 100%; height: 100%; object-fit: contain; min-height: 0; padding: calc(var(--u) * 1.2); }
+.tbl { overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: calc(var(--u) * .98); font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; font-size: calc(var(--u) * .74); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); padding: 0 calc(var(--u) * 1) calc(var(--u) * .7) 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+td { padding: calc(var(--u) * .55) calc(var(--u) * 1) calc(var(--u) * .55) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.num, td.num { text-align: right; }
+td.key { font-weight: 500; white-space: nowrap; }
+.title .body { grid-template-columns: 42fr 58fr; grid-template-rows: minmax(0, 1fr) auto; }
+.title .intro { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 1.6);
+  padding: calc(var(--u) * 3); }
+.title h1 { font-size: calc(var(--u) * 3.6); line-height: 1.02; letter-spacing: -.03em; font-weight: 500; }
+.title .sub { font-size: calc(var(--u) * 1.15); color: var(--muted); max-width: 52ch; }
+.title .q { font-size: calc(var(--u) * 1.3); max-width: 44ch; }
+.title .by { font-size: calc(var(--u) * .78); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.title .strip { grid-column: 1 / -1; }
+.stack .cell { padding: calc(var(--u) * 2.2) calc(var(--u) * 3); }
+.stack .metric { display: flex; flex-direction: column; justify-content: flex-end; }
+.stack .v { font-size: calc(var(--u) * 3.6); }
+.stack .d { font-size: calc(var(--u) * 1.05); }
+.stack h3 { font-size: calc(var(--u) * 1.5); margin-bottom: calc(var(--u) * .8); }
+.stack .prose p { font-size: calc(var(--u) * 1.45); max-width: 46ch; }
+.stack .callout p { font-size: calc(var(--u) * 1.2); }
+.stack .step { display: flex; flex-direction: column; }
+.stack .step .n { font-size: calc(var(--u) * 3.2); }
+.stack .step h3 { font-size: calc(var(--u) * 1.35); margin-top: auto; }
+.stack .step p { font-size: calc(var(--u) * 1.1); }
+.stack .list li { font-size: calc(var(--u) * 1.25); }
+.stack table { font-size: calc(var(--u) * 1.12); }
+.stack td { padding: calc(var(--u) * .8) calc(var(--u) * 1.2) calc(var(--u) * .8) 0; }
+@media (max-width: 767px) {
+  html, body { height: auto; }
+  body { overflow: auto; }
+  :root { --u: 3.2px; }
+  .deck { position: static; display: block; }
+  .stage { width: auto; height: auto; border: 0; display: block; font-size: 15px; }
+  .topbar { position: sticky; top: 0; background: var(--bg); z-index: 5; height: 44px; font-size: 13px; }
+  .tools button, .counter { display: none; }
+  .slide, .slide[hidden] { display: block; border-bottom: 1px solid var(--ink); }
+  .head { display: block; padding: 24px 16px 16px; }
+  h2 { font-size: 24px; } .lead { font-size: 15px; }
+  .body.split, .pair, .row4, .row6, .title .body { display: grid; grid-template-columns: 1fr; }
+  .strip { grid-auto-flow: row; }
+  .cell { padding: 16px; }
+  .k { font-size: 11px; } .v { font-size: 28px; } .d, .note p, .prose p, .callout p, .step p, .list li { font-size: 14px; }
+  figure.map { height: 72vh; } figure.fig img { height: auto; }
+  table { font-size: 13px; } th { font-size: 10px; } .tbl { overflow-x: auto; }
+  .title h1 { font-size: 34px; } .title .sub, .title .q { font-size: 16px; }
+  .links { flex-wrap: wrap; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+<header class="topbar"><a class="brand" href="../index.html">Wolfsburg bike zones</a>
+<div class="tools"><a href="../maps/">Maps</a><a href="slides.pdf">PDF</a><span class="counter" id="counter"></span>
+<button type="button" id="prev" aria-label="Previous slide">←</button><button type="button" id="next" aria-label="Next slide">→</button>
+<button type="button" id="fs" aria-pressed="false" aria-label="Full screen">Full screen</button></div></header>
+<main>
+<section class="slide title" aria-label="Parking zones for shared bikes in central Wolfsburg" hidden><div></div><div class="body"><div class="cell intro"><p class="by">Open data only · every number built by code</p><h1>Parking zones for shared bikes in central Wolfsburg</h1><p class="sub">An independent, open study: where to put designated zones for free-floating bikes, how large to make them, and how robust the answer is when demand is uncertain.</p><p class="q">Given N zones, where should they go to serve the most short bike trips, and how stable is that answer?</p></div><figure class="cell flush fig"><img src="img/fig00_hero.png" alt="Parking zones for shared bikes in central Wolfsburg"><figcaption><span>Modelled departures at P50, the width of their P10 to P90 interval, and the recommended plan with 60 zones; blue zones form the robust core.</span></figcaption></figure><div class="strip"><div class="cell metric"><p class="k">Bike-share demand</p><p class="v">2,587</p><p class="d">trips a day at P50 (P10 1,230 to P90 4,423)</p></div><div class="cell metric"><p class="k">Recommended plan</p><p class="v">60 zones</p><p class="d">serve 253 trips a day, 9.8% of all</p></div><div class="cell metric"><p class="k">Robust core</p><p class="v">44 / 60</p><p class="d">zones chosen whatever the demand</p></div><div class="cell metric"><p class="k">Worst-case regret</p><p class="v">5.5%</p><p class="d">lost at most by planning for the wrong scenario</p></div></div></div></section>
+<section class="slide" aria-label="The task: designated zones for free-floating bikes" hidden><header class="head"><div><h2>The task: designated zones for free-floating bikes</h2><p class="lead">Free-floating bikes can be left anywhere, and many cities now ask for designated parking zones instead. Then someone has to decide where, how many and how large.</p></div></header><div class="body stack"><div class="pair"><div class="cell prose"><h3>The question</h3><p>Given N zones in the centre of Wolfsburg, where should they go and how large should each be, to serve the most short bike trips?</p></div><div class="cell prose"><h3>Why it is hard</h3><p>No shared-bike trip data are published for Wolfsburg, so demand has to be modelled, with its uncertainty. And a trip needs a zone at both of its ends: covering busy places one by one is not enough.</p></div></div><div class="strip"><div class="cell metric"><p class="k">Study area</p><p class="v">652</p><p class="d">H3 cells in the centre where zones may go</p></div><div class="cell metric"><p class="k">Candidate sites</p><p class="v">1,422</p><p class="d">possible zone locations from open data</p></div><div class="cell metric"><p class="k">Plans</p><p class="v">up to 146</p><p class="d">zones per plan, for three demand scenarios</p></div></div></div></section>
+<section class="slide" aria-label="Approach: from open data to a robust plan" hidden><header class="head"><div><h2>Approach: from open data to a robust plan</h2><p class="lead">Six steps, each checked before the next. Seven hypotheses were fixed with their thresholds before any result.</p></div></header><div class="body stack"><div class="row4"><div class="cell callout"><h3>Pairs, not points</h3><p>A trip is served only if both of its ends have a zone within walking reach.</p></div><div class="cell callout"><h3>Uncertainty kept</h3><p>Every unknown parameter has a low, mode and high value; Monte Carlo draws give P10, P50 and P90 demand.</p></div><div class="cell callout"><h3>Capacity from occupancy</h3><p>Each zone is sized from how many bikes stand in it, hour by hour.</p></div><div class="cell callout"><h3>Robust, not just optimal</h3><p>Plans for each scenario are scored under the others; zones chosen in all of them form the core.</p></div></div><div class="row6"><div class="cell step"><p class="n">01</p><h3>Open data</h3><p>24 licensed datasets</p></div><div class="cell step"><p class="n">02</p><h3>Demand</h3><p>trips between cells, Monte Carlo</p></div><div class="cell step"><p class="n">03</p><h3>Zone choice</h3><p>walk access, logit</p></div><div class="cell step"><p class="n">04</p><h3>Capacity</h3><p>occupancy by hour, M/M/∞</p></div><div class="cell step"><p class="n">05</p><h3>Siting</h3><p>MILP and local search</p></div><div class="cell step"><p class="n">06</p><h3>Robustness</h3><p>regret, core, sensitivity</p></div></div></div></section>
+<section class="slide" aria-label="Data: 24 open datasets, but no trip data" hidden><header class="head"><div><h2>Data: 24 open datasets, but no trip data</h2><p class="lead">Every input is openly licensed. Shared-bike trips in Wolfsburg are not published, so demand is modelled from where people live, work and go.</p></div></header><div class="body stack"><div class="cell tbl"><table><thead><tr><th>Input</th><th>Used for</th><th>Source</th></tr></thead><tbody><tr><td class="key">Population on a 100 m grid</td><td class="">where trips start and end</td><td class="">Zensus 2022, Statistische Ämter</td></tr><tr><td class="key">Jobs by place of work and residence</td><td class="">commuting, rail in-commuters</td><td class="">Federal Employment Agency</td></tr><tr><td class="key">Facilities, streets, paths, bike parking</td><td class="">destinations, walk and bike network, today&#x27;s parking</td><td class="">OpenStreetMap</td></tr><tr><td class="key">Districts, cycling network, childcare, social facilities</td><td class="">study area, cycling, destinations</td><td class="">Stadt Wolfsburg open data</td></tr><tr><td class="key">Hourly bike-share bookings, Hamburg</td><td class="">the one outside check: the daily profile</td><td class="">Zenodo, CC BY 4.0</td></tr><tr><td class="key">Trip rates, bike-share shares, walk behaviour</td><td class="">model parameters as low, mode and high</td><td class="">published studies; expert guesses where none exist</td></tr></tbody></table></div><div class="strip"><div class="cell metric"><p class="k">Datasets</p><p class="v">24</p><p class="d">with a verified open licence</p></div><div class="cell metric"><p class="k">Observed</p><p class="v">24</p><p class="d">of them observed, not proxy or synthetic</p></div><div class="cell metric"><p class="k">Trip data</p><p class="v">none</p><p class="d">demand is a model, checked against an observed profile</p></div></div></div></section>
+<section class="slide" aria-label="Today: bike parking does not follow where people go" hidden><header class="head"><div><h2>Today: bike parking does not follow where people go</h2></div></header><div class="body split"><figure class="cell flush map"><iframe data-src="../maps/supply.html?embed=1&amp;layer=gap" title="Today: bike parking does not follow where people go"></iframe><figcaption><span>Live map. Switch the layer, click a cell.</span><a href="../maps/supply.html?layer=gap">Open the full map</a></figcaption></figure><div class="side"><div class="cell metric"><p class="k">Gaps</p><p class="v">123</p><p class="d">cells in a hot spot of destinations, not of parking</p></div><div class="cell metric"><p class="k">Matched</p><p class="v">43</p><p class="d">cells where both meet</p></div><div class="cell note"><p>Hot spots (Gi*) of destinations and of bike parking on H3 cells, from OpenStreetMap and city open data. This is the starting point, not the benchmark: today&#x27;s racks serve one-ended trips to a facility.</p></div></div></div></section>
+<section class="slide" aria-label="Demand: where short trips start, and how sure we are" hidden><header class="head"><div><h2>Demand: where short trips start, and how sure we are</h2></div></header><div class="body split"><figure class="cell flush map"><iframe data-src="../maps/demand.html?embed=1&amp;sc=P50" title="Demand: where short trips start, and how sure we are"></iframe><figcaption><span>Live map. Switch P10, P50, P90 or the uncertainty layer.</span><a href="../maps/demand.html?sc=P50">Open the full map</a></figcaption></figure><div class="side"><div class="cell metric"><p class="k">Trips a day, P50</p><p class="v">2,587</p><p class="d">P10 1,230, P90 4,423</p></div><div class="cell metric"><p class="k">Concentration</p><p class="v">41.9%</p><p class="d">of departures in the busiest 10% of cells (H1 supported)</p></div><div class="cell note"><p>Trips are generated from homes, jobs and destinations and spread over the network; each scenario is the mean of the Monte Carlo draws nearest its quantile. The main station is the largest single source.</p></div></div></div></section>
+<section class="slide" aria-label="A trip needs a zone at both ends" hidden><header class="head"><div><h2>A trip needs a zone at both ends</h2></div></header><div class="body split"><figure class="cell flush map"><iframe data-src="../maps/pairs.html?embed=1&amp;sc=P50&amp;plan=both" title="A trip needs a zone at both ends"></iframe><figcaption><span>Live map. Filled dots: plan built on pairs; rings: plan built on single points.</span><a href="../maps/pairs.html?sc=P50&amp;plan=both">Open the full map</a></figcaption></figure><div class="side"><div class="cell metric"><p class="k">Overstated</p><p class="v">+108 to 927%</p><p class="d">served trips claimed by the point model</p></div><div class="cell metric"><p class="k">Shared zones</p><p class="v">50%</p><p class="d">smallest share the two plans have in common</p></div><div class="cell note"><p>Counting each end alone promises trips that cannot be made, and moves zones to places that serve only one end. The model therefore covers origin-destination pairs (H2 supported).</p></div></div></div></section>
+<section class="slide" aria-label="Where the zones go" hidden><header class="head"><div><h2>Where the zones go</h2></div></header><div class="body split"><figure class="cell flush map"><iframe data-src="../maps/zones.html?embed=1&amp;n=60&amp;plan=rec" title="Where the zones go"></iframe><figcaption><span>Live map. Move the slider, switch plans, click a zone for its load.</span><a href="../maps/zones.html?n=60&amp;plan=rec">Open the full map</a></figcaption></figure><div class="side"><div class="cell metric"><p class="k">60 zones</p><p class="v">253</p><p class="d">trips a day at P50, 9.8% of all bike-share trips</p></div><div class="cell metric"><p class="k">Robust core</p><p class="v">44 / 60</p><p class="d">zones chosen in every demand scenario</p></div><div class="cell note"><p>Plans come from a MILP finished by local search on the exact objective. The recommended plan is the one with the smallest worst-case regret; its core is the safe first phase. Circle size on the map is the zone class, S, M or L.</p></div></div></div></section>
+<section class="slide" aria-label="How large: most zones are small" hidden><header class="head"><div><h2>How large: most zones are small</h2><p class="lead">A zone is sized from the bikes that stand in it hour by hour, not from the trips that pass through it.</p></div></header><div class="body split"><div class="cell tbl"><table><thead><tr><th class="num">Zones</th><th class="num">S</th><th class="num">M</th><th class="num">L</th><th class="num">Spaces</th><th class="num">Area, m²</th></tr></thead><tbody><tr><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td class="num">60</td><td class="num">96</td></tr><tr><td class="num">10</td><td class="num">8</td><td class="num">2</td><td class="num">0</td><td class="num">120</td><td class="num">192</td></tr><tr><td class="num">15</td><td class="num">12</td><td class="num">3</td><td class="num">0</td><td class="num">180</td><td class="num">288</td></tr><tr><td class="num">20</td><td class="num">17</td><td class="num">3</td><td class="num">0</td><td class="num">230</td><td class="num">368</td></tr><tr><td class="num">30</td><td class="num">25</td><td class="num">5</td><td class="num">0</td><td class="num">350</td><td class="num">560</td></tr><tr><td class="num">40</td><td class="num">35</td><td class="num">5</td><td class="num">0</td><td class="num">450</td><td class="num">720</td></tr><tr><td class="num">60</td><td class="num">54</td><td class="num">6</td><td class="num">0</td><td class="num">660</td><td class="num">1,056</td></tr><tr><td class="num">80</td><td class="num">73</td><td class="num">7</td><td class="num">0</td><td class="num">870</td><td class="num">1,392</td></tr><tr><td class="num">100</td><td class="num">85</td><td class="num">14</td><td class="num">1</td><td class="num">1,170</td><td class="num">1,872</td></tr><tr><td class="num">146</td><td class="num">129</td><td class="num">16</td><td class="num">1</td><td class="num">1,650</td><td class="num">2,640</td></tr></tbody></table></div><div class="side"><div class="cell metric"><p class="k">Small, S</p><p class="v">54 of 60</p><p class="d">zones of 10 spaces in the recommended plan</p></div><div class="cell metric"><p class="k">Medium, M</p><p class="v">6</p><p class="d">zones of 20 spaces, at the busiest places; large zones of 40 spaces: 0</p></div><div class="cell metric"><p class="k">Space needed</p><p class="v">1,056 m²</p><p class="d">for 660 spaces (792 to 1,716 m² by the area per space)</p></div><div class="cell note"><p>Parked bikes follow an hourly occupancy model (M/M/∞). Each zone gets the smallest class that is full at its busiest hour with a probability of at most 5%; trips that meet a full zone count as lost.</p></div></div></div></section>
+<section class="slide" aria-label="How many zones? Each one adds less" hidden><header class="head"><div><h2>How many zones? Each one adds less</h2></div></header><div class="body split"><div class="cell tbl"><table><thead><tr><th class="num">Zones</th><th class="num">Trips a day, P10</th><th class="num">P50</th><th class="num">P90</th><th class="num">Robust core</th><th class="num">Worst regret</th></tr></thead><tbody><tr><td class="num">5</td><td class="num">23</td><td class="num">30</td><td class="num">34</td><td class="num">5 (100%)</td><td class="num">0.0%</td></tr><tr><td class="num">10</td><td class="num">45</td><td class="num">57</td><td class="num">73</td><td class="num">7 (70%)</td><td class="num">5.1%</td></tr><tr><td class="num">15</td><td class="num">60</td><td class="num">82</td><td class="num">110</td><td class="num">10 (67%)</td><td class="num">5.5%</td></tr><tr><td class="num">20</td><td class="num">74</td><td class="num">105</td><td class="num">148</td><td class="num">17 (85%)</td><td class="num">5.1%</td></tr><tr><td class="num">30</td><td class="num">97</td><td class="num">149</td><td class="num">214</td><td class="num">26 (87%)</td><td class="num">3.5%</td></tr><tr><td class="num">40</td><td class="num">117</td><td class="num">186</td><td class="num">272</td><td class="num">34 (85%)</td><td class="num">2.4%</td></tr><tr><td class="num">60</td><td class="num">151</td><td class="num">253</td><td class="num">386</td><td class="num">44 (73%)</td><td class="num">2.6%</td></tr><tr><td class="num">80</td><td class="num">182</td><td class="num">317</td><td class="num">497</td><td class="num">57 (71%)</td><td class="num">3.1%</td></tr><tr><td class="num">100</td><td class="num">212</td><td class="num">381</td><td class="num">601</td><td class="num">80 (80%)</td><td class="num">4.6%</td></tr><tr><td class="num">146</td><td class="num">273</td><td class="num">510</td><td class="num">821</td><td class="num">131 (90%)</td><td class="num">2.3%</td></tr></tbody></table></div><div class="side"><div class="cell metric"><p class="k">146 zones</p><p class="v">510</p><p class="d">trips a day at P50, 19.7% of all</p></div><div class="cell metric"><p class="k">Simple greedy</p><p class="v">−1.7%</p><p class="d">at most, against the final plan</p></div><div class="cell note"><p>The gain per extra zone falls, but the curve has no clear knee: the number of zones is a budget decision, not a threshold (H4 in part).</p></div></div></div></section>
+<section class="slide" aria-label="Over the day: a night stock, not an overflow" hidden><header class="head"><div><h2>Over the day: a night stock, not an overflow</h2></div></header><div class="body split"><figure class="cell flush fig"><img src="img/fig09_station_balance.png" alt="Over the day: a night stock, not an overflow"><figcaption><span>Busiest cell at the main station, P50: trips by hour and bikes in the zone.</span></figcaption></figure><div class="side"><div class="cell metric"><p class="k">Peak inflow</p><p class="v">0.51</p><p class="d">of zone capacity at most, so no zone overflows (H7 rejected)</p></div><div class="cell metric"><p class="k">Night stock</p><p class="v">39</p><p class="d">bikes to place before the morning, 60 zones</p></div><div class="cell metric"><p class="k">Fleet</p><p class="v">126</p><p class="d">bikes for 60 zones (42 to 378)</p></div><div class="cell note"><p>Rail commuters take bikes from the station in the morning and return them in the afternoon. Explore it hour by hour on the balance map.</p></div></div></div></section>
+<section class="slide" aria-label="How sure are we?" hidden><header class="head"><div><h2>How sure are we?</h2></div></header><div class="body split"><div class="cell tbl"><table><thead><tr><th>Parameter one at a time</th><th class="num">Cost if low</th><th class="num">Cost if high</th><th class="num">Zones kept</th></tr></thead><tbody><tr><td class="">bike-share share of all trips</td><td class="num">14.4%</td><td class="num">7.8%</td><td class="num">0.56</td></tr><tr><td class="">bike-share share of rail in-commuters</td><td class="num">8.1%</td><td class="num">2.9%</td><td class="num">0.62</td></tr><tr><td class="">walk time to half access t50</td><td class="num">2.6%</td><td class="num">8.1%</td><td class="num">0.64</td></tr><tr><td class="">walk speed</td><td class="num">1.3%</td><td class="num">3.9%</td><td class="num">0.74</td></tr><tr><td class="">median trip length</td><td class="num">0.4%</td><td class="num">3.5%</td><td class="num">0.71</td></tr><tr><td class="">rail share of in-commuters</td><td class="num">2.3%</td><td class="num">1.4%</td><td class="num">0.85</td></tr></tbody></table></div><div class="side"><div class="cell metric"><p class="k">Most sensitive</p><p class="v">14.4%</p><p class="d">lost if the bike-share share of all trips is wrong</p></div><div class="cell metric"><p class="k">Robust inputs</p><p class="v">19 / 29</p><p class="d">parameters that cost at most 0.1% if wrong</p></div><div class="cell metric"><p class="k">Daily profile</p><p class="v">0.046</p><p class="d">largest gap against observed Hamburg bookings; peaks at 7 h and 17 h in both</p></div></div></div></section>
+<section class="slide" aria-label="Seven hypotheses, fixed before the results" hidden><header class="head"><div><h2>Seven hypotheses, fixed before the results</h2><p class="lead">Each had a test and a rule for rejection written down at the start; two were changed after the results, and the log says why.</p></div></header><div class="body stack"><div class="cell tbl"><table><thead><tr><th class="num"></th><th>Hypothesis</th><th>Result</th></tr></thead><tbody><tr><td class="key">H1</td><td class="">Demand is concentrated in few cells</td><td class="">Supported: 41.9% of departures in the busiest 10% of cells</td></tr><tr><td class="key">H2</td><td class="">Pairs choose other places than points</td><td class="">Supported: the point model overstates by 108 to 927%</td></tr><tr><td class="key">H3</td><td class="">The plan beats today&#x27;s bike-parking sites</td><td class="">Dropped: private racks serve one-ended trips and are no benchmark</td></tr><tr><td class="key">H4</td><td class="">Each extra zone adds less</td><td class="">In part: returns fall, but there is no clear knee</td></tr><tr><td class="key">H5</td><td class="">A robust core exists</td><td class="">Supported: at least 67% of the plan in every scenario</td></tr><tr><td class="key">H6</td><td class="">A safe-route requirement changes the plan</td><td class="">Rejected: at least 98.0% of the zones stay</td></tr><tr><td class="key">H7</td><td class="">Peaks overflow zones and force rebalancing</td><td class="">Rejected: inflow reaches at most 0.51 of capacity</td></tr></tbody></table></div></div></section>
+<section class="slide" aria-label="Limits, and what to do next" hidden><header class="head"><div><h2>Limits, and what to do next</h2></div></header><div class="body stack"><div class="pair"><div class="cell list"><h3>Known limitations</h3><ul><li>Two expert guesses, the bike-share share of all trips and of rail in-commuters, move the zones more than any other input.</li><li>How far people walk to a zone comes from a Paris study, not from Wolfsburg.</li><li>The daily profile is borrowed; it shifts the night stock, not the places.</li></ul></div><div class="cell list"><h3>Next</h3><ul><li>Start with the robust core of the recommended plan.</li><li>Measure first: trips at the station zones against the residential centre.</li><li>If the busiest zones turn out elsewhere, revisit the bike-share shares and the walk parameters.</li></ul></div></div><div class="cell links"><a href="../index.html">Project page →</a><a href="../maps/">Interactive maps →</a><a href="slides.pdf">Figure deck (PDF) →</a><a href="slides.pptx">Figure deck (PPTX) →</a></div></div></section>
+</main>
+</div></div>
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+const counter = document.getElementById("counter"), prev = document.getElementById("prev"), next = document.getElementById("next");
+const fsBtn = document.getElementById("fs");
+const isDoc = () => matchMedia("(max-width: 767px)").matches;
+const pad = v => String(v).padStart(2, "0");
+let i = 0;
+function loadMaps(scope) { scope.querySelectorAll("iframe[data-src]").forEach(f => { if (!f.src) f.src = f.dataset.src; }); }
+function go(k) {
+  i = Math.max(0, Math.min(slides.length - 1, k));
+  if (!isDoc()) slides.forEach((s, j) => { s.hidden = j !== i; });
+  loadMaps(slides[i]);
+  counter.textContent = pad(i + 1) + " / " + pad(slides.length);
+  prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  history.replaceState(null, "", "#" + (i + 1));
+}
+function fullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
+function key(k) {
+  if (k === "ArrowRight" || k === "PageDown" || k === " ") go(i + 1);
+  else if (k === "ArrowLeft" || k === "PageUp") go(i - 1);
+  else if (k === "Home") go(0);
+  else if (k === "End") go(slides.length - 1);
+  else if (k === "f" || k === "F") fullscreen();
+  else return false;
+  return true;
+}
+prev.addEventListener("click", () => go(i - 1));
+next.addEventListener("click", () => go(i + 1));
+fsBtn.addEventListener("click", fullscreen);
+document.addEventListener("fullscreenchange", () => fsBtn.setAttribute("aria-pressed", String(!!document.fullscreenElement)));
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || isDoc()) return;
+  if ((e.key === " " || e.key === "Enter") && e.target.closest && e.target.closest("a, button")) return;
+  if (key(e.key)) e.preventDefault();
+});
+addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.deck_key && !isDoc()) key(e.data.deck_key); });
+addEventListener("hashchange", () => { const k = parseInt(location.hash.slice(1), 10); if (!isNaN(k) && k - 1 !== i) go(k - 1); });
+let x0 = null;
+addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", e => { if (x0 === null || isDoc()) return; const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 60 && !e.target.closest("iframe")) go(i + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
+addEventListener("resize", () => { if (isDoc()) { slides.forEach(s => { s.hidden = false; }); slides.forEach(loadMaps); } else go(i); });
+if (isDoc()) slides.forEach(loadMaps);
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

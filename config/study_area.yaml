@@ -1,0 +1,33 @@
+# Study area. Change `optimisation_area` to extend the project to the whole city.
+
+city: Wolfsburg
+crs_metric: EPSG:25832          # UTM 32N, metres
+
+# Where candidate zones are placed and optimised (stage 4, 6).
+# Data-driven: H3 cells inside the city with residents + jobs above
+# params.yaml `study_area.min_residents_plus_jobs_per_cell`. Built in stage 2 (Zensus) / 3 (jobs).
+optimisation_area:
+  type: built_up_cells
+  within: city_boundary
+
+# Comparison scenario (stage 6): optimise only inside the 9 central districts of the legacy project.
+centre_scenario:
+  type: districts
+  districts:
+    - Stadtmitte
+    - Schillerteich
+    - Rothenfelde
+    - Wohltberg
+    - Volkswagenwerk
+    - Alt-Wolfsburg
+    - Hellwinkel
+    - Heßlingen
+    - Hohenstein
+
+# Where demand and travel times are computed (stage 2, 3): whole city + buffer, to avoid the edge effect
+demand_area:
+  type: city_boundary
+  buffer_m: 2000
+
+grid:
+  h3_resolution: 9

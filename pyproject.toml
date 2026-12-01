@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bikezones"
+version = "1.0.0"
+authors = [{ name = "Anastasiia Mulyndina" }]
+description = "Parking zones for free-floating shared bikes in central Wolfsburg: siting, capacity, robustness."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+# Pinned versions. Geospatial and optimisation libraries are added in the stage that needs them.
+dependencies = [
+    "pyyaml==6.0.3",
+    # stage 1
+    "numpy==2.5.4",
+    "pandas==3.0.6",
+    "pyarrow==26.0.0",
+    "shapely==2.2.0",
+    "pyproj==3.8.0",
+    "pyogrio==0.13.0",
+    "geopandas==1.2.0",
+    "h3==4.5.0",
+    "libpysal==4.15.0",
+    "esda==2.10.0",
+    "matplotlib==3.11.2",
+    # stage 2
+    "scipy==1.18.1",
+    "networkx==3.7",
+    "requests==2.34.2",
+    "osmnx==2.1.1",
+    # stage 3
+    "openpyxl==3.1.5",
+    # stage 6: HiGHS with a start plan (scipy.optimize.milp cannot take one)
+    "highspy==1.16.0",
+    # stage 8: slides as PPTX
+    "python-pptx==1.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.17.1",
+]
+notebooks = [
+    "nbformat==5.11.1",
+    "nbclient==0.11.0",
+    "ipykernel==7.4.0",
+]
+all = [
+    "bikezones[dev,notebooks]",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"

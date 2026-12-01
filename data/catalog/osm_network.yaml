@@ -1,0 +1,32 @@
+# OSM street and path network of the demand area, downloaded by `python -m bikezones.data.osm_network`.
+
+name: osm_network
+title: "OSM street and path network, city of Wolfsburg + 2 km buffer (osmnx network_type='all')"
+publisher: "OpenStreetMap contributors"
+source_url: "https://www.openstreetmap.org"
+download: "python -m bikezones.data.osm_network (Overpass API via osmnx)"
+accessed: "2026-10-21"
+
+licence: "ODbL-1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: true
+attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+osm:
+  file: data/raw/osm/network_all.graphml
+  graph_sha256: 8e7b50e4cc53f3be2921341e8f301437ce348bec1a5607eb32bf5cbf6611c3a9   # downloaded 2026-10-21T20:21:16Z
+  osmnx_version: "2.1.1"
+  area: "union of city_districts buffered by study_area.demand_area.buffer_m"
+
+coverage: "Demand area: city + 2 km buffer"
+crs: "EPSG:4326 (graphml); projected to EPSG:25832 for use"
+features: 85714          # edges (directed); 32554 nodes
+fields: [highway, maxspeed, lanes, access, foot, bicycle, cycleway, "cycleway:left", "cycleway:right", "cycleway:both", "oneway:bicycle", bicycle_road, cyclestreet, oneway, length]
+
+completeness_note: ""
+used_in_stages: [2, 4]
+notes: "Replaces the legacy roads/footways for graphs: they cover only the city and have no node ids. Another download gives a newer OSM state; the snapshot is pinned by graph_sha256 and kept unless --refresh."

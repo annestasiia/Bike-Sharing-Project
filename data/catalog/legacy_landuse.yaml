@@ -1,0 +1,34 @@
+# Snapshot from the legacy repository. Generated in stage 0 from the GitHub tree listing at the pinned
+# commit; git_blob_sha and size_bytes are what GitHub reports and what `python -m bikezones.data.legacy` verifies.
+
+name: legacy_landuse
+title: "Land use"
+publisher: "OpenStreetMap contributors"
+source_url: "https://github.com/annestasiia/wolfsburg-activity-map/blob/8f2687caa9ee642d0aafe714df17ade01fcdb827/public/wolfsburg_landuse.geojson"
+download: "snapshot from legacy repo: python -m bikezones.data.legacy"
+accessed: "2026-10-21"
+
+licence: "ODbL-1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: true
+attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+legacy:
+  repo: annestasiia/wolfsburg-activity-map
+  commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827
+  path: public/wolfsburg_landuse.geojson
+  git_blob_sha: 32f92bf06c474e98a70952e20b947cc2245556cc
+  size_bytes: 6114674
+
+coverage: "bbox (S,W,N,E) 52.256,10.403,52.905,11.141; 31% of objects inside the city"
+crs: "EPSG:4326"
+features: 14071
+fields: ["category"]
+
+completeness_note: ""
+used_in_stages: [3, 4]
+notes: "Stage 1 inventory (data/catalog/legacy_inventory.md): no ids in the file, but the raw Overpass dump scripts/_landuse_raw.json (2026-06-20, ODbL notice) is in the legacy repo."

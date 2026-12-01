@@ -1,0 +1,32 @@
+# Dated OSM extract, downloaded by `python -m bikezones.data.osm_extract` (part of `make external`).
+
+name: osm_extract
+title: "OpenStreetMap extract of Niedersachsen (Geofabrik), dated 2026-10-20; source of POIs and buildings"
+publisher: "OpenStreetMap contributors, extract by Geofabrik GmbH"
+source_url: "https://download.geofabrik.de/europe/germany/niedersachsen.html"
+download: "python -m bikezones.data.osm_extract"
+accessed: "2026-10-22"
+
+licence: "ODbL-1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: true
+attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+extract:
+  url: "https://download.geofabrik.de/europe/germany/niedersachsen-261020.osm.pbf"
+  file: data/raw/osm/niedersachsen-261020.osm.pbf
+  sha256: 6a234ce8e5264c458008895c5af7492277a124a5385685998163cb45c9df8f02   # downloaded 2026-10-22
+  osm_data_date: "2026-10-20"
+
+coverage: "Niedersachsen; read with GDAL (layers points, multipolygons) inside the bounding box of the demand area (city + 2 km), then clipped to the area"
+crs: "EPSG:4326"
+features: {pois: 1987, buildings: 51477}   # in the demand area, run of 2026-10-22
+fields: [amenity, shop, leisure, tourism, healthcare, railway, access, name, building, "building:levels"]
+
+completeness_note: ""
+used_in_stages: [3]
+notes: "Produces data/raw/osm/pois.parquet and buildings.parquet (POI tags from config/destinations.yaml). Replaces the Overpass download of the same layers, which failed on busy public servers."

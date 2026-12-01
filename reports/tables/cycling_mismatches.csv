@@ -1,0 +1,181 @@
+district,area_group,typ,length_m,share_matched,lat,lon
+Schillerteich,centre,"Gehweg, Radfahrer frei",774.0,0.04,52.420953,10.794893
+Nordsteimke,outer,Gemeinsamer Geh- und Radweg,770.0,0.09,52.404627,10.830929
+Westhagen,outer,"Gehweg, Radfahrer frei",614.0,0.03,52.397144,10.737257
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,604.0,0.05,52.435461,10.80746
+Sülfeld,outer,Gemeinsamer Geh- und Radweg,543.0,0.02,52.416838,10.680134
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,535.0,0.05,52.435264,10.817567
+Fallersleben,outer,"Gehweg, Radfahrer frei",497.0,0.0,52.423443,10.724436
+Schillerteich,centre,"Gehweg, Radfahrer frei",495.0,0.16,52.418101,10.796938
+Kreuzheide,outer,"Gehweg, Radfahrer frei",491.0,0.06,52.452698,10.79097
+Fallersleben,outer,"Gehweg, Radfahrer frei",481.0,0.0,52.418703,10.696107
+Teichbreite,outer,"Gehweg, Radfahrer frei",470.0,0.04,52.447763,10.813041
+Reislingen,outer,"Gehweg, Radfahrer frei",464.0,0.0,52.413981,10.82701
+Westhagen,outer,"Gehweg, Radfahrer frei",462.0,0.07,52.401229,10.734404
+Kreuzheide,outer,"Gehweg, Radfahrer frei",458.0,0.04,52.44855,10.793149
+Teichbreite,outer,"Gehweg, Radfahrer frei",453.0,0.08,52.440824,10.810696
+Klieversberg,outer,Getrennter Geh- und Radweg,452.0,0.0,52.414308,10.776758
+Almke,outer,Gemeinsamer Geh- und Radweg,442.0,0.0,52.347641,10.860573
+Tiergartenbreite,outer,Getrennter Geh- und Radweg,441.0,0.04,52.450236,10.797871
+Kreuzheide,outer,Gemeinsamer Geh- und Radweg,440.0,0.06,52.450031,10.788986
+Laagberg,outer,"Gehweg, Radfahrer frei",435.0,0.04,52.415137,10.738123
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",432.0,0.12,52.452907,10.795426
+Almke,outer,"Gehweg, Radfahrer frei",417.0,0.02,52.345859,10.856355
+Laagberg,outer,"Gehweg, Radfahrer frei",414.0,0.0,52.41466,10.744022
+Vorsfelde,outer,Gemeinsamer Geh- und Radweg,411.0,0.13,52.43743,10.825612
+Nordsteimke,outer,Gemeinsamer Geh- und Radweg,406.0,0.07,52.408997,10.825655
+Klieversberg,outer,"Gehweg, Radfahrer frei",402.0,0.11,52.416913,10.771735
+Kästorf,outer,Getrennter Geh- und Radweg,401.0,0.12,52.442612,10.783552
+Alt-Wolfsburg,centre,"Gehweg, Radfahrer frei",394.0,0.13,52.439567,10.806205
+Sülfeld,outer,Radweg,394.0,0.0,52.420008,10.655884
+Kästorf,outer,Getrennter Geh- und Radweg,389.0,0.12,52.442731,10.78344
+Steimker Berg,outer,"Gehweg, Radfahrer frei",387.0,0.19,52.415542,10.797693
+Steimker Berg,outer,"Gehweg, Radfahrer frei",378.0,0.04,52.417174,10.798487
+Eichelkamp,outer,Getrennter Geh- und Radweg,376.0,0.05,52.409517,10.763345
+Stadtmitte,centre,"Gehweg, Radfahrer frei",371.0,0.04,52.426589,10.790436
+Kreuzheide,outer,"Gehweg, Radfahrer frei",367.0,0.0,52.447013,10.789999
+Hohenstein,centre,Gemeinsamer Geh- und Radweg,361.0,0.0,52.425017,10.772792
+Reislingen,outer,"Gehweg, Radfahrer frei",361.0,0.09,52.418366,10.824178
+Stadtmitte,centre,"Gehweg, Radfahrer frei",359.0,0.16,52.419855,10.785275
+Laagberg,outer,"Gehweg, Radfahrer frei",356.0,0.0,52.416076,10.745523
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",348.0,0.06,52.456125,10.796189
+Klieversberg,outer,Gemeinsamer Geh- und Radweg,344.0,0.0,52.409069,10.771772
+Ehmen,outer,"Gehweg, Radfahrer frei",336.0,0.0,52.396534,10.7057
+Laagberg,outer,Gemeinsamer Geh- und Radweg,334.0,0.05,52.413223,10.747785
+Almke,outer,"Gehweg, Radfahrer frei",332.0,0.06,52.344187,10.852525
+Köhlerberg,outer,"Gehweg, Radfahrer frei",326.0,0.12,52.410384,10.781477
+Fallersleben,outer,"Gehweg, Radfahrer frei",325.0,0.0,52.420229,10.691226
+Ehmen,outer,Gemeinsamer Geh- und Radweg,322.0,0.0,52.396322,10.702574
+Westhagen,outer,"Gehweg, Radfahrer frei",319.0,0.2,52.404565,10.733195
+Alt-Wolfsburg,centre,"Gehweg, Radfahrer frei",318.0,0.0,52.433085,10.801139
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",314.0,0.05,52.451957,10.799526
+Wohltberg,centre,"Gehweg, Radfahrer frei",314.0,0.12,52.417845,10.753889
+Stadtmitte,centre,"Gehweg, Radfahrer frei",312.0,0.05,52.421326,10.777604
+Ehmen,outer,"Gehweg, Radfahrer frei",311.0,0.0,52.396287,10.706702
+Fallersleben,outer,Getrennter Geh- und Radweg,306.0,0.11,52.415493,10.725204
+Eichelkamp,outer,"Gehweg, Radfahrer frei",303.0,0.06,52.417264,10.758449
+Hellwinkel,centre,Gemeinsamer Geh- und Radweg,302.0,0.0,52.419927,10.804888
+Westhagen,outer,"Gehweg, Radfahrer frei",299.0,0.0,52.411117,10.736143
+Klieversberg,outer,Gemeinsamer Geh- und Radweg,286.0,0.16,52.406312,10.775012
+Fallersleben,outer,"Gehweg, Radfahrer frei",282.0,0.0,52.414185,10.721245
+Hellwinkel,centre,Gemeinsamer Geh- und Radweg,282.0,0.0,52.425557,10.809805
+Reislingen,outer,"Gehweg, Radfahrer frei",279.0,0.02,52.417383,10.831734
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,278.0,0.0,52.441101,10.798234
+Hohenstein,centre,Gemeinsamer Geh- und Radweg,277.0,0.0,52.419083,10.770342
+Rabenberg,outer,"Gehweg, Radfahrer frei",277.0,0.0,52.407488,10.786873
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",276.0,0.0,52.448371,10.799688
+Laagberg,outer,Gemeinsamer Geh- und Radweg,262.0,0.13,52.402841,10.755566
+Reislingen,outer,"Gehweg, Radfahrer frei",260.0,0.0,52.419037,10.829479
+Detmerode,outer,"Gehweg, Radfahrer frei",256.0,0.0,52.395554,10.755728
+Westhagen,outer,"Gehweg, Radfahrer frei",255.0,0.17,52.408965,10.734765
+Sülfeld,outer,"Gehweg, Radfahrer frei",252.0,0.0,52.420208,10.687392
+Reislingen,outer,"Gehweg, Radfahrer frei",243.0,0.0,52.418205,10.827775
+Klieversberg,outer,"Gehweg, Radfahrer frei",241.0,0.0,52.416585,10.764498
+Schillerteich,centre,"Gehweg, Radfahrer frei",241.0,0.17,52.417783,10.792871
+Klieversberg,outer,Gemeinsamer Geh- und Radweg,241.0,0.0,52.407922,10.770383
+Schillerteich,centre,Getrennter Geh- und Radweg,236.0,0.13,52.419503,10.789091
+Schillerteich,centre,"Gehweg, Radfahrer frei",236.0,0.14,52.417942,10.793055
+Westhagen,outer,Getrennter Geh- und Radweg,236.0,0.07,52.403969,10.742829
+Westhagen,outer,"Gehweg, Radfahrer frei",236.0,0.0,52.407038,10.733356
+Hageberg,outer,"Gehweg, Radfahrer frei",234.0,0.06,52.417437,10.740792
+Rabenberg,outer,"Gehweg, Radfahrer frei",227.0,0.0,52.405435,10.783686
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,226.0,0.15,52.436474,10.797245
+Detmerode,outer,Getrennter Geh- und Radweg,225.0,0.14,52.39165,10.750291
+Kreuzheide,outer,Gemeinsamer Geh- und Radweg,223.0,0.0,52.451438,10.78435
+Vorsfelde,outer,Gemeinsamer Geh- und Radweg,223.0,0.0,52.448388,10.838212
+Stadtmitte,centre,Gemeinsamer Geh- und Radweg,222.0,0.05,52.417472,10.781137
+Mörse,outer,Gemeinsamer Geh- und Radweg,217.0,0.06,52.392685,10.728147
+Fallersleben,outer,Getrennter Geh- und Radweg,217.0,0.0,52.416319,10.721448
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,216.0,0.07,52.436634,10.815167
+Stadtmitte,centre,Getrennter Geh- und Radweg,216.0,0.07,52.423195,10.781669
+Stadtmitte,centre,Getrennter Geh- und Radweg,215.0,0.07,52.4234,10.779936
+Reislingen,outer,"Gehweg, Radfahrer frei",214.0,0.03,52.416144,10.828023
+Kreuzheide,outer,"Gehweg, Radfahrer frei",211.0,0.0,52.44829,10.78653
+Fallersleben,outer,Gemeinsamer Geh- und Radweg,202.0,0.0,52.421391,10.730808
+Kreuzheide,outer,"Gehweg, Radfahrer frei",201.0,0.0,52.44596,10.792696
+Ehmen,outer,"Gehweg, Radfahrer frei",201.0,0.07,52.401676,10.70654
+Detmerode,outer,"Gehweg, Radfahrer frei",200.0,0.0,52.395388,10.757384
+Reislingen,outer,"Gehweg, Radfahrer frei",198.0,0.05,52.413269,10.829523
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,196.0,0.07,52.436618,10.804533
+Reislingen,outer,Gemeinsamer Geh- und Radweg,196.0,0.0,52.424998,10.84189
+Stadtmitte,centre,"Gehweg, Radfahrer frei",194.0,0.15,52.427205,10.78866
+Hohenstein,centre,"Gehweg, Radfahrer frei",187.0,0.0,52.418422,10.768978
+Klieversberg,outer,Gemeinsamer Geh- und Radweg,184.0,0.14,52.409178,10.77839
+Rabenberg,outer,"Gehweg, Radfahrer frei",184.0,0.0,52.404606,10.781061
+Ehmen,outer,Gemeinsamer Geh- und Radweg,181.0,0.0,52.394156,10.709485
+Hellwinkel,centre,Getrennter Geh- und Radweg,181.0,0.0,52.425288,10.807243
+Westhagen,outer,Getrennter Geh- und Radweg,180.0,0.1,52.40218,10.74013
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",178.0,0.0,52.44549,10.799517
+Reislingen,outer,"Gehweg, Radfahrer frei",176.0,0.09,52.418396,10.820752
+Vorsfelde,outer,Gemeinsamer Geh- und Radweg,174.0,0.16,52.448947,10.834521
+Klieversberg,outer,Getrennter Geh- und Radweg,173.0,0.0,52.413163,10.781052
+Laagberg,outer,Gemeinsamer Geh- und Radweg,170.0,0.0,52.416347,10.749101
+Köhlerberg,outer,"Gehweg, Radfahrer frei",170.0,0.0,52.415041,10.794212
+Ehmen,outer,"Gehweg, Radfahrer frei",169.0,0.09,52.400008,10.706615
+Sülfeld,outer,"Gehweg, Radfahrer frei",168.0,0.09,52.415712,10.695424
+Rabenberg,outer,"Gehweg, Radfahrer frei",167.0,0.0,52.40427,10.778527
+Klieversberg,outer,Gemeinsamer Geh- und Radweg,165.0,0.0,52.406871,10.769701
+Köhlerberg,outer,Gemeinsamer Geh- und Radweg,164.0,0.0,52.414352,10.793446
+Fallersleben,outer,Gemeinsamer Geh- und Radweg,163.0,0.0,52.41275,10.722001
+Klieversberg,outer,Getrennter Geh- und Radweg,162.0,0.02,52.414539,10.781158
+Teichbreite,outer,"Gehweg, Radfahrer frei",162.0,0.0,52.45239,10.811725
+Detmerode,outer,"Gehweg, Radfahrer frei",162.0,0.06,52.390313,10.749539
+Laagberg,outer,Gemeinsamer Geh- und Radweg,161.0,0.0,52.417546,10.747115
+Stadtmitte,centre,"Gehweg, Radfahrer frei",160.0,0.11,52.422969,10.783627
+Detmerode,outer,"Gehweg, Radfahrer frei",160.0,0.13,52.393806,10.755961
+Westhagen,outer,Gemeinsamer Geh- und Radweg,160.0,0.16,52.397248,10.745594
+Kreuzheide,outer,Getrennter Geh- und Radweg,158.0,0.09,52.450665,10.793618
+Ehmen,outer,"Gehweg, Radfahrer frei",158.0,0.09,52.398631,10.706775
+Vorsfelde,outer,Gemeinsamer Geh- und Radweg,157.0,0.0,52.449234,10.835848
+Fallersleben,outer,Gemeinsamer Geh- und Radweg,156.0,0.0,52.418858,10.725376
+Vorsfelde,outer,"Gehweg, Radfahrer frei",155.0,0.19,52.443633,10.82081
+Laagberg,outer,Gemeinsamer Geh- und Radweg,153.0,0.0,52.417298,10.748309
+Steimker Berg,outer,"Gehweg, Radfahrer frei",153.0,0.0,52.41645,10.801924
+Stadtmitte,centre,"Gehweg, Radfahrer frei",152.0,0.11,52.418493,10.780587
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",152.0,0.08,52.451496,10.810552
+Ehmen,outer,Gemeinsamer Geh- und Radweg,151.0,0.0,52.39477,10.707583
+Rabenberg,outer,"Gehweg, Radfahrer frei",150.0,0.12,52.407248,10.783265
+Vorsfelde,outer,Radweg,149.0,0.0,52.448236,10.838402
+Stadtmitte,centre,"Gehweg, Radfahrer frei",148.0,0.0,52.420659,10.780413
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",147.0,0.0,52.448274,10.802216
+Ehmen,outer,Getrennter Geh- und Radweg,147.0,0.16,52.393471,10.711723
+Schillerteich,centre,Gemeinsamer Geh- und Radweg,146.0,0.19,52.423892,10.791787
+Fallersleben,outer,"Gehweg, Radfahrer frei",145.0,0.0,52.417435,10.717961
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",145.0,0.1,52.449381,10.808767
+Ehmen,outer,Gemeinsamer Geh- und Radweg,145.0,0.0,52.395337,10.705796
+Rabenberg,outer,"Gehweg, Radfahrer frei",143.0,0.0,52.406868,10.785257
+Vorsfelde,outer,Gemeinsamer Geh- und Radweg,143.0,0.1,52.445043,10.82696
+Detmerode,outer,"Gehweg, Radfahrer frei",141.0,0.1,52.395477,10.745878
+Westhagen,outer,Getrennter Geh- und Radweg,138.0,0.0,52.39919,10.735259
+Detmerode,outer,Gemeinsamer Geh- und Radweg,138.0,0.0,52.391697,10.749464
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,138.0,0.12,52.434454,10.813166
+Stadtmitte,centre,Gemeinsamer Geh- und Radweg,136.0,0.0,52.423276,10.782729
+Reislingen,outer,"Gehweg, Radfahrer frei",134.0,0.0,52.419603,10.825801
+Schillerteich,centre,"Gehweg, Radfahrer frei",133.0,0.09,52.418326,10.78976
+Stadtmitte,centre,Gemeinsamer Geh- und Radweg,131.0,0.1,52.427993,10.789083
+Ehmen,outer,"Gehweg, Radfahrer frei",130.0,0.0,52.397395,10.707312
+Steimker Berg,outer,"Gehweg, Radfahrer frei",128.0,0.0,52.4161,10.795635
+Westhagen,outer,Getrennter Geh- und Radweg,128.0,0.0,52.404015,10.738457
+Rabenberg,outer,Getrennter Geh- und Radweg,127.0,0.0,52.405804,10.786409
+Schillerteich,centre,"Gehweg, Radfahrer frei",126.0,0.0,52.418547,10.792828
+Teichbreite,outer,Radweg,124.0,0.12,52.441572,10.808421
+Fallersleben,outer,Gemeinsamer Geh- und Radweg,123.0,0.14,52.422034,10.729292
+Heiligendorf,outer,"Gehweg, Radfahrer frei",123.0,0.0,52.347471,10.78275
+Schillerteich,centre,"Gehweg, Radfahrer frei",122.0,0.0,52.417435,10.789522
+Schillerteich,centre,Gemeinsamer Geh- und Radweg,122.0,0.0,52.423726,10.791407
+Klieversberg,outer,Gemeinsamer Geh- und Radweg,121.0,0.17,52.418515,10.772884
+Mörse,outer,Getrennter Geh- und Radweg,114.0,0.0,52.398568,10.733791
+Teichbreite,outer,"Gehweg, Radfahrer frei",113.0,0.14,52.443858,10.814411
+Laagberg,outer,"Gehweg, Radfahrer frei",111.0,0.15,52.418014,10.746153
+Tiergartenbreite,outer,"Gehweg, Radfahrer frei",111.0,0.04,52.450757,10.808909
+Detmerode,outer,"Gehweg, Radfahrer frei",110.0,0.0,52.392048,10.754284
+Heßlingen,centre,Getrennter Geh- und Radweg,108.0,0.15,52.426926,10.807159
+Stadtmitte,centre,"Gehweg, Radfahrer frei",108.0,0.13,52.41846,10.784683
+Alt-Wolfsburg,centre,"Gehweg, Radfahrer frei",108.0,0.15,52.432999,10.800567
+Alt-Wolfsburg,centre,Gemeinsamer Geh- und Radweg,107.0,0.15,52.435387,10.816362
+Reislingen,outer,"Gehweg, Radfahrer frei",105.0,0.0,52.419118,10.826981
+Schillerteich,centre,"Gehweg, Radfahrer frei",105.0,0.07,52.417066,10.791511
+Teichbreite,outer,"Gehweg, Radfahrer frei",103.0,0.14,52.441378,10.814986
+Vorsfelde,outer,"Gehweg, Radfahrer frei",103.0,0.0,52.44153,10.828681
+Schillerteich,centre,"Gehweg, Radfahrer frei",103.0,0.1,52.420589,10.798851
+Nordsteimke,outer,"Gehweg, Radfahrer frei",102.0,0.0,52.412627,10.829151

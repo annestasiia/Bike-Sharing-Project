@@ -1,0 +1,526 @@
+{
+  "base": {
+    "total_trips": 1720.19,
+    "D_net": {
+      "20": 68.46,
+      "60": 162.63,
+      "146": 331.69
+    },
+    "P50_D_net_final": {
+      "20": 105.038,
+      "60": 253.092,
+      "146": 509.519
+    },
+    "seconds": 34.2,
+    "ride_min": 8.53,
+    "candidates": 1422,
+    "m_star": {
+      "S": 6.169,
+      "M": 14.072,
+      "L": 31.066
+    }
+  },
+  "not_varied": [
+    "jobs.plant_shift_share",
+    "jobs.shift_start_h",
+    "jobs.shift_end_h",
+    "daily_profile.flat_mix",
+    "lts.penalty.lts1"
+  ],
+  "skipped_equal_to_mode": [
+    "access.logit_mu:low"
+  ],
+  "tornado_n": 60,
+  "tornado": [
+    {
+      "path": "bikeshare_share.target_share_of_trips",
+      "group": "demand",
+      "cost_rel_high": 0.0777,
+      "cost_rel_low": 0.1438,
+      "jaccard_high": 0.6216,
+      "jaccard_low": 0.5584,
+      "cost_rel_max": 0.1438,
+      "jaccard_min": 0.5584
+    },
+    {
+      "path": "rail_commuters.bikeshare_share",
+      "group": "demand",
+      "cost_rel_high": 0.0285,
+      "cost_rel_low": 0.0813,
+      "jaccard_high": 0.791,
+      "jaccard_low": 0.6216,
+      "cost_rel_max": 0.0813,
+      "jaccard_min": 0.6216
+    },
+    {
+      "path": "access.half_access_walk_min",
+      "group": "choice",
+      "cost_rel_high": 0.0811,
+      "cost_rel_low": 0.0258,
+      "jaccard_high": 0.6438,
+      "jaccard_low": 0.8462,
+      "cost_rel_max": 0.0811,
+      "jaccard_min": 0.6438
+    },
+    {
+      "path": "speeds_kmh.walk",
+      "group": "choice",
+      "cost_rel_high": 0.0393,
+      "cost_rel_low": 0.0132,
+      "jaccard_high": 0.7391,
+      "jaccard_low": 0.8462,
+      "cost_rel_max": 0.0393,
+      "jaccard_min": 0.7391
+    },
+    {
+      "path": "bikeshare_share.target_median_trip_km",
+      "group": "demand",
+      "cost_rel_high": 0.0347,
+      "cost_rel_low": 0.0043,
+      "jaccard_high": 0.7143,
+      "jaccard_low": 0.875,
+      "cost_rel_max": 0.0347,
+      "jaccard_min": 0.7143
+    },
+    {
+      "path": "rail_commuters.rail_share",
+      "group": "demand",
+      "cost_rel_high": 0.0135,
+      "cost_rel_low": 0.0232,
+      "jaccard_high": 0.9048,
+      "jaccard_low": 0.8462,
+      "cost_rel_max": 0.0232,
+      "jaccard_min": 0.8462
+    },
+    {
+      "path": "access.logit_lambda",
+      "group": "choice",
+      "cost_rel_high": 0.0024,
+      "cost_rel_low": 0.017,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 0.8462,
+      "cost_rel_max": 0.017,
+      "jaccard_min": 0.8462
+    },
+    {
+      "path": "access.max_walk_min",
+      "group": "choice",
+      "cost_rel_high": 0.0001,
+      "cost_rel_low": 0.0026,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0026,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "distribution.max_bike_min",
+      "group": "demand",
+      "cost_rel_high": 0.0001,
+      "cost_rel_low": 0.0023,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 0.9048,
+      "cost_rel_max": 0.0023,
+      "jaccard_min": 0.9048
+    },
+    {
+      "path": "speeds_kmh.bike",
+      "group": "demand",
+      "cost_rel_high": 0.0007,
+      "cost_rel_low": 0.0018,
+      "jaccard_high": 0.9355,
+      "jaccard_low": 0.9048,
+      "cost_rel_max": 0.0018,
+      "jaccard_min": 0.9048
+    },
+    {
+      "path": "attraction_weights.education",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0009,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0009,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "attraction_weights.services",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0008,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0008,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "jobs.plant_jobs",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0008,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0008,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "rail_commuters.main_station_share",
+      "group": "demand",
+      "cost_rel_high": 0.0007,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0007,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "jobs.non_sv_factor",
+      "group": "demand",
+      "cost_rel_high": 0.0006,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0006,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "attraction_weights.leisure",
+      "group": "demand",
+      "cost_rel_high": 0.0006,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0006,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "trip_generation.trips_per_resident_day",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0006,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0006,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "distribution.gamma_per_min",
+      "group": "demand",
+      "cost_rel_high": 0.0002,
+      "cost_rel_low": 0.0006,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0006,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "bikeshare_share.d1_km",
+      "group": "demand",
+      "cost_rel_high": 0.0004,
+      "cost_rel_low": 0.0005,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0005,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "attraction_weights.transit",
+      "group": "demand",
+      "cost_rel_high": 0.0004,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0004,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "lts.penalty.lts4",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0004,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9672,
+      "cost_rel_max": 0.0004,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "capacity.trips_per_bike_day",
+      "group": "capacity",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0002,
+      "jaccard_high": 1.0,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0002,
+      "jaccard_min": 1.0
+    },
+    {
+      "path": "attraction_weights.work",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 0.9672,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 0.9672
+    },
+    {
+      "path": "access.logit_mu",
+      "group": "choice",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": NaN,
+      "jaccard_high": 1.0,
+      "jaccard_low": NaN,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 1.0
+    },
+    {
+      "path": "attraction_weights.retail",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 1.0,
+      "jaccard_low": 0.9355,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 0.9355
+    },
+    {
+      "path": "lts.penalty.lts3",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 1.0,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 1.0
+    },
+    {
+      "path": "lts.penalty.lts2",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 1.0,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 1.0
+    },
+    {
+      "path": "capacity.overflow_probability_eps",
+      "group": "capacity",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 1.0,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 1.0
+    },
+    {
+      "path": "lts.penalty.rough",
+      "group": "demand",
+      "cost_rel_high": 0.0,
+      "cost_rel_low": 0.0,
+      "jaccard_high": 1.0,
+      "jaccard_low": 1.0,
+      "cost_rel_max": 0.0,
+      "jaccard_min": 1.0
+    }
+  ],
+  "structural": [
+    {
+      "variant": "size_xl",
+      "value": "size class XL = 80 spaces",
+      "jaccard": 1.0,
+      "cost_rel": 0.0,
+      "d_share_pp": 0.0
+    },
+    {
+      "variant": "capacity_hard",
+      "value": "hard capacity rule",
+      "jaccard": 1.0,
+      "cost_rel": 0.0,
+      "d_share_pp": -0.0007
+    },
+    {
+      "variant": "owner_consent",
+      "value": "owner-consent candidates included",
+      "jaccard": 1.0,
+      "cost_rel": 0.0007,
+      "d_share_pp": 0.0063
+    },
+    {
+      "variant": "merge_low",
+      "value": "merge radius 30 m",
+      "jaccard": 1.0,
+      "cost_rel": 0.0402,
+      "d_share_pp": 0.3926
+    },
+    {
+      "variant": "merge_high",
+      "value": "merge radius 75 m",
+      "jaccard": 0.9355,
+      "cost_rel": 0.0491,
+      "d_share_pp": -0.7533
+    },
+    {
+      "variant": "lts_low",
+      "value": "LTS filter 50 m",
+      "jaccard": 1.0,
+      "cost_rel": 0.0,
+      "d_share_pp": 0.0
+    },
+    {
+      "variant": "lts_high",
+      "value": "LTS filter 200 m",
+      "jaccard": 1.0,
+      "cost_rel": 0.0,
+      "d_share_pp": 0.0
+    },
+    {
+      "variant": "profile_nonmotorized",
+      "value": "NCHRP nonmotorized profile",
+      "jaccard": 1.0,
+      "cost_rel": 0.0,
+      "d_share_pp": 0.0004
+    },
+    {
+      "variant": "share_2030_2050",
+      "value": "bike-share share 2030/2050 scenario",
+      "jaccard": 0.5,
+      "cost_rel": 0.1091,
+      "d_share_pp": -1.4987
+    }
+  ],
+  "variants_run": 66,
+  "xl_check": {
+    "P50": [
+      {
+        "n_zones": 20,
+        "jaccard": 1.0,
+        "D_net_SML": 105.038,
+        "D_net_SMLXL": 105.038,
+        "d_share_pp": 0.0,
+        "cost_rel": 0.0,
+        "zones_XL": 0,
+        "over_SML": 0
+      },
+      {
+        "n_zones": 60,
+        "jaccard": 1.0,
+        "D_net_SML": 250.56,
+        "D_net_SMLXL": 250.56,
+        "d_share_pp": 0.0,
+        "cost_rel": 0.0,
+        "zones_XL": 0,
+        "over_SML": 0
+      },
+      {
+        "n_zones": 146,
+        "jaccard": 1.0,
+        "D_net_SML": 509.519,
+        "D_net_SMLXL": 509.519,
+        "d_share_pp": 0.0,
+        "cost_rel": 0.0,
+        "zones_XL": 0,
+        "over_SML": 0
+      }
+    ],
+    "P90": [
+      {
+        "n_zones": 20,
+        "jaccard": 1.0,
+        "D_net_SML": 147.694,
+        "D_net_SMLXL": 147.694,
+        "d_share_pp": 0.0,
+        "cost_rel": 0.0,
+        "zones_XL": 0,
+        "over_SML": 0
+      },
+      {
+        "n_zones": 60,
+        "jaccard": 1.0,
+        "D_net_SML": 384.897,
+        "D_net_SMLXL": 384.897,
+        "d_share_pp": 0.0,
+        "cost_rel": 0.0,
+        "zones_XL": 0,
+        "over_SML": 0
+      },
+      {
+        "n_zones": 146,
+        "jaccard": 1.0,
+        "D_net_SML": 821.28,
+        "D_net_SMLXL": 821.28,
+        "d_share_pp": 0.0,
+        "cost_rel": 0.0,
+        "zones_XL": 0,
+        "over_SML": 0
+      }
+    ]
+  },
+  "external_profile": {
+    "model": {
+      "am_peak_hour": 7,
+      "pm_peak_hour": 17,
+      "windows": {
+        "7_9_am": 0.15551988875218717,
+        "3_6_pm": 0.2599675140425963
+      }
+    },
+    "label_is_start": {
+      "ks": 0.11124780253657807,
+      "am_peak_hour": 8,
+      "pm_peak_hour": 18,
+      "windows": {
+        "7_9_am": 0.11904933582931662,
+        "3_6_pm": 0.22395760601007458
+      }
+    },
+    "label_is_end": {
+      "ks": 0.04648899337327406,
+      "am_peak_hour": 7,
+      "pm_peak_hour": 17,
+      "windows": {
+        "7_9_am": 0.1354861455860665,
+        "3_6_pm": 0.26538454665151806
+      }
+    },
+    "data": {
+      "first": "2014-01-01 01:00:00",
+      "last": "2014-12-06 00:00:00",
+      "weekdays": 243,
+      "weekday_bookings": 3286881
+    }
+  },
+  "plausibility": {
+    "input_echo": {
+      "bikeshare_share_of_all_trips": {
+        "model": 0.003285,
+        "target": 0.003
+      },
+      "median_trip_km": {
+        "model": 2.0,
+        "target": 2.0
+      }
+    },
+    "derived": {
+      "trips_per_day": 1721.4,
+      "trips_per_1000_residents_per_day": 11.17,
+      "rail_share_of_trips": 0.0869,
+      "mean_trip_km": 2.168,
+      "below_storage_threshold_share": 0.00071,
+      "calibration": "ok"
+    }
+  },
+  "h1_variants": {
+    "fraction": 0.1,
+    "base": 0.415,
+    "min": 0.3887,
+    "max": 0.6354,
+    "min_variant": "rail_commuters.bikeshare_share:low",
+    "max_variant": "bikeshare_share.target_share_of_trips:low",
+    "variants_below_support_threshold": [
+      "bikeshare_share.target_share_of_trips:high",
+      "rail_commuters.rail_share:low",
+      "rail_commuters.bikeshare_share:low"
+    ],
+    "variants_below_reject_threshold": []
+  }
+}

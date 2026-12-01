@@ -1,0 +1,80 @@
+{
+  "access_params_mode": {
+    "lambda": 0.77,
+    "t50_min": 2.5,
+    "mu": 0.0,
+    "walk_m_per_min": 80.0,
+    "t_max_min": 8
+  },
+  "candidates_main": 1422,
+  "baseline_zones": 146,
+  "baseline_capacity_known": 2155.0,
+  "scenarios": {
+    "P10": {
+      "total_trips": 1225.1,
+      "servable_trips": 1035.1,
+      "servable_share": 0.8449,
+      "baseline": {
+        "D": 114.5,
+        "D_pt": 311.4,
+        "share_total": 0.0934,
+        "share_servable": 0.1106,
+        "point_over_pair": 2.72
+      },
+      "all_candidates": {
+        "D": 702.5,
+        "share_total": 0.5734,
+        "share_servable": 0.6787,
+        "point_over_pair": 1.242
+      }
+    },
+    "P50": {
+      "total_trips": 2582.1,
+      "servable_trips": 2121.6,
+      "servable_share": 0.8217,
+      "baseline": {
+        "D": 171.6,
+        "D_pt": 510.8,
+        "share_total": 0.0664,
+        "share_servable": 0.0809,
+        "point_over_pair": 2.977
+      },
+      "all_candidates": {
+        "D": 1414.6,
+        "share_total": 0.5478,
+        "share_servable": 0.6667,
+        "point_over_pair": 1.246
+      }
+    },
+    "P90": {
+      "total_trips": 4444.3,
+      "servable_trips": 3689.7,
+      "servable_share": 0.8302,
+      "baseline": {
+        "D": 332.9,
+        "D_pt": 983.4,
+        "share_total": 0.0749,
+        "share_servable": 0.0902,
+        "point_over_pair": 2.954
+      },
+      "all_candidates": {
+        "D": 2500.5,
+        "share_total": 0.5626,
+        "share_servable": 0.6777,
+        "point_over_pair": 1.242
+      }
+    }
+  },
+  "baseline_cannibalisation_P50": {
+    "zones": 145,
+    "share_median": 0.665,
+    "share_p10": 0.106,
+    "share_p90": 0.878,
+    "trip_weighted_share": 0.592
+  },
+  "baseline_access_P50": {
+    "opt_area_departure_weighted_mean": 0.2449,
+    "opt_area_population_weighted_mean": 0.1491,
+    "opt_cells_with_access_below_0.1": 516
+  }
+}

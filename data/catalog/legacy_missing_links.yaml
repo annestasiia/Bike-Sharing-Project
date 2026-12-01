@@ -1,0 +1,34 @@
+# Snapshot from the legacy repository. Generated in stage 0 from the GitHub tree listing at the pinned
+# commit; git_blob_sha and size_bytes are what GitHub reports and what `python -m bikezones.data.legacy` verifies.
+
+name: legacy_missing_links
+title: "District polygons Stadtmitte and Mitte-West (legacy file wolfsburg_missing.geojson)"
+publisher: "Legacy project (own work), derived from network layers"
+source_url: "https://github.com/annestasiia/wolfsburg-activity-map/blob/8f2687caa9ee642d0aafe714df17ade01fcdb827/wolfsburg_missing.geojson"
+download: "snapshot from legacy repo: python -m bikezones.data.legacy"
+accessed: "2026-10-21"
+
+licence: "inherits input licences (ODbL-1.0 if derived from OSM); to confirm"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: false
+attribution: "© OpenStreetMap contributors (if inputs are OSM)"
+
+status: synthetic
+snapshot: true
+commit_to_git: false
+
+legacy:
+  repo: annestasiia/wolfsburg-activity-map
+  commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827
+  path: wolfsburg_missing.geojson
+  git_blob_sha: b9625f6aec466cf2635b06bef98ecc1fd5b4ba94
+  size_bytes: 7692
+
+coverage: "bbox (S,W,N,E) 52.382,10.731,52.430,10.792; 100% of objects inside the city"
+crs: "EPSG:4326"
+features: 2
+fields: ["name", "ortsrat", "id", "typ", "source", "note"]
+
+completeness_note: ""
+used_in_stages: [1, 7]
+notes: "Stage 1 inventory (data/catalog/legacy_inventory.md): the file holds 2 district polygons, not missing cycling links as assumed in stage 0. Not used."

@@ -1,0 +1,34 @@
+# Snapshot from the legacy repository. Generated in stage 0 from the GitHub tree listing at the pinned
+# commit; git_blob_sha and size_bytes are what GitHub reports and what `python -m bikezones.data.legacy` verifies.
+
+name: legacy_parks_forests
+title: "Parks and forests"
+publisher: "OpenStreetMap contributors"
+source_url: "https://github.com/annestasiia/wolfsburg-activity-map/blob/8f2687caa9ee642d0aafe714df17ade01fcdb827/public/wolfsburg_parks_forests.geojson"
+download: "snapshot from legacy repo: python -m bikezones.data.legacy"
+accessed: "2026-10-21"
+
+licence: "ODbL-1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: true
+attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+legacy:
+  repo: annestasiia/wolfsburg-activity-map
+  commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827
+  path: public/wolfsburg_parks_forests.geojson
+  git_blob_sha: ddbcf32ee2f8f270c93b2210deb0fd3116ef86e1
+  size_bytes: 5577925
+
+coverage: "bbox (S,W,N,E) 52.295,10.537,52.770,11.287; 38% of objects inside the city; query extent covers 99.9% of the city area"
+crs: "EPSG:4326"
+features: 9749
+fields: ["_id", "_type", "landuse", "natural", "leaf_type", "barrier", "leaf_cycle", "leisure", "name", "type", "wikidata", "boundary"]
+
+completeness_note: ""
+used_in_stages: [3, 4]
+notes: "Stage 1 inventory (data/catalog/legacy_inventory.md): OSM ids; Overpass query in legacy scripts/downloadWolfsburgData.mjs (re-written by downloadForestsOnly/ParksOnly.mjs)."

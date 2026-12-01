@@ -1,0 +1,35 @@
+# Template for one dataset. Copy to data/catalog/<short_name>.yaml and fill every field.
+# A dataset with licence_verified: false must not be used in results.
+
+name: ""                 # short id, same as the file name
+title: ""                # human-readable title
+publisher: ""            # who publishes it (e.g. Stadt Wolfsburg, Statistische Ämter, OSM contributors)
+source_url: ""           # page where the dataset is described or downloaded
+download: ""             # function in src/<package>/data/ that downloads it, or "snapshot from legacy repo"
+accessed: ""             # YYYY-MM-DD
+
+licence: ""              # e.g. dl-de/by-2-0, ODbL-1.0, CC-BY-4.0
+licence_url: ""          # link to the licence text
+licence_verified: false  # true only after you read the licence on the publisher's page
+attribution: ""          # exact attribution text required by the licence
+
+status: ""               # observed | proxy | synthetic
+snapshot: false          # true for layers copied from the legacy repo (status "observed, snapshot")
+commit_to_git: false     # may raw or derived data be committed? (raw data never)
+
+# Only for legacy-repo snapshots; drives `python -m bikezones.data.legacy`. Remove for other sources.
+# legacy:
+#   repo: annestasiia/wolfsburg-activity-map
+#   commit: <must equal config/legacy.yaml>
+#   path: public/<file>
+#   git_blob_sha: <from `git ls-tree` / GitHub trees API at that commit>
+#   size_bytes: <from the same listing>
+
+coverage: ""             # area and time period
+crs: ""                  # coordinate reference system, e.g. EPSG:4326
+features: null           # number of objects after loading
+fields: []               # important columns
+
+completeness_note: ""    # result of the completeness check (stage 1), if done
+used_in_stages: []       # e.g. [1, 2, 4]
+notes: ""

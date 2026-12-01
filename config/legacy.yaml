@@ -1,0 +1,10 @@
+# Pinned snapshot of the legacy repository (read-only), the default source of geo layers.
+# See docs/data.md. Every data/catalog/legacy_*.yaml entry must carry this same commit.
+#
+# Pinned to the commit that master pointed to on 2026-10-21.
+
+repo: annestasiia/wolfsburg-activity-map
+commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827   # master, 2026-07-15
+tag: null                                            # set to v1-heuristic once the tag exists on this commit
+raw_url: "https://raw.githubusercontent.com/{repo}/{commit}/{path}"
+target_dir: data/raw/legacy

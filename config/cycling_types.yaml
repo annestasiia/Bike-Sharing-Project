@@ -1,0 +1,25 @@
+# City cycling layer `radwege`, field `typ` -> infrastructure class.
+# Used for the stage 1 audit (length shares) and as the starting point of the LTS rules in stage 2.
+# Classes, from most to least separated from motor traffic:
+#   separated     - own cycle track or cycle street
+#   painted       - painted lane on the carriageway
+#   shared_path   - path shared with pedestrians
+#   mixed_traffic - no facility, cycling in the carriageway
+#   rural         - field, forest and towpath tracks
+#   other         - unclassified, or outside Wolfsburg
+
+typ_to_class:
+  "Radweg": separated
+  "Baulicher Radweg": separated
+  "Getrennter Geh- und Radweg": separated
+  "Fahrradstraße": separated
+  "Radfahrstreifen": painted
+  "Schutzstreifen": painted
+  "Gemeinsamer Geh- und Radweg": shared_path
+  "Gehweg, Radfahrer frei": shared_path
+  "Fahren auf der Fahrbahn": mixed_traffic
+  "Feld-, Forst-, Treidelwege": rural
+  "Sonstige": other
+  "Radwege außerhalb Wolfsburg": other
+
+class_order: [separated, painted, shared_path, mixed_traffic, rural, other]

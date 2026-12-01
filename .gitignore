@@ -1,0 +1,53 @@
+# Allow-list: only the finished project is tracked. Everything else in this folder stays local.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/README.md
+!/LICENSE
+!/NOTICE
+!/CITATION.cff
+!/Makefile
+!/pyproject.toml
+!/config/
+!/src/
+!/scripts/
+!/tests/
+!/notebooks/
+!/data/
+!/reports/
+!/research/
+!/docs/
+
+# data: catalog, processed tables and the data licence only (raw and interim data are never tracked)
+/data/*
+!/data/catalog/
+!/data/processed/
+!/data/LICENSE-DATA.md
+
+# docs: the method, the data sources and the site
+/docs/*
+!/docs/method.md
+!/docs/data.md
+!/docs/index.html
+!/docs/img/
+!/docs/maps/
+!/docs/slides/
+!/docs/.nojekyll
+
+# research: final hypotheses, references and the manual check samples
+/research/*
+!/research/hypotheses.md
+!/research/references.md
+!/research/parking_check_sample.csv
+!/research/route_check_sample.csv
+
+# Python, notebooks, OS
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

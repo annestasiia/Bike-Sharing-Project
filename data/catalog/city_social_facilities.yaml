@@ -1,0 +1,32 @@
+# Open city data, downloaded by `python -m bikezones.data.city_open` (part of `make external`).
+
+name: city_social_facilities
+title: "Öffentliche Sozialeinrichtungen der Stadt Wolfsburg (public social facilities)"
+publisher: "Stadt Wolfsburg, Geoportal"
+source_url: "https://geoportal.stadt.wolfsburg.de/geonetwork3/srv/ger/catalog.search#/metadata/3cba9cc3-a45c-450c-8b57-83655c9c1420"
+download: "python -m bikezones.data.city_open"
+accessed: "2026-10-21"
+
+licence: "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)"
+licence_url: "https://www.govdata.de/dl-de/by-2-0"
+licence_verified: true
+licence_evidence: "Geoportal metadata record 3cba9cc3-a45c-450c-8b57-83655c9c1420 (otherConstraints), read 2026-10-21"
+attribution: "Stadt Wolfsburg (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)"
+
+status: observed
+snapshot: false
+commit_to_git: false
+
+city:
+  wfs_url: "https://gdiservices.stadt.wolfsburg.de/geoserver/inspire_sozialeinrichtungen/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&typeNames=inspire_sozialeinrichtungen:sozialeinrichtungen&outputFormat=json"
+  file: data/raw/city/city_social_facilities.geojson
+  features_sha256: d1023adef4d30d8d5550001f6c746bd63476383a647eddb36d9acd953abdd840   # 2026-10-21
+
+coverage: "City of Wolfsburg"
+crs: "EPSG:25832"
+features: 19
+fields: []
+
+completeness_note: ""
+used_in_stages: [3]
+notes: "Counted as 'services' destinations (MiD purpose Erledigung)."

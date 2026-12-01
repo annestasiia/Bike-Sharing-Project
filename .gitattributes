@@ -1,0 +1,7 @@
+# Vendored files are checked by SHA-256: keep their bytes exactly as downloaded
+docs/maps/vendor/** -text
+*.woff2 binary
+*.png binary
+*.pdf binary
+*.pptx binary
+*.parquet binary

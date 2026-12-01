@@ -1,0 +1,110 @@
+# Site texts.
+# No number is typed here: {{ key }} is replaced by reports/tables/key_numbers.json (as in config/slides.yaml).
+# Map pages: one question per page; sidebar = status, title, controls, then two short texts:
+#   on_map   what is drawn and how to read it
+#   finding  what the analysis shows (with numbers from key_numbers.json)
+# short: label of the page in the map toolbar. shows: one line for the maps index.
+# status: observed (open data as published) | model (model output on observed inputs) | optimisation (plans).
+
+site:
+  brand: "Wolfsburg bike zones"
+  credit: "Model output from open data. Code and method: docs/method.md"
+
+maps:
+  index:
+    title: "Interactive maps"
+    lead: "Five maps, one question each, in the order of the study: what exists today, where demand is, why pairs and not points, where the zones go, and how the stock of bikes moves over the day. If the basemap cannot load, the data are drawn on a plain background."
+
+  pages:
+    - id: supply
+      file: supply.html
+      short: "Today"
+      status: observed
+      title: "Where bikes can park today, and where people go"
+      shows: "Bike parking and destinations, hot-spot classes per cell"
+      on_map: "Each hexagon is a cell of about 0.1 km². Colours cross hot spots of destinations (facilities such as shops, schools and services) with hot spots of bike parking; the other layers show recorded parking spaces and metres of cycling infrastructure."
+      finding: "{{ audit.gap_cells }} cells lie in a destinations hot spot without a parking hot spot, against {{ audit.matched_cells }} where both meet. Today's parking does not follow where people go."
+      credit: "Data: © OpenStreetMap contributors (ODbL); Stadt Wolfsburg (2026) dl-de/by-2-0"
+
+    - id: demand
+      file: demand.html
+      short: "Demand"
+      status: model
+      title: "Where short bike-share trips start"
+      shows: "Departures per day in three demand scenarios, and their uncertainty"
+      on_map: "Colour is the modelled number of bike-share departures per cell and day. The uncertainty layer shows how wide the P10 to P90 range is compared with P50."
+      finding: "{{ demand.trips_P50 }} trips a day in the central scenario (P10 {{ demand.trips_P10 }}, P90 {{ demand.trips_P90 }}). Demand is concentrated: the busiest 10% of cells hold {{ demand.h1_P50 }}% of departures (H1)."
+      credit: "Inputs: © Statistische Ämter des Bundes und der Länder 2024; © OpenStreetMap contributors; Stadt Wolfsburg (2026) dl-de/by-2-0; Statistik der BA"
+
+    - id: pairs
+      file: pairs.html
+      short: "Pairs"
+      status: model
+      title: "A trip needs a zone at both ends"
+      shows: "Largest origin-destination pairs; plans by pairs and by points"
+      on_map: "Lines join the cells of the largest origin-destination pairs. Filled dots are the {{ viz.hero_n }}-zone plan built on pairs, rings the plan built on single demand points."
+      finding: "A trip is served only if both of its ends have a zone nearby. Counting ends alone overstates the trips served by {{ h2.overstatement_min }} to {{ h2.overstatement_max }}% and moves the zones: the two plans share as few as {{ h2.overlap_min }}% of them (H2)."
+      credit: "Inputs: © Statistische Ämter des Bundes und der Länder 2024; © OpenStreetMap contributors; Stadt Wolfsburg (2026) dl-de/by-2-0; Statistik der BA"
+
+    - id: zones
+      file: zones.html
+      short: "Zones"
+      status: optimisation
+      title: "Where the parking zones go"
+      shows: "Plans for 5 to 146 zones, sizes, robust core"
+      on_map: "Dots are the parking zones of one plan, sized by class (S, M, L: parking spaces); a black ring marks the robust core, zones chosen in every demand scenario. Click a zone for its load."
+      finding: "Even {{ siting.n_max }} zones serve only {{ siting.share_P50_N146 }}% of all trips at P50 ({{ siting.dnet_P50_N146 }} a day), because a trip needs a zone within walking reach at both ends. The plans are robust: at least {{ scen.core_share_min }}% of the recommended zones are picked in every scenario, and planning for the wrong scenario costs at most {{ scen.max_regret_rel_max }}%."
+      credit: "Inputs: © Statistische Ämter des Bundes und der Länder 2024; © OpenStreetMap contributors; Stadt Wolfsburg (2026) dl-de/by-2-0; Statistik der BA"
+
+    - id: balance
+      file: balance.html
+      short: "Over the day"
+      status: model
+      title: "How the stock of bikes moves over the day"
+      shows: "Bikes gained or lost per cell since midnight, by hour"
+      on_map: "Colour is how many bikes a cell has gained (orange) or lost (purple) since midnight: arrivals minus departures, hour by hour. Press play to run the day."
+      finding: "Bikes pile up in some cells and drain from others within the day, but the largest net inflow into a busy cell is only {{ h7.max_ratio_P50 }} of a zone's capacity, so zones do not overflow (H7 rejected). The imbalance sets the night stock instead: {{ fleet.hero_night_stock }} bikes at {{ viz.hero_n }} zones (P50)."
+      credit: "Inputs: © Statistische Ämter des Bundes und der Länder 2024; © OpenStreetMap contributors; Stadt Wolfsburg (2026) dl-de/by-2-0; Statistik der BA"
+
+# ---------------------------------------------------------------- home page (stage 8 step 5b, scripts/build_site.py)
+# repo: GitHub "owner/name"; notebooks open in nbviewer and documents on GitHub. null = list them by path only.
+home:
+  repo: annestasiia/Bike-Sharing-Project
+  title: "Parking zones for shared bikes in central Wolfsburg"
+  question: "Given N parking zones, where should they go and how large should each be, to serve the most short bike trips, and how stable is the answer?"
+  idea: "A bike trip needs a zone at both of its ends, so the model covers origin-destination pairs, not demand points, and sizes every zone from the bikes that stand in it hour by hour."
+  hero_caption: "Left: modelled departures at P50. Middle: width of the P10 to P90 interval. Right: the recommended plan with {{ viz.hero_n }} zones; filled zones form the robust core."
+  kpis:
+    - value: "{{ demand.trips_P50 }}"
+      label: "bike-share trips a day in the central scenario"
+      sub: "P10 {{ demand.trips_P10 }} to P90 {{ demand.trips_P90 }}"
+    - value: "{{ scen.core_zones_hero }} / {{ viz.hero_n }}"
+      label: "zones of the recommended plan picked in every demand scenario"
+      sub: "robust core (H5)"
+    - value: "+{{ h2.overstatement_min }} to {{ h2.overstatement_max }}%"
+      label: "trips overstated when demand is counted by points, not pairs"
+      sub: "point model vs pair model (H2)"
+    - value: "{{ scen.max_regret_rel_max }}%"
+      label: "lost at most by planning for the wrong demand scenario"
+      sub: "worst-case regret of the recommended plan, any N"
+  steps:
+    - title: "Open data"
+      text: "{{ data.datasets_used }} datasets with a verified open licence: census grid, OpenStreetMap, city open data, employment statistics."
+    - title: "Demand"
+      text: "Monte Carlo draws of every uncertain parameter give trips between cells in three scenarios, P10, P50 and P90."
+    - title: "Zone choice"
+      text: "A walk-access logit model; a trip is served only if both of its ends have a zone within reach."
+    - title: "Capacity"
+      text: "An hourly occupancy model (M/M/∞) sizes each zone; trips are lost when a zone is full."
+    - title: "Siting"
+      text: "A MILP plus local search on the exact objective picks N zones from {{ cand.n }} candidate sites; the MIP gap is always recorded."
+    - title: "Robustness"
+      text: "Every plan is scored under every scenario (regret, robust core), and {{ sens.params_total }} parameters are varied one at a time."
+  documents:
+    - path: docs/method.md
+      title: "Method: stages, formulas, assumptions"
+    - path: docs/data.md
+      title: "Data: sources, licences, status"
+    - path: research/hypotheses.md
+      title: "Pre-registered hypotheses H1 to H7 and their status"
+  credit_extra: ""

@@ -1,0 +1,34 @@
+# Snapshot from the legacy repository. Generated in stage 0 from the GitHub tree listing at the pinned
+# commit; git_blob_sha and size_bytes are what GitHub reports and what `python -m bikezones.data.legacy` verifies.
+
+name: legacy_historic
+title: "Historic sites"
+publisher: "OpenStreetMap contributors"
+source_url: "https://github.com/annestasiia/wolfsburg-activity-map/blob/8f2687caa9ee642d0aafe714df17ade01fcdb827/public/wolfsburg_historic.geojson"
+download: "snapshot from legacy repo: python -m bikezones.data.legacy"
+accessed: "2026-10-21"
+
+licence: "ODbL-1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+licence_verified: true
+attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+legacy:
+  repo: annestasiia/wolfsburg-activity-map
+  commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827
+  path: public/wolfsburg_historic.geojson
+  git_blob_sha: 05f339d93193c388b26f20f6684b41bf0b52c132
+  size_bytes: 138643
+
+coverage: "bbox (S,W,N,E) 52.325,10.573,52.599,10.965; 32% of objects inside the city; query extent covers 99.9% of the city area"
+crs: "EPSG:4326"
+features: 481
+fields: ["_id", "_type", "historic", "name", "height", "material", "inscription", "format:top", "format", "description", "tourism", "memorial"]
+
+completeness_note: ""
+used_in_stages: [3]
+notes: "Stage 1 inventory (data/catalog/legacy_inventory.md): OSM ids; Overpass query in legacy scripts/downloadWolfsburgData.mjs."

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Bike parking zones in central Wolfsburg: an open, reproducible siting study"
+type: software
+authors:
+  - given-names: Anastasiia
+    family-names: Mulyndina
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/annestasiia/Bike-Sharing-Project"
+url: "https://annestasiia.github.io/Bike-Sharing-Project/"
+keywords:
+  - bike sharing
+  - facility location
+  - flow coverage
+  - uncertainty
+  - Wolfsburg

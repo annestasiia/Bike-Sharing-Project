@@ -1,0 +1,350 @@
+{
+  "data.datasets_used": {
+    "value": 24,
+    "unit": "datasets",
+    "label": "catalog entries with a verified open licence",
+    "source": "data/catalog/*.yaml licence_verified"
+  },
+  "data.datasets_observed": {
+    "value": 24,
+    "unit": "datasets",
+    "label": "of them observed (not proxy or synthetic)",
+    "source": "data/catalog/*.yaml status"
+  },
+  "cand.n": {
+    "value": 1422,
+    "unit": "sites",
+    "label": "candidate zone sites",
+    "source": "candidates_summary.json candidates_main"
+  },
+  "cand.opt_cells": {
+    "value": 652,
+    "unit": "cells",
+    "label": "H3 cells in the optimisation area",
+    "source": "candidates_summary.json opt_cells"
+  },
+  "viz.hero_n": {
+    "value": 60,
+    "unit": "zones",
+    "label": "number of zones in single-N figures",
+    "source": "config/params.yaml viz.hero_n"
+  },
+  "audit.gap_cells": {
+    "value": 123,
+    "unit": "cells",
+    "label": "cells in a destinations hot spot but not in a bike parking hot spot",
+    "source": "audit_summary.json gap_cells.gap"
+  },
+  "audit.matched_cells": {
+    "value": 43,
+    "unit": "cells",
+    "label": "cells in both a destinations and a bike parking hot spot",
+    "source": "audit_summary.json gap_cells.matched"
+  },
+  "demand.trips_P10": {
+    "value": 1230,
+    "unit": "trips/day",
+    "label": "bike-share trips per day, scenario P10",
+    "source": "demand_summary.json scenarios.P10.total_trips"
+  },
+  "demand.h1_P10": {
+    "value": 45.3,
+    "unit": "%",
+    "label": "share of departures in the busiest 10% of cells, P10",
+    "source": "demand_summary.json h1_top_share.P10"
+  },
+  "siting.dnet_P10_N60": {
+    "value": 151.1,
+    "unit": "trips/day",
+    "label": "served trips per day, best plan with 60 zones, P10",
+    "source": "siting_summary.json P10.curve[N=60].D_net"
+  },
+  "siting.share_P10_N60": {
+    "value": 12.3,
+    "unit": "%",
+    "label": "served share of all trips, 60 zones, P10",
+    "source": "siting_summary.json P10.curve[N=60].share_net_of_all"
+  },
+  "siting.dnet_P10_N146": {
+    "value": 272.7,
+    "unit": "trips/day",
+    "label": "served trips per day, best plan with 146 zones, P10",
+    "source": "siting_summary.json P10.curve[N=146].D_net"
+  },
+  "siting.share_P10_N146": {
+    "value": 22.3,
+    "unit": "%",
+    "label": "served share of all trips, 146 zones, P10",
+    "source": "siting_summary.json P10.curve[N=146].share_net_of_all"
+  },
+  "demand.trips_P50": {
+    "value": 2587,
+    "unit": "trips/day",
+    "label": "bike-share trips per day, scenario P50",
+    "source": "demand_summary.json scenarios.P50.total_trips"
+  },
+  "demand.h1_P50": {
+    "value": 41.9,
+    "unit": "%",
+    "label": "share of departures in the busiest 10% of cells, P50",
+    "source": "demand_summary.json h1_top_share.P50"
+  },
+  "siting.dnet_P50_N60": {
+    "value": 253.1,
+    "unit": "trips/day",
+    "label": "served trips per day, best plan with 60 zones, P50",
+    "source": "siting_summary.json P50.curve[N=60].D_net"
+  },
+  "siting.share_P50_N60": {
+    "value": 9.8,
+    "unit": "%",
+    "label": "served share of all trips, 60 zones, P50",
+    "source": "siting_summary.json P50.curve[N=60].share_net_of_all"
+  },
+  "siting.dnet_P50_N146": {
+    "value": 509.5,
+    "unit": "trips/day",
+    "label": "served trips per day, best plan with 146 zones, P50",
+    "source": "siting_summary.json P50.curve[N=146].D_net"
+  },
+  "siting.share_P50_N146": {
+    "value": 19.7,
+    "unit": "%",
+    "label": "served share of all trips, 146 zones, P50",
+    "source": "siting_summary.json P50.curve[N=146].share_net_of_all"
+  },
+  "demand.trips_P90": {
+    "value": 4423,
+    "unit": "trips/day",
+    "label": "bike-share trips per day, scenario P90",
+    "source": "demand_summary.json scenarios.P90.total_trips"
+  },
+  "demand.h1_P90": {
+    "value": 40.4,
+    "unit": "%",
+    "label": "share of departures in the busiest 10% of cells, P90",
+    "source": "demand_summary.json h1_top_share.P90"
+  },
+  "siting.dnet_P90_N60": {
+    "value": 386.1,
+    "unit": "trips/day",
+    "label": "served trips per day, best plan with 60 zones, P90",
+    "source": "siting_summary.json P90.curve[N=60].D_net"
+  },
+  "siting.share_P90_N60": {
+    "value": 8.7,
+    "unit": "%",
+    "label": "served share of all trips, 60 zones, P90",
+    "source": "siting_summary.json P90.curve[N=60].share_net_of_all"
+  },
+  "siting.dnet_P90_N146": {
+    "value": 821.3,
+    "unit": "trips/day",
+    "label": "served trips per day, best plan with 146 zones, P90",
+    "source": "siting_summary.json P90.curve[N=146].D_net"
+  },
+  "siting.share_P90_N146": {
+    "value": 18.6,
+    "unit": "%",
+    "label": "served share of all trips, 146 zones, P90",
+    "source": "siting_summary.json P90.curve[N=146].share_net_of_all"
+  },
+  "siting.n_max": {
+    "value": 146,
+    "unit": "zones",
+    "label": "largest N on the curve",
+    "source": "siting_summary.json P50.curve"
+  },
+  "scen.core_zones_hero": {
+    "value": 44,
+    "unit": "zones",
+    "label": "robust core of the recommended plan, N = 60",
+    "source": "scenarios_summary.json per_n.core_zones"
+  },
+  "scen.core_share_hero": {
+    "value": 73,
+    "unit": "%",
+    "label": "robust core share, N = 60",
+    "source": "scenarios_summary.json per_n.core_share"
+  },
+  "size.spaces_S": {
+    "value": 10,
+    "unit": "spaces",
+    "label": "parking spaces of size class S",
+    "source": "config/params.yaml capacity.size_classes_spaces"
+  },
+  "size.spaces_M": {
+    "value": 20,
+    "unit": "spaces",
+    "label": "parking spaces of size class M",
+    "source": "config/params.yaml capacity.size_classes_spaces"
+  },
+  "size.spaces_L": {
+    "value": 40,
+    "unit": "spaces",
+    "label": "parking spaces of size class L",
+    "source": "config/params.yaml capacity.size_classes_spaces"
+  },
+  "size.eps_mode": {
+    "value": 5,
+    "unit": "%",
+    "label": "allowed probability that a zone is full at its busiest hour (mode)",
+    "source": "config/params.yaml capacity.overflow_probability_eps.mode"
+  },
+  "size.S_hero": {
+    "value": 54,
+    "unit": "zones",
+    "label": "zones of class S in the recommended plan, N = 60",
+    "source": "siting_summary.json P50.curve[N=60].by_size.S"
+  },
+  "size.M_hero": {
+    "value": 6,
+    "unit": "zones",
+    "label": "zones of class M in the recommended plan, N = 60",
+    "source": "siting_summary.json P50.curve[N=60].by_size.M"
+  },
+  "size.L_hero": {
+    "value": 0,
+    "unit": "zones",
+    "label": "zones of class L in the recommended plan, N = 60",
+    "source": "siting_summary.json P50.curve[N=60].by_size.L"
+  },
+  "size.spaces_hero": {
+    "value": 660,
+    "unit": "spaces",
+    "label": "parking spaces of the recommended plan, N = 60",
+    "source": "siting_summary.json P50.curve[N=60].spaces"
+  },
+  "size.area_hero": {
+    "value": 1056,
+    "unit": "m2",
+    "label": "area of the recommended plan, N = 60, mode",
+    "source": "siting_summary.json P50.curve[N=60].area_m2.mode"
+  },
+  "size.area_hero_low": {
+    "value": 792,
+    "unit": "m2",
+    "label": "same, low area per space",
+    "source": "siting_summary.json P50.curve[N=60].area_m2.low"
+  },
+  "size.area_hero_high": {
+    "value": 1716,
+    "unit": "m2",
+    "label": "same, high area per space",
+    "source": "siting_summary.json P50.curve[N=60].area_m2.high"
+  },
+  "scen.core_share_min": {
+    "value": 67,
+    "unit": "%",
+    "label": "smallest robust core share over all N",
+    "source": "scenarios_summary.json per_n.core_share"
+  },
+  "scen.max_regret_rel_max": {
+    "value": 5.5,
+    "unit": "%",
+    "label": "largest maximum regret of the recommended plan over all N",
+    "source": "scenarios_summary.json per_n.max_regret_rel"
+  },
+  "h2.overstatement_min": {
+    "value": 108,
+    "unit": "%",
+    "label": "point model overstatement, smallest",
+    "source": "comparisons_summary.json per_n.point.overstatement"
+  },
+  "h2.overstatement_max": {
+    "value": 927,
+    "unit": "%",
+    "label": "point model overstatement, largest",
+    "source": "comparisons_summary.json per_n.point.overstatement"
+  },
+  "h2.overlap_min": {
+    "value": 50,
+    "unit": "%",
+    "label": "zones shared by point and pair plan, smallest",
+    "source": "comparisons_summary.json per_n.point.overlap_with_pair_milp"
+  },
+  "compare.greedy_gap_max": {
+    "value": 1.7,
+    "unit": "%",
+    "label": "greedy below the final plan, N >= 10, largest",
+    "source": "comparisons_summary.json per_n.greedy.D_net_gap_to_final_rel"
+  },
+  "h6.overlap_min": {
+    "value": 98.0,
+    "unit": "%",
+    "label": "plans with and without the LTS filter, smallest overlap",
+    "source": "h6_summary.json per_n.overlap"
+  },
+  "fleet.hero_mode": {
+    "value": 126,
+    "unit": "bikes",
+    "label": "fleet, N = 60, P50, TBD mode",
+    "source": "fleet_summary.json per_n_recommended.P50_demand.fleet.mode"
+  },
+  "fleet.hero_low": {
+    "value": 42,
+    "unit": "bikes",
+    "label": "fleet interval low, N = 60",
+    "source": "fleet_summary.json per_n_recommended.fleet_interval.low"
+  },
+  "fleet.hero_high": {
+    "value": 378,
+    "unit": "bikes",
+    "label": "fleet interval high, N = 60",
+    "source": "fleet_summary.json per_n_recommended.fleet_interval.high"
+  },
+  "fleet.hero_night_stock": {
+    "value": 39,
+    "unit": "bikes",
+    "label": "night stock, N = 60, P50",
+    "source": "fleet_summary.json per_n_recommended.P50_demand.night_stock"
+  },
+  "h7.max_ratio_P50": {
+    "value": 0.51,
+    "unit": "ratio",
+    "label": "largest net peak inflow / zone capacity, busiest cells, P50",
+    "source": "capacity_summary.json h7.max_inflow_ratio.P50"
+  },
+  "sens.top_parameter": {
+    "value": "bikeshare_share.target_share_of_trips",
+    "unit": "",
+    "label": "parameter that costs most if wrong",
+    "source": "sensitivity_summary.json tornado"
+  },
+  "sens.top_cost": {
+    "value": 14.4,
+    "unit": "%",
+    "label": "its cost of being wrong",
+    "source": "sensitivity_summary.json tornado.cost_rel_max"
+  },
+  "sens.params_small": {
+    "value": 19,
+    "unit": "parameters",
+    "label": "parameters that cost at most 0.1% if wrong",
+    "source": "sensitivity_summary.json tornado"
+  },
+  "sens.params_total": {
+    "value": 29,
+    "unit": "parameters",
+    "label": "parameters varied one at a time",
+    "source": "sensitivity_summary.json tornado"
+  },
+  "ext.ks": {
+    "value": 0.046,
+    "unit": "",
+    "label": "largest gap of cumulative daily shares, model vs Hamburg",
+    "source": "sensitivity_summary.json external_profile.label_is_end.ks"
+  },
+  "ext.am_peak": {
+    "value": 7,
+    "unit": "h",
+    "label": "Hamburg morning peak start hour",
+    "source": "sensitivity_summary.json external_profile.label_is_end.am_peak_hour"
+  },
+  "ext.pm_peak": {
+    "value": 17,
+    "unit": "h",
+    "label": "Hamburg afternoon peak start hour",
+    "source": "sensitivity_summary.json external_profile.label_is_end.pm_peak_hour"
+  }
+}

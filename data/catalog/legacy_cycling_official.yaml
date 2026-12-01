@@ -1,0 +1,40 @@
+# Snapshot from the legacy repository. Generated in stage 0 from the GitHub tree listing at the pinned
+# commit; git_blob_sha and size_bytes are what GitHub reports and what `python -m bikezones.data.legacy` verifies.
+
+name: legacy_cycling_official
+title: "City cycling network, Geoportal Wolfsburg layer 'radwege'"
+publisher: "Stadt Wolfsburg, Geoportal"
+source_url: "https://github.com/annestasiia/wolfsburg-activity-map/blob/8f2687caa9ee642d0aafe714df17ade01fcdb827/public/wolfsburg_cycling_official.geojson"
+download: "snapshot from legacy repo: python -m bikezones.data.legacy"
+accessed: "2026-10-21"
+
+licence: "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)"
+licence_url: "https://www.govdata.de/dl-de/by-2-0"
+licence_verified: true
+licence_evidence: "Geoportal metadata record 84fd2681-9fca-4bac-8edc-5cee12e01bd8 (otherConstraints), read 2026-10-21"
+attribution: "Stadt Wolfsburg (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)"
+original_source:
+  metadata_url: "https://geoportal.stadt.wolfsburg.de/geonetwork3/srv/ger/catalog.search#/metadata/84fd2681-9fca-4bac-8edc-5cee12e01bd8"
+  wfs_geojson: "https://gdiservices.stadt.wolfsburg.de/geoserver/inspire_radwege/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&typeNames=inspire_radwege:radwege&outputFormat=json"
+  owner: "Stadt Wolfsburg, Geschäftsbereich Straßenbau und Projektkoordination - Radverkehrskoordination"
+  checked_identical: "2026-10-21: same 2102 ids and attributes as the WFS (EPSG:25832); legacy copy is reprojected to WGS84"
+
+status: observed
+snapshot: true
+commit_to_git: false
+
+legacy:
+  repo: annestasiia/wolfsburg-activity-map
+  commit: 8f2687caa9ee642d0aafe714df17ade01fcdb827
+  path: public/wolfsburg_cycling_official.geojson
+  git_blob_sha: 96ab86eecb03d509990e76a8dd77a1b95d8f9da8
+  size_bytes: 1480807
+
+coverage: "bbox (S,W,N,E) 52.311,10.533,52.533,10.986; 94% of objects inside the city"
+crs: "EPSG:4326"
+features: 2102
+fields: ["id", "typ", "fuehrungsart", "richtung", "ortsteil", "oberflaechenbefestigung"]
+
+completeness_note: "Matched against OSM within params audit.match_buffer_m: reports/tables/cycling_completeness.csv; long unmatched facility segments: reports/tables/cycling_mismatches.csv."
+used_in_stages: [1, 2]
+notes: "Fields typ, fuehrungsart, richtung, ortsteil, oberflaechenbefestigung. Basis for LTS (stage 2). The layer behind the city's 'Fahrradstadtplan' map: it describes the current way of cycling on each segment (typ), whole city. It has no existing/planned attribute; the geoportal publishes no separate planned-network layer (only workspace inspire_radwege, checked 2026-10-21)."

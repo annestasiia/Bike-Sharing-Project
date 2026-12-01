@@ -1,0 +1,471 @@
+{
+  "step1_checks": {
+    "P10": {
+      "draws": 100,
+      "max_abs_diff": 8.155083790484241e-07,
+      "trips_mean": 1225.7,
+      "trips_min_max": [
+        992.9,
+        1455.3
+      ],
+      "outbound": 612.8,
+      "rail_share_of_outbound": 0.1632,
+      "work_share_trip_weighted": 0.1496,
+      "peak_start_hour_outbound": 7,
+      "peak_start_hour_return": 17,
+      "ride_min_range": [
+        7.2,
+        10.47
+      ]
+    },
+    "P50": {
+      "draws": 100,
+      "max_abs_diff": 8.922844081382664e-07,
+      "trips_mean": 2583.2,
+      "trips_min_max": [
+        2390.5,
+        2773.3
+      ],
+      "outbound": 1291.6,
+      "rail_share_of_outbound": 0.091,
+      "work_share_trip_weighted": 0.1531,
+      "peak_start_hour_outbound": 7,
+      "peak_start_hour_return": 17,
+      "ride_min_range": [
+        6.61,
+        10.81
+      ]
+    },
+    "P90": {
+      "draws": 100,
+      "max_abs_diff": 4.763964174259172e-07,
+      "trips_mean": 4419.2,
+      "trips_min_max": [
+        4063.8,
+        4811.7
+      ],
+      "outbound": 2209.6,
+      "rail_share_of_outbound": 0.0519,
+      "work_share_trip_weighted": 0.1459,
+      "peak_start_hour_outbound": 7,
+      "peak_start_hour_return": 17,
+      "ride_min_range": [
+        7.02,
+        10.69
+      ]
+    }
+  },
+  "flow_checks": {
+    "P10": {
+      "ride_min": 8.79,
+      "arrivals_minus_trips": 4.327924216340762e-06,
+      "departures_minus_trips": 4.327924216340762e-06
+    },
+    "P50": {
+      "ride_min": 8.6,
+      "arrivals_minus_trips": 1.2852748113800772e-05,
+      "departures_minus_trips": 1.2852748113800772e-05
+    },
+    "P90": {
+      "ride_min": 8.73,
+      "arrivals_minus_trips": 5.279196557239629e-06,
+      "departures_minus_trips": 5.279196557239629e-06
+    }
+  },
+  "cases": {
+    "P10/mode": {
+      "trips_per_bike_day": 2.0,
+      "eps": 0.05,
+      "dwell_W_h": 11.853,
+      "m_star": {
+        "S": 6.169,
+        "M": 14.072,
+        "L": 31.0661
+      },
+      "parked_bikes_mean_all_cells": 605.4,
+      "opt_area_cells_by_class": {
+        "S": 643,
+        "M": 8,
+        "L": 0,
+        "over_L": 1
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 85
+    },
+    "P50/mode": {
+      "trips_per_bike_day": 2.0,
+      "eps": 0.05,
+      "dwell_W_h": 11.857,
+      "m_star": {
+        "S": 6.169,
+        "M": 14.072,
+        "L": 31.0661
+      },
+      "parked_bikes_mean_all_cells": 1276.2,
+      "opt_area_cells_by_class": {
+        "S": 621,
+        "M": 25,
+        "L": 5,
+        "over_L": 1
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 99
+    },
+    "P50/tbd_low": {
+      "trips_per_bike_day": 1.0,
+      "eps": 0.05,
+      "dwell_W_h": 23.857,
+      "m_star": {
+        "S": 6.169,
+        "M": 14.072,
+        "L": 31.0661
+      },
+      "parked_bikes_mean_all_cells": 2567.7,
+      "opt_area_cells_by_class": {
+        "S": 554,
+        "M": 81,
+        "L": 11,
+        "over_L": 6
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 154
+    },
+    "P50/tbd_high": {
+      "trips_per_bike_day": 3.5,
+      "eps": 0.05,
+      "dwell_W_h": 6.714,
+      "m_star": {
+        "S": 6.169,
+        "M": 14.072,
+        "L": 31.0661
+      },
+      "parked_bikes_mean_all_cells": 722.6,
+      "opt_area_cells_by_class": {
+        "S": 637,
+        "M": 13,
+        "L": 1,
+        "over_L": 1
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 75
+    },
+    "P50/eps_low": {
+      "trips_per_bike_day": 2.0,
+      "eps": 0.02,
+      "dwell_W_h": 11.857,
+      "m_star": {
+        "S": 5.3,
+        "M": 12.6914,
+        "L": 28.9448
+      },
+      "parked_bikes_mean_all_cells": 1276.2,
+      "opt_area_cells_by_class": {
+        "S": 609,
+        "M": 37,
+        "L": 5,
+        "over_L": 1
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 103
+    },
+    "P50/eps_high": {
+      "trips_per_bike_day": 2.0,
+      "eps": 0.15,
+      "dwell_W_h": 11.857,
+      "m_star": {
+        "S": 7.6394,
+        "M": 16.3128,
+        "L": 34.4151
+      },
+      "parked_bikes_mean_all_cells": 1276.2,
+      "opt_area_cells_by_class": {
+        "S": 635,
+        "M": 11,
+        "L": 5,
+        "over_L": 1
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 93
+    },
+    "P90/mode": {
+      "trips_per_bike_day": 2.0,
+      "eps": 0.05,
+      "dwell_W_h": 11.854,
+      "m_star": {
+        "S": 6.169,
+        "M": 14.072,
+        "L": 31.0661
+      },
+      "parked_bikes_mean_all_cells": 2182.8,
+      "opt_area_cells_by_class": {
+        "S": 558,
+        "M": 78,
+        "L": 12,
+        "over_L": 4
+      },
+      "opt_area_cells_with_arrivals": 632,
+      "max_capacity_opt_area": 98
+    }
+  },
+  "size_classes_spaces": {
+    "S": 10,
+    "M": 20,
+    "L": 40
+  },
+  "top5_cells_P50_mode": [
+    {
+      "h3": "891f11664b3ffff",
+      "arrivals_day": 106.64,
+      "departures_day": 106.64,
+      "m_max": 83.43,
+      "peak_hour": 19,
+      "capacity": 99,
+      "size_class": "over_L"
+    },
+    {
+      "h3": "891f1166407ffff",
+      "arrivals_day": 45.73,
+      "departures_day": 45.73,
+      "m_max": 27.79,
+      "peak_hour": 19,
+      "capacity": 37,
+      "size_class": "L"
+    },
+    {
+      "h3": "891f1175817ffff",
+      "arrivals_day": 34.16,
+      "departures_day": 34.16,
+      "m_max": 21.23,
+      "peak_hour": 19,
+      "capacity": 29,
+      "size_class": "L"
+    },
+    {
+      "h3": "891f1129677ffff",
+      "arrivals_day": 30.6,
+      "departures_day": 30.6,
+      "m_max": 19.1,
+      "peak_hour": 20,
+      "capacity": 27,
+      "size_class": "L"
+    },
+    {
+      "h3": "891f11664abffff",
+      "arrivals_day": 30.52,
+      "departures_day": 30.52,
+      "m_max": 18.29,
+      "peak_hour": 19,
+      "capacity": 26,
+      "size_class": "L"
+    }
+  ],
+  "h7": {
+    "windows_start_hours": {
+      "7_9_am": [
+        7,
+        9
+      ],
+      "3_6_pm": [
+        15,
+        18
+      ]
+    },
+    "top_fraction": 0.1,
+    "by_scenario": {
+      "P10": {
+        "top_cells": 66,
+        "top_share_of_departures": 0.453,
+        "max_inflow_ratio": {
+          "7_9_am": 0.2851,
+          "3_6_pm": 0.5109
+        },
+        "max_outflow_ratio": {
+          "7_9_am": 0.4203,
+          "3_6_pm": 0.3448
+        },
+        "top_cells_with_ratio_ge_1": 0,
+        "top_cells_with_swing_gt_capacity": 0,
+        "max_cell": {
+          "h3": "891f11664b3ffff",
+          "window": "3_6_pm"
+        },
+        "opt_area_cells_with_swing_gt_capacity": 0,
+        "opt_area_cells_with_capacity_0": 6,
+        "max_swing_opt_area_capacity_0": 0.049,
+        "start_stock_opt_area": 170.0
+      },
+      "P50": {
+        "top_cells": 66,
+        "top_share_of_departures": 0.4188,
+        "max_inflow_ratio": {
+          "7_9_am": 0.2935,
+          "3_6_pm": 0.5089
+        },
+        "max_outflow_ratio": {
+          "7_9_am": 0.4171,
+          "3_6_pm": 0.3557
+        },
+        "top_cells_with_ratio_ge_1": 0,
+        "top_cells_with_swing_gt_capacity": 0,
+        "max_cell": {
+          "h3": "891f11664b3ffff",
+          "window": "3_6_pm"
+        },
+        "opt_area_cells_with_swing_gt_capacity": 0,
+        "opt_area_cells_with_capacity_0": 3,
+        "max_swing_opt_area_capacity_0": 0.05,
+        "start_stock_opt_area": 306.2,
+        "max_inflow_ratio_by_case": {
+          "mode": 0.5089,
+          "tbd_low": 0.3272,
+          "tbd_high": 0.6718,
+          "eps_low": 0.4892,
+          "eps_high": 0.5418
+        }
+      },
+      "P90": {
+        "top_cells": 66,
+        "top_share_of_departures": 0.4041,
+        "max_inflow_ratio": {
+          "7_9_am": 0.265,
+          "3_6_pm": 0.4984
+        },
+        "max_outflow_ratio": {
+          "7_9_am": 0.407,
+          "3_6_pm": 0.2712
+        },
+        "top_cells_with_ratio_ge_1": 0,
+        "top_cells_with_swing_gt_capacity": 0,
+        "max_cell": {
+          "h3": "891f11664b3ffff",
+          "window": "3_6_pm"
+        },
+        "opt_area_cells_with_swing_gt_capacity": 0,
+        "opt_area_cells_with_capacity_0": 0,
+        "max_swing_opt_area_capacity_0": 0.0,
+        "start_stock_opt_area": 469.6
+      }
+    },
+    "max_inflow_ratio": {
+      "P10": 0.5109,
+      "P50": 0.5089,
+      "P90": 0.4984
+    },
+    "verdict": "rejected"
+  },
+  "fleet": {
+    "P10": {
+      "trips_day": 1225.7,
+      "ride_min": 8.79,
+      "fleet": {
+        "tbd_low": {
+          "trips_per_bike_day": 1.0,
+          "fleet": 1225.7,
+          "night_stock_share": 0.1576,
+          "covers_night_stock_and_transit": true
+        },
+        "tbd_mode": {
+          "trips_per_bike_day": 2.0,
+          "fleet": 612.8,
+          "night_stock_share": 0.3151,
+          "covers_night_stock_and_transit": true
+        },
+        "tbd_high": {
+          "trips_per_bike_day": 3.5,
+          "fleet": 350.2,
+          "night_stock_share": 0.5514,
+          "covers_night_stock_and_transit": true
+        }
+      },
+      "little_check_parked_plus_riding_minus_fleet": {
+        "tbd_mode": 0.09
+      },
+      "night_stock_all_cells": 193.1,
+      "night_stock_opt_area": 170.0,
+      "transit_max": 17.2,
+      "rebalancing_moves_per_day": {
+        "lower_expected_flows": 0.0,
+        "upper_skellam_all_cells": 464.9,
+        "upper_skellam_opt_area": 356.3,
+        "upper_skellam_top10_cells": 89.0,
+        "arrivals_top10_cells": 464.5
+      }
+    },
+    "P50": {
+      "trips_day": 2583.2,
+      "ride_min": 8.6,
+      "fleet": {
+        "tbd_low": {
+          "trips_per_bike_day": 1.0,
+          "fleet": 2583.2,
+          "night_stock_share": 0.1393,
+          "covers_night_stock_and_transit": true
+        },
+        "tbd_mode": {
+          "trips_per_bike_day": 2.0,
+          "fleet": 1291.6,
+          "night_stock_share": 0.2785,
+          "covers_night_stock_and_transit": true
+        },
+        "tbd_high": {
+          "trips_per_bike_day": 3.5,
+          "fleet": 738.0,
+          "night_stock_share": 0.4874,
+          "covers_night_stock_and_transit": true
+        }
+      },
+      "little_check_parked_plus_riding_minus_fleet": {
+        "tbd_mode": 0.02,
+        "tbd_low": -0.08,
+        "tbd_high": 0.02
+      },
+      "night_stock_all_cells": 359.7,
+      "night_stock_opt_area": 306.2,
+      "transit_max": 34.5,
+      "rebalancing_moves_per_day": {
+        "lower_expected_flows": 0.0,
+        "upper_skellam_all_cells": 733.6,
+        "upper_skellam_opt_area": 548.0,
+        "upper_skellam_top10_cells": 128.0,
+        "arrivals_top10_cells": 888.0
+      }
+    },
+    "P90": {
+      "trips_day": 4419.2,
+      "ride_min": 8.73,
+      "fleet": {
+        "tbd_low": {
+          "trips_per_bike_day": 1.0,
+          "fleet": 4419.2,
+          "night_stock_share": 0.128,
+          "covers_night_stock_and_transit": true
+        },
+        "tbd_mode": {
+          "trips_per_bike_day": 2.0,
+          "fleet": 2209.6,
+          "night_stock_share": 0.2561,
+          "covers_night_stock_and_transit": true
+        },
+        "tbd_high": {
+          "trips_per_bike_day": 3.5,
+          "fleet": 1262.6,
+          "night_stock_share": 0.4482,
+          "covers_night_stock_and_transit": true
+        }
+      },
+      "little_check_parked_plus_riding_minus_fleet": {
+        "tbd_mode": -0.01
+      },
+      "night_stock_all_cells": 565.9,
+      "night_stock_opt_area": 469.6,
+      "transit_max": 59.1,
+      "rebalancing_moves_per_day": {
+        "lower_expected_flows": 0.0,
+        "upper_skellam_all_cells": 994.2,
+        "upper_skellam_opt_area": 730.6,
+        "upper_skellam_top10_cells": 166.6,
+        "arrivals_top10_cells": 1447.8
+      }
+    }
+  }
+}

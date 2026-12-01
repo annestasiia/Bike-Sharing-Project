@@ -1,0 +1,17 @@
+Third-party software and code in this repository
+================================================
+
+MapLibre GL JS 4.7.1
+  Files:    docs/maps/vendor/maplibre-gl-4.7.1/maplibre-gl.js, maplibre-gl.css
+  Licence:  BSD-3-Clause, full text in docs/maps/vendor/maplibre-gl-4.7.1/LICENSE.txt
+  Source:   https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/ (npm package maplibre-gl), downloaded 2026-11-26
+  SHA-256:  maplibre-gl.js  be9633c4d870e26fb37f1cfe5c5a77181667114003ea16207ac7850d8da8add1
+            maplibre-gl.css 576b085fdd9487a65a19215328c1e086c07ce5bf6da09b666b3806d3d008dae9
+
+Jost (variable, latin, normal) 5.2.8
+  Files:    docs/maps/vendor/jost-5.2.8/jost-latin-wght-normal.woff2
+  Licence:  SIL Open Font License 1.1, full text in docs/maps/vendor/jost-5.2.8/LICENSE.txt
+            Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+  Source:   https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5.2.8/ (npm package @fontsource-variable/jost),
+            downloaded 2026-11-28
+  SHA-256:  jost-latin-wght-normal.woff2 7726a5cd6f3c0e876c028ea2a643d45f7aad4b0f164b70966c669f4a4668f4b9

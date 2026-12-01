@@ -1,0 +1,54 @@
+{
+  "merge_radius_m": 50,
+  "max_walk_snap_m": 50,
+  "max_distance_to_lts2_m": 100,
+  "points_by_source": {
+    "bike_parking": 454,
+    "bus_stop": 859,
+    "pedestrian": 191,
+    "car_parking_street": 306,
+    "car_parking": 1171,
+    "cell_centre": 625
+  },
+  "excluded_by_reason": {
+    "outside_opt_area": 918,
+    "plant_site": 117,
+    "no_walk_node": 76,
+    "access": 35,
+    "far_from_lts2": 4
+  },
+  "excluded_by_tag_rule": 157,
+  "eligible_points": 2456,
+  "candidates_main": 1422,
+  "candidates_owner_consent": 116,
+  "candidates_main_by_source": {
+    "bike_parking": 146,
+    "bus_stop": 292,
+    "pedestrian": 30,
+    "car_parking_street": 91,
+    "car_parking": 349,
+    "cell_centre": 514
+  },
+  "candidates_main_by_area_group": {
+    "outer": 1158,
+    "centre": 263
+  },
+  "candidates_main_with_bike_parking": 146,
+  "existing_capacity_in_main": 2155.0,
+  "opt_cells": 652,
+  "opt_cells_with_candidate": 616,
+  "min_distance_between_candidates_m": 50.1,
+  "median_walk_snap_m": 7.6,
+  "walk": {
+    "max_network_m": 916.7,
+    "cell_mean_radius_m_median": 114.9,
+    "pairs": 22583,
+    "cells_with_pairs": 1297,
+    "opt_cells_nearest_candidate_min_mode_speed": {
+      "median": 1.44,
+      "p90": 1.59,
+      "none_within_reach": 17
+    },
+    "candidates_per_opt_cell_within_max_median": 19.0
+  }
+}

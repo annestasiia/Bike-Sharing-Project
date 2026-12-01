@@ -1,0 +1,32 @@
+# Open city data, downloaded by `python -m bikezones.data.city_open` (part of `make external`).
+
+name: city_districts
+title: "Stadt- und Ortsteile der Stadt Wolfsburg (district boundaries)"
+publisher: "Stadt Wolfsburg, Geoportal"
+source_url: "https://geoportal.stadt.wolfsburg.de/geonetwork3/srv/ger/catalog.search#/metadata/72597b4f-2361-47e4-ac59-f06b2d40fc15"
+download: "python -m bikezones.data.city_open"
+accessed: "2026-10-21"
+
+licence: "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)"
+licence_url: "https://www.govdata.de/dl-de/by-2-0"
+licence_verified: true
+licence_evidence: "Geoportal metadata record 72597b4f-2361-47e4-ac59-f06b2d40fc15 (otherConstraints), read 2026-10-21"
+attribution: "Stadt Wolfsburg (2026) Datenlizenz Deutschland - Namensnennung - Version 2.0 (www.govdata.de/dl-de/by-2-0)"
+
+status: observed
+snapshot: false
+commit_to_git: false
+
+city:
+  wfs_url: "https://gdiservices.stadt.wolfsburg.de/geoserver/opendata_stadtteile/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&typeNames=opendata_stadtteile:stadtteile&outputFormat=json"
+  file: data/raw/city/city_districts.geojson
+  features_sha256: 7ec876336b2eb51244d008ba5d1ea32789e76c72952e894f762fad24af0d780b   # 2026-10-21
+
+coverage: "City of Wolfsburg, 42 districts (21 Stadtteile, 20 Ortsteile, 1 Sonderbezirk)"
+crs: "EPSG:25832"
+features: 42
+fields: [id, typ, name, ortsrat]
+
+completeness_note: "Same 42 ids and names as legacy wolfsburg_all_districts.geojson (stage 1 inventory)."
+used_in_stages: [1, 2, 3, 6]
+notes: "City boundary = union of all districts. Replaces legacy_all_districts and legacy_district_boundaries."
