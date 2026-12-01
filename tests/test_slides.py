@@ -50,7 +50,7 @@ def test_layout_boxes_inside_slide():
         for x, y, w, h in sl.boxes(s).values():
             assert x >= 0 and y >= 0 and x + w <= sl.W + 1e-9 and y + h <= sl.H + 1e-9
         if layout_fig:
-            fx, fy, fw, fh = sl.fit(aspect, sl.boxes(s)["figure"])
+            _, _, fw, fh = sl.fit(aspect, sl.boxes(s)["figure"])
             assert fw / fh == pytest.approx(aspect)
 
 
@@ -65,7 +65,7 @@ def test_deck_builds_from_stored_numbers():
     for text in _texts(SPEC):
         for key, _ in sl.placeholders(text):
             assert key in numbers, key
-    deck, slides = sl.build_deck()
+    _, slides = sl.build_deck()
     assert 10 <= len(slides) <= 12          # PDF and PPTX
     assert all("{{" not in t for s in slides for t in [s.title, s.lead, *s.bullets])
     assert all((paths.FIGURES / s.figure).exists() for s in slides if s.figure)

@@ -2,8 +2,8 @@
 
 import geopandas as gpd
 import numpy as np
-import pytest
 import pandas as pd
+import pytest
 from shapely.geometry import Point
 
 from bikezones.features import candidates as C

@@ -43,8 +43,9 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -292,7 +293,7 @@ def max_mean_for(cap: int, eps: float) -> float:
     """m*_k: largest Poisson mean with P(N > cap) <= eps (P(N > cap) grows with the mean)."""
     from scipy.optimize import brentq
     from scipy.stats import poisson
-    f = lambda m: poisson.sf(cap, m) - eps   # noqa: E731
+    f = lambda m: poisson.sf(cap, m) - eps
     hi = cap + 1.0
     while f(hi) <= 0:
         hi *= 2.0

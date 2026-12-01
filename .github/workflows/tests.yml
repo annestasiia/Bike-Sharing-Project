@@ -16,5 +16,7 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[all]"
+      - name: Lint
+        run: ruff check src scripts tests
       - name: Test
         run: pytest -q

@@ -26,8 +26,8 @@ The result is the best plan found under the logit, not a proven optimum.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Mapping, Sequence
 
 import numpy as np
 from scipy import sparse
@@ -145,10 +145,10 @@ class LogitSearch:
                 Xc = X[r] + w
                 da = Xc / (self.c0 + Xc) - a[r]
                 dD = float(da @ g[r] + da @ (Tcc[s] @ da))
-                if dD > best * (1 + 1e-12) + 1e-15:
-                    if self.rule == "loss" or (w @ (self.A[r] / (self.c0 + Xc)[:, None])).max() <= \
-                            self.cap_max * (1 + LOAD_TOL):
-                        best, best_s = dD, s
+                if dD > best * (1 + 1e-12) + 1e-15 and (
+                        self.rule == "loss"
+                        or (w @ (self.A[r] / (self.c0 + Xc)[:, None])).max() <= self.cap_max * (1 + LOAD_TOL)):
+                    best, best_s = dD, s
             if best_s < 0:
                 break
             r, w = cols[best_s]
@@ -201,7 +201,7 @@ class LogitSearch:
                         if best is None or res[0] > best[0]:
                             best = res
                 if loss:
-                    best = None
+                    best, best_net = None, float("-inf")
                     base = set(np.flatnonzero(is_open).tolist()) - {int(o)}
                     tried.sort(key=lambda r: (-r[0], r[1]))
                     for res in tried[:self.checked_moves]:

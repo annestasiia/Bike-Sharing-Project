@@ -29,11 +29,12 @@ completed to a full feasible solution and handed to HiGHS, so a solve never retu
 from __future__ import annotations
 
 import time
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any
 
-import numpy as np
 import highspy
+import numpy as np
 from scipy import sparse
 from scipy.optimize import Bounds, LinearConstraint
 
@@ -136,7 +137,7 @@ def build(pb: Problem, n_zones: int, lay: Layout | None = None, fixed_x: np.ndar
     K = len(pb.sizes)
     ox, ou, ov, oz, oy = lay.offsets
     n_var = lay.n_var
-    xcol = lambda s, k: ox + s * K + k   # noqa: E731
+    xcol = lambda s, k: ox + s * K + k
     rows, cols, vals, ub = [], [], [], []
     r = 0
 
@@ -431,7 +432,7 @@ def keep_pairs(T: sparse.csr_matrix, reach: np.ndarray, share: float) -> tuple[s
     kept = sparse.csr_matrix((v[sel], (r[sel], c[sel])), shape=T.shape)
     servable = float(v.sum())
     return kept, {"trips_total": total, "trips_servable": servable, "servable_share": servable / total,
-                  "pairs_servable": int(len(v)), "pairs_kept": int(k), "trips_kept": float(v[sel].sum()),
+                  "pairs_servable": len(v), "pairs_kept": int(k), "trips_kept": float(v[sel].sum()),
                   "kept_share_of_servable": float(v[sel].sum() / servable), "kept_share_of_total": float(v[sel].sum() / total)}
 
 
@@ -445,7 +446,7 @@ def load_problem(scenario: str, params: Mapping[str, Any] | None = None):
     from bikezones.utils import paths
     from bikezones.utils.params import load_params
     params = params or load_params()
-    cells, main, model, demands = CH.load_inputs(params)
+    _, main, model, demands = CH.load_inputs(params)
     dem = demands[scenario]
     P = single_zone_access(model)
     reach = np.asarray(P.sum(axis=1)).ravel() > 0
@@ -547,7 +548,7 @@ def run(scenario: str = "P50", zone_counts: Sequence[int] | None = None, write: 
     params = load_params()
     opt = params["optimisation"]
     zone_counts = list(zone_counts or opt["zone_counts"])
-    pb, model, dem, main, pair_info = load_problem(scenario, params)
+    pb, model, dem, _, pair_info = load_problem(scenario, params)
     rule = opt.get("capacity_rule", "hard")
     if rule not in ("hard", "loss"):
         raise ValueError(f"optimisation.capacity_rule {rule!r}: expected 'hard' or 'loss'")
@@ -612,7 +613,7 @@ def refinal(scenario: str = "P50", write: bool = True) -> dict[str, Any]:
     from bikezones.utils.params import load_params
     params = load_params()
     opt = params["optimisation"]
-    pb, model, dem, main, pair_info = load_problem(scenario, params)
+    pb, model, dem, _, pair_info = load_problem(scenario, params)
     occ = pd.read_parquet(paths.PROCESSED / "occupancy_h3.parquet")
     search = LogitSearch(model.W, model.p.exp_v0, dem.T, pb.A, dict(pb.m_star), rule=opt.get("capacity_rule", "hard"),
                          evaluator=evaluator_for(model, dem, occ, scenario),

@@ -23,7 +23,8 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 import geopandas as gpd
 import numpy as np
@@ -146,7 +147,6 @@ def cell_candidate_walk(mat, cell_node: np.ndarray, cell_id: np.ndarray, cell_r:
     walk graph `mat`, plus the straight link from the candidate point to its node."""
     has = cell_node >= 0
     targets = np.unique(cell_node[has])
-    pos = pd.Series(np.arange(len(targets)), index=targets)
     src = np.unique(cand_node)
     parts = []
     for s0 in range(0, len(src), batch):
@@ -362,8 +362,8 @@ def run() -> dict[str, Any]:
         "excluded_by_reason": pts.excluded[pts.tag_ok.astype(bool) & (pts.excluded != "")].value_counts().astype(int).to_dict(),
         "excluded_by_tag_rule": int(pts.assign(raw=pts.point_id.str.split(":", n=1).str[1], layer=pts.source.str[:11])
                                     .groupby(["layer", "raw"]).tag_ok.any().eq(False).sum()),
-        "eligible_points": int(len(eligible)),
-        "candidates_main": int(len(main)),
+        "eligible_points": len(eligible),
+        "candidates_main": len(main),
         "candidates_owner_consent": int(cands.needs_owner_consent.sum()),
         "candidates_main_by_source": main.source.value_counts().reindex(priority).fillna(0).astype(int).to_dict(),
         "candidates_main_by_area_group": main.area_group.value_counts().astype(int).to_dict(),
@@ -376,7 +376,7 @@ def run() -> dict[str, Any]:
         "walk": {
             "max_network_m": round(walk_max_m, 1),
             "cell_mean_radius_m_median": round(float(np.median(cell_r)), 1),
-            "pairs": int(len(wcc)),
+            "pairs": len(wcc),
             "cells_with_pairs": int(wcc.cell_id.nunique()),
             "opt_cells_nearest_candidate_min_mode_speed": {
                 "median": round(float(t_mode.median()), 2),

@@ -26,7 +26,9 @@ All plans are scored as the siting plans are (optimize/scenarios.py, full demand
 from __future__ import annotations
 
 import time
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from itertools import pairwise
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -71,7 +73,7 @@ def solve_point(P: sparse.spmatrix, O: np.ndarray, n_zones: int, time_limit: flo
     """Point-coverage MILP (module docstring). Returns open candidates, objective, dual bound, gap, status."""
     P = sparse.csr_matrix(P)
     O = np.asarray(O, float)
-    n_cells, nc = P.shape
+    _, nc = P.shape
     cells = np.flatnonzero((O > 0) & (np.asarray(P.sum(axis=1)).ravel() > 0))   # other cells add nothing
     Pk = P[cells]
     m = len(cells)
@@ -134,7 +136,7 @@ def h2_rejected(overlap: float, overstatement: float) -> bool:
 def zone_equivalent(curve: Sequence[tuple[int, float]], target: float) -> float | None:
     """N at which the curve [(N, D), ...] reaches `target`, by linear interpolation from (0, 0); None if never."""
     pts = [(0, 0.0), *sorted(curve)]
-    for (n0, d0), (n1, d1) in zip(pts[:-1], pts[1:]):
+    for (n0, d0), (n1, d1) in pairwise(pts):
         if d0 <= target <= d1 and d1 > d0:
             return n0 + (target - d0) / (d1 - d0) * (n1 - n0)
     return None

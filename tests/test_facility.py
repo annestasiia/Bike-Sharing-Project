@@ -101,13 +101,14 @@ def test_unreachable_cell_is_never_served():
 
 def test_zero_zones_serve_nothing_and_more_zones_never_hurt():
     pb = toy(2)
-    vals = [F.solve(pb, n).objective for n in range(0, 6)]
+    vals = [F.solve(pb, n).objective for n in range(6)]
     assert vals[0] == pytest.approx(0.0)
-    assert all(b >= a - 1e-9 for a, b in zip(vals, vals[1:]))
+    assert all(b >= a - 1e-9 for a, b in itertools.pairwise(vals))
 
 
 def test_single_zone_access_is_the_stage4_access_of_a_one_zone_plan():
     import pandas as pd
+
     from bikezones.models import choice as C
     p = C.AccessParams(lam=0.77, t50=2.5, mu=0.0, walk_m_per_min=75.0, t_max=8.0, cap_ref=20.0)
     walk = pd.DataFrame({"cell_id": [0, 1, 1, 2], "cand_id": ["A", "A", "B", "B"], "dist_m": [50.0, 200.0, 90.0, 700.0]})

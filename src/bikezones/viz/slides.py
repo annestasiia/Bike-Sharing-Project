@@ -154,7 +154,7 @@ def write_pdf(deck: dict, slides: list[Slide], out: Path, figures_dir: Path) -> 
             fig = plt.figure(figsize=(W, H))
             fig.patch.set_facecolor(S.BACKGROUND)
 
-            def put(x, y, text, pt, colour=S.INK, weight="normal"):
+            def put(x, y, text, pt, colour=S.INK, weight="normal", fig=fig):
                 fig.text(x / W, 1 - y / H, text, fontsize=pt, color=colour, weight=weight, va="top", ha="left")
 
             y = 0.55

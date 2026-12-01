@@ -1,4 +1,5 @@
 import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -138,7 +139,7 @@ def test_draw_flows_of_stored_window_draws_add_up():
     params = load_params()
     inp = M.load_inputs()[0]
     prof = C.table_profiles(params)
-    for s, rows in C.scenario_draws().items():
+    for rows in C.scenario_draws().values():
         assert len(rows) == params["monte_carlo"]["scenario_window_draws"]
         for _, p in rows.iloc[:2].iterrows():
             f = C.draw_flows(inp, p, prof, float(params["monte_carlo"]["od_min_trips"]))

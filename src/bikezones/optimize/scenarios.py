@@ -27,7 +27,8 @@ other scenario plan in the same or an adjacent H3 cell (H5).
 
 from __future__ import annotations
 
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -234,7 +235,7 @@ def load_evaluators(params: Mapping[str, Any]):
     """Stage 4 model and one evaluator per scenario (full demand, stage 5 occupancy and arrivals)."""
     from bikezones.models import choice as CH
     from bikezones.utils import paths
-    cells, main, model, demands = CH.load_inputs(params)
+    _, main, model, demands = CH.load_inputs(params)
     occ = pd.read_parquet(paths.PROCESSED / "occupancy_h3.parquet")
     return model, main, {s: evaluator_for(model, dem, occ, s) for s, dem in demands.items()}
 

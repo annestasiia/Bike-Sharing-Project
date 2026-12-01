@@ -18,7 +18,8 @@ Rule: rejected if the overlap is >= 90% at every N in every scenario.
 from __future__ import annotations
 
 import time
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -100,8 +101,8 @@ def paired_plans(W: sparse.spmatrix, exp_v0: float, T: sparse.spmatrix, A: np.nd
         search = LogitSearch(Wp, exp_v0, T, A, m_star, rule=rule, evaluator=ev, spaces=spaces,
                              checked_moves=checked_moves)
         order = search.greedy(max(out))
-        for n in out:
-            out[n][plan] = [int(s) for s in search.run(order[:n]).cands]
+        for n, row in out.items():
+            row[plan] = [int(s) for s in search.run(order[:n]).cands]
     return out
 
 

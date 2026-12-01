@@ -25,8 +25,9 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 import geopandas as gpd
 import numpy as np
@@ -53,7 +54,7 @@ class AccessParams:
         return float(np.exp(-self.lam * self.t50))
 
     @classmethod
-    def from_params(cls, params: Mapping[str, Any], level: str = "mode") -> "AccessParams":
+    def from_params(cls, params: Mapping[str, Any], level: str = "mode") -> AccessParams:
         a = params["access"]
         return cls(lam=a["logit_lambda"][level], t50=a["half_access_walk_min"][level], mu=a["logit_mu"][level],
                    walk_m_per_min=params["speeds_kmh"]["walk"][level] * 1000 / 60,
@@ -229,7 +230,7 @@ def run() -> dict[str, Any]:
             news.append(new)
     shares = np.array(shares)
     out["baseline_cannibalisation_P50"] = {
-        "zones": int(len(shares)),
+        "zones": len(shares),
         "share_median": round(float(np.median(shares)), 3),
         "share_p10": round(float(np.quantile(shares, 0.1)), 3),
         "share_p90": round(float(np.quantile(shares, 0.9)), 3),
